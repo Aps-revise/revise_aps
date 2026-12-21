@@ -652,6 +652,9 @@ main{max-width:1280px;padding:36px 28px 80px}
 .aps-auth-page .aps-form{margin-top:0}
 @keyframes apsAuthEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.aps-auth-page{animation:none}}
+
+/* Garde-fou : hidden doit rester prioritaire sur les formulaires en display:grid */
+#apsLoginView[hidden],#apsSignupView[hidden],#apsLoginForm[hidden],#apsSignupForm[hidden],#apsRecoveryView[hidden],#apsAccountView[hidden]{display:none!important}
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
@@ -1019,7 +1022,7 @@ function apsToast(message) {
   clearTimeout(apsToast._timer);apsToast._timer=setTimeout(()=>el.classList.remove("show"),6500);
 }
 function apsMessage(message) { const el=apsEl("apsAccountMessage"); if(!el)return;el.textContent=message;el.classList.add("show"); }
-function apsOpenAccount() { apsEl("apsAccountOverlay").classList.add("open");apsEl("apsAccountOverlay").setAttribute("aria-hidden","false"); }
+function apsOpenAccount() { apsEl("apsAccountOverlay").classList.add("open");apsEl("apsAccountOverlay").setAttribute("aria-hidden","false");if(!apsUser)apsSetAuthMode("login"); }
 function apsCloseAccount() { apsEl("apsAccountOverlay").classList.remove("open");apsEl("apsAccountOverlay").setAttribute("aria-hidden","true"); }
 function apsSetAuthMode(mode) {
   const login=mode==="login";
