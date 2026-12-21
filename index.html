@@ -1266,7 +1266,7 @@ finish=function(){void apsFinishSecure();};
 apsEl("apsAccountOpen").addEventListener("click",async()=>{apsOpenAccount();try{await apsRefreshContext();}catch(e){apsToast("Chargement du compte impossible : "+e.message);}});
 apsEl("apsAccountClose").addEventListener("click",apsCloseAccount);apsEl("apsAccountDone").addEventListener("click",apsCloseAccount);
 apsEl("apsAccountOverlay").addEventListener("click",e=>{if(e.target===apsEl("apsAccountOverlay"))apsCloseAccount();});
-apsEl("apsShowLogin").addEventListener("click",()=>apsSetAuthMode("login"));apsEl("apsShowSignup").addEventListener("click",()=>apsSetAuthMode("signup"));
+
 apsEl("apsShowSignupInline").addEventListener("click",()=>apsSetAuthMode("signup"));apsEl("apsShowLoginInline").addEventListener("click",()=>apsSetAuthMode("login"));
 apsEl("apsForgotPassword").addEventListener("click",apsResetPassword);
 apsEl("apsRecoveryForm").addEventListener("submit",apsSaveNewPassword);
