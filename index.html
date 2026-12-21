@@ -1857,6 +1857,28 @@ h1{font-weight:850}
 #explainBox.instant-wrong>b{color:#ffaaaa!important}
 @media(max-width:560px){.answer-feedback-label{font-size:10px}.answer{gap:9px}}
 
+
+/* États de sélection et de correction du QCU aléatoire */
+#answers .answer{position:relative;display:flex;align-items:center;width:100%;text-align:left}
+#answers .answer.selected:not(.answer-correct):not(.answer-wrong){
+ border:2px solid #78b5ff!important;background:#1b3d63!important;color:#fff;
+ box-shadow:inset 0 0 0 1px rgba(120,181,255,.15)
+}
+#answers .answer.answer-correct,
+#answers .answer.answer-correct:disabled{
+ border:2px solid #2fc58b!important;background:#123e32!important;color:#eafff5!important;opacity:1!important
+}
+#answers .answer.answer-correct .letter{background:#16875f!important;color:#fff!important}
+#answers .answer.answer-wrong,
+#answers .answer.answer-wrong:disabled{
+ border:2px solid #ed7777!important;background:#49252c!important;color:#fff0f0!important;opacity:1!important
+}
+#answers .answer.answer-wrong .letter{background:#b94d58!important;color:#fff!important}
+#answers .answer:disabled{cursor:default}
+#answers .answer-feedback-label{margin-left:auto;padding:5px 8px;border-radius:7px;background:rgba(34,184,126,.13);color:#8ce5bd!important;font-size:11px;font-weight:800}
+#answers .answer.answer-wrong .answer-feedback-label{background:rgba(237,119,119,.12);color:#ffaaaa!important}
+#nextBtn:disabled{opacity:.48;cursor:not-allowed}
+
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
