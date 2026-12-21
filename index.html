@@ -545,6 +545,12 @@ main{max-width:1280px;padding:36px 28px 80px}
 .aps-section-heading p{font-size:14px;color:#a9bad0;margin:0;max-width:680px}
 .aps-pricing-pill{padding:9px 12px;border:1px solid #395574;border-radius:30px;color:#bfd6f1;font-size:10px;white-space:nowrap;background:#102239}
 .aps-pricing-grid-four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.aps-pricing-switch{display:flex;gap:6px;width:max-content;max-width:100%;padding:5px;margin:0 0 18px;border:1px solid #304b69;border-radius:14px;background:#0b192a}
+.aps-pricing-switch-btn{appearance:none;border:0;border-radius:10px;padding:12px 20px;background:transparent;color:#a9bad0;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.aps-pricing-switch-btn:hover{color:#fff;background:#1a304b}
+.aps-pricing-switch-btn.is-active{background:#347ce5;color:#fff;box-shadow:0 5px 16px #2466c744}
+#apsPricingCards [hidden]{display:none!important}
+@media(max-width:480px){.aps-pricing-switch{width:100%}.aps-pricing-switch-btn{flex:1;padding:11px 8px;font-size:12px}}
 .aps-plan-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:21px;border:1px solid #2d4562;border-radius:19px;background:linear-gradient(155deg,#14263d,#0e1b2c);box-shadow:0 17px 40px #0002;transition:transform .2s,border-color .2s}
 .aps-plan-card:hover{transform:translateY(-4px);border-color:#5b8cbe}
 .aps-center-card{background:linear-gradient(155deg,#162d47,#102035)}
@@ -800,7 +806,11 @@ main{max-width:1280px;padding:36px 28px 80px}
   <div><div class="aps-eyebrow">Des offres pour chaque besoin</div><h2>Choisis la formule qui te correspond.</h2><p>Une formule gratuite pour découvrir la plateforme, des accès Premium pour progresser, et des offres dédiées aux centres de formation.</p></div>
   <span class="aps-pricing-pill">Tarifs en euros · TTC</span>
  </div>
- <div class="aps-pricing-grid aps-pricing-grid-four">
+ <div class="aps-pricing-switch" role="group" aria-label="Choisir le type d'offre">
+  <button type="button" class="aps-pricing-switch-btn is-active" id="apsPricingIndividual" aria-pressed="true" onclick="apsSetPricingAudience('individual')">Particulier</button>
+  <button type="button" class="aps-pricing-switch-btn" id="apsPricingCenter" aria-pressed="false" onclick="apsSetPricingAudience('center')">Centre de formation</button>
+ </div>
+ <div class="aps-pricing-grid aps-pricing-grid-four" id="apsPricingCards">
   <article class="aps-plan-card aps-individual-card">
    <div class="aps-plan-top"><span class="aps-plan-icon">01</span><span class="aps-plan-tag">APPRENANT</span></div>
    <h3>Individuel Free</h3><p>Pour découvrir la plateforme et commencer à s'entraîner gratuitement.</p>
@@ -825,7 +835,7 @@ main{max-width:1280px;padding:36px 28px 80px}
    <button type="button" class="btn aps-plan-cta" data-aps-plan="individual_monthly">Choisir Premium 30 jours</button>
    <small>Accès complet pendant 30 jours</small>
   </article>
-  <article class="aps-plan-card aps-center-card">
+  <article class="aps-plan-card aps-center-card" hidden>
    <div class="aps-plan-top"><span class="aps-plan-icon">04</span><span class="aps-plan-tag">CENTRE DE FORMATION</span></div>
    <h3>École Starter</h3><p>Pour un centre qui souhaite gérer une classe et suivre ses apprenants.</p>
    <div class="aps-price"><strong>50 €</strong><span>par mois · par établissement</span></div>
@@ -833,7 +843,7 @@ main{max-width:1280px;padding:36px 28px 80px}
    <button type="button" class="btn aps-plan-cta" data-aps-plan="center_starter_monthly">Choisir École Starter</button>
    <small>Abonnement mensuel</small>
   </article>
-  <article class="aps-plan-card aps-center-card aps-center-highlight">
+  <article class="aps-plan-card aps-center-card aps-center-highlight" hidden>
    <div class="aps-plan-top"><span class="aps-plan-icon">05</span><span class="aps-plan-tag">CENTRE DE FORMATION</span></div>
    <h3>École Premium</h3><p>Pour les établissements qui veulent piloter toutes leurs classes et leurs équipes.</p>
    <div class="aps-price"><strong>100 €</strong><span>par mois · par établissement</span></div>
@@ -844,6 +854,19 @@ main{max-width:1280px;padding:36px 28px 80px}
  </div>
  <div class="aps-pricing-footnote"><span class="aps-footnote-icon">i</span><span>Les tarifs sont affichés à titre de grille commerciale. Le paiement en ligne sera activé après configuration et vérification des offres dans Stripe ; aucun prélèvement ne sera lancé avant cette activation.</span></div>
 </section>
+<script>
+ window.apsSetPricingAudience = function(audience) {
+  const showCenters = audience === 'center';
+  document.querySelectorAll('#apsPricingCards .aps-individual-card').forEach(card => { card.hidden = showCenters; });
+  document.querySelectorAll('#apsPricingCards .aps-center-card').forEach(card => { card.hidden = !showCenters; });
+  const individual = document.getElementById('apsPricingIndividual');
+  const center = document.getElementById('apsPricingCenter');
+  individual.classList.toggle('is-active', !showCenters);
+  center.classList.toggle('is-active', showCenters);
+  individual.setAttribute('aria-pressed', String(!showCenters));
+  center.setAttribute('aria-pressed', String(showCenters));
+ };
+</script>
 
  <div class="stats" aria-label="Ta progression">
   <div class="stat"><strong id="statDone">0</strong><span>Questions répondues</span></div>
