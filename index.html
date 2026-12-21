@@ -2416,6 +2416,10 @@ function apsSetAuthMode(mode) {
   const login=mode==="login";
   apsEl("apsAuthView").hidden=false;
   if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
+  if(login){
+   apsEl("apsLoginForm").hidden=false;
+   apsEl("apsStudentLoginForm").hidden=true;
+  }
   apsEl("apsLoginView").hidden=!login;
   apsEl("apsSignupView").hidden=login;
   document.body.classList.toggle("aps-signup-mode",!login);
@@ -2835,11 +2839,19 @@ async function apsFinishSecure(){
 }
 
 async function apsRefreshRemoteStats(){
- if(!apsUser||!apsHasAccess)return;const org=apsCurrentOrg();if(!org)return;
- try{const {data,error}=await apsClient.from("quiz_attempts").select("score,correct_answers,total_questions,completed_at,mode").eq("organization_id",org.id).eq("user_id",apsUser.id).order("completed_at",{ascending:false}).limit(100);
-  if(error)throw error;if(!data?.length)return;
-  const done=data.reduce((n,x)=>n+Number(x.total_questions),0);const best=Math.max(...data.map(x=>Number(x.score)));
-  apsEl("statDone").textContent=String(done);apsEl("statBest").textContent=best.toFixed(1).replace(".",",")+"/20";
+ const doneEl=apsEl("statDone"),bestEl=apsEl("statBest");
+ if(doneEl)doneEl.textContent="0";
+ if(bestEl)bestEl.textContent="—";
+ if(!apsUser||!apsHasAccess)return;
+ const org=apsCurrentOrg();if(!org)return;
+ try{
+  const {data,error}=await apsClient.from("quiz_attempts").select("score,correct_answers,total_questions,completed_at,mode").eq("organization_id",org.id).eq("user_id",apsUser.id).order("completed_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  if(!data?.length)return;
+  const done=data.reduce((n,x)=>n+Number(x.total_questions),0);
+  const best=Math.max(...data.map(x=>Number(x.score)));
+  if(doneEl)doneEl.textContent=String(done);
+  if(bestEl)bestEl.textContent=best.toFixed(1).replace(".",",")+"/20";
  }catch(e){console.warn("Statistiques serveur",e);}
 }
 function apsProtect(fn,loadStudy=false,keepAppShell=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(false);if(!keepAppShell){apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;}return fn.apply(this,args);}catch(e){console.error("Révision APS",e);apsToast("Impossible de charger les questions : "+e.message);}};}
