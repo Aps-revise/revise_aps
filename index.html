@@ -1443,7 +1443,7 @@ async function apsRefreshContext() {
    apsEl("apsCompanyTitle").textContent=current.name||"Espace de gestion du centre";
   }
   apsEl("apsSpacesBlock").hidden=!!(isIndividual||isStudent);
-  apsEl("apsWorkspaceTools").hidden=true;
+  apsEl("apsWorkspaceTools").hidden=!!current;
   apsEl("apsSubscriptionBlock").hidden=isStudent;
   apsEl("apsAdminBlock").hidden=!(ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role)));
   apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
