@@ -1561,7 +1561,7 @@ document.querySelectorAll("[data-aps-open-login]").forEach(btn=>btn.addEventList
 document.querySelectorAll("[data-aps-open-signup]").forEach(btn=>btn.addEventListener("click",()=>apsOpenSignup(btn.dataset.apsOpenSignup)));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&apsEl("apsAccountOverlay").classList.contains("open"))apsCloseAccount();});
 
-apsEl("apsLoginForm").addEventListener("submit",apsLogin);apsEl("apsSignupForm").addEventListener("submit",apsSignup);apsEl("apsCodeForm").addEventListener("submit",apsRedeemCode);apsEl("apsWorkspaceForm").addEventListener("submit",apsCreateWorkspaceForm);
+apsEl("apsLoginForm").addEventListener("submit",apsLogin);apsEl("apsSignupForm").addEventListener("submit",apsSignup);apsEl("apsWorkspaceForm").addEventListener("submit",apsCreateWorkspaceForm);
 apsEl("apsSignupType").addEventListener("change",apsUpdateSignupTypeUI);
 document.querySelectorAll("[data-aps-signup-type]").forEach(button=>button.addEventListener("click",()=>{
  apsEl("apsSignupType").value=button.dataset.apsSignupType;apsUpdateSignupTypeUI();
