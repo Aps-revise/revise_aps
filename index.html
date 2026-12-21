@@ -694,6 +694,14 @@ main{max-width:1280px;padding:36px 28px 80px}
  #apsSignupAccountChoices .aps-account-choice{min-height:72px}
 }
 
+/* Navigation : visibilité stricte selon la session Supabase */
+button.aps-nav-login[hidden],
+button.aps-nav-cta[hidden],
+button.aps-nav-account[hidden]{display:none!important}
+button.aps-nav-login:not([hidden]),
+button.aps-nav-cta:not([hidden]),
+button.aps-nav-account:not([hidden]){display:inline-flex!important}
+
 /* Révise APS — compte utilisateur réorganisé */
 .aps-visually-hidden{display:none!important}
 .aps-account-card{
@@ -1212,10 +1220,13 @@ function apsToast(message) {
 }
 function apsMessage(message) { const el=apsEl("apsAccountMessage"); if(!el)return;el.textContent=message;el.classList.add("show"); }
 function apsSetSignedInUI(signedIn) {
-  apsEl("apsAccountOpen").hidden=!signedIn;
-  document.querySelectorAll(".aps-nav-login,.aps-nav-cta").forEach(button=>button.hidden=!!signedIn);
-  if(!signedIn) document.body.classList.remove("aps-dashboard-mode");
+  const authenticated=!!signedIn;
+  apsEl("apsAccountOpen").hidden=!authenticated;
+  document.querySelectorAll(".aps-nav-login,.aps-nav-cta").forEach(button=>button.hidden=authenticated);
+  document.body.classList.toggle("aps-authenticated",authenticated);
+  if(!authenticated) document.body.classList.remove("aps-dashboard-mode");
 }
+apsSetSignedInUI(false);
 function apsOpenAccount() {
   apsEl("apsAccountOverlay").classList.add("open");
   apsEl("apsAccountOverlay").setAttribute("aria-hidden","false");
@@ -1329,6 +1340,7 @@ async function apsRefreshContext() {
     apsContext=null;apsHasAccess=false;apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
     apsSetSignedInUI(false);apsEl("apsAccountOpen").textContent="Mon espace";return null;
   }
+  apsSetSignedInUI(true);
   apsSwitchLocalProgress(apsUser.id);
   const ctx=await apsInvoke("get-account-context");apsContext=ctx;
   const old=apsSelectedOrgId||localStorage.getItem("apsSelectedOrgId");
@@ -1604,6 +1616,7 @@ apsEl("apsManageBilling").addEventListener("click",apsManageBilling);apsEl("apsO
 apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsSetSignedInUI(false);apsCloseAccount();apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
 document.querySelectorAll("[data-aps-plan]").forEach(btn=>btn.addEventListener("click",()=>{if(!apsUser){apsOpenAccount();apsSetAuthMode("signup");return;}void apsStartCheckout(btn.dataset.apsPlan);}));
 apsClient.auth.onAuthStateChange((_event,session)=>{
+ apsSetSignedInUI(!!session?.user);
  if(_event==="PASSWORD_RECOVERY"){
   setTimeout(()=>{apsOpenAccount();apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=true;apsEl("apsRecoveryView").hidden=false;apsEl("apsAccountTitle").textContent="Nouveau mot de passe";apsEl("apsAuthSubtitle").textContent="Choisis un mot de passe sécurisé.";},0);
  }
@@ -1611,7 +1624,11 @@ apsClient.auth.onAuthStateChange((_event,session)=>{
  else{apsUser=null;apsContext=null;apsHasAccess=false;apsSetSignedInUI(false);apsCloseAccount();apsResetPrivateContent();}
 });
 // Initialisation silencieuse : le contenu de révision reste visible, mais les actions payantes sont protégées.
-apsClient.auth.getSession().then(async({data})=>{if(data.session){try{await apsRefreshContext();await apsRefreshRemoteStats();}catch(e){console.warn(e);}}});
+apsClient.auth.getSession().then(async({data})=>{
+ apsSetSignedInUI(!!data.session);
+ if(data.session){try{await apsRefreshContext();await apsRefreshRemoteStats();}catch(e){console.warn("Session détectée, chargement du compte impossible",e);}}
+ else{apsUser=null;apsContext=null;apsHasAccess=false;}
+});
 
 </script>
 <script>if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
