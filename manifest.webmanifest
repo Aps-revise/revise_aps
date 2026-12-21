@@ -1,0 +1,19 @@
+{
+  "name": "Révise APS — Formation Agent de sécurité privée",
+  "short_name": "Révise APS",
+  "description": "Fiches de révision, entraînements QCU et examen blanc.",
+  "lang": "fr-FR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
