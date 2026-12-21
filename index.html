@@ -1044,6 +1044,7 @@ body.aps-signup-mode #apsSignupChoiceView[hidden]{display:none!important}
 
 
 /* Espace applicatif séparé de la vitrine publique */
+[hidden]{display:none!important}
 .aps-app-shell{max-width:1240px;margin:0 auto;padding:36px 22px 70px;min-height:70vh}
 .aps-app-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px;padding:28px;border:1px solid #263d59;border-radius:22px;background:linear-gradient(120deg,#142b45,#101b2b)}
 .aps-app-top h1{font-size:clamp(28px,4vw,42px);margin:7px 0}.aps-app-top p{color:var(--muted);margin:0}
@@ -2002,17 +2003,17 @@ async function apsRefreshRemoteStats(){
   apsEl("statDone").textContent=String(done);apsEl("statBest").textContent=best.toFixed(1).replace(".",",")+"/20";
  }catch(e){console.warn("Statistiques serveur",e);}
 }
-function apsProtect(fn,loadStudy=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(false);return fn.apply(this,args);}catch(e){apsOpenAccount();apsToast("Contenu indisponible : "+e.message);}};}
+function apsProtect(fn,loadStudy=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(false);return fn.apply(this,args);}catch(e){apsOpenAccount();apsToast("Contenu indisponible : "+e.message);}};}
 startTheme=apsProtect(startTheme);startRandom=apsProtect(startRandom);startExam=apsProtect(startExam);startGuided=apsProtect(startGuided);openRevisionPage=apsProtect(openRevisionPage,true);showThemes=apsProtect(showThemes);
 const apsOriginalOpenCorrections=openCorrections;
-openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
+openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les corrigés sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
 finish=function(){void apsFinishSecure();};
 
 apsEl("apsPublicAppLink").addEventListener("click",apsShowApp);
-apsEl("apsAppAccount").addEventListener("click",async()=>{apsOpenAccount();try{await apsRefreshContext();}catch(e){apsToast("Chargement du compte impossible : "+e.message);}});
+apsEl("apsAppAccount").addEventListener("click",()=>apsOpenAccount());
 apsEl("apsConfigureAccount").addEventListener("click",()=>{apsOpenAccount();});
 apsEl("apsSchoolDashboard").addEventListener("click",apsOpenAdminDashboard);
-apsEl("apsSchoolManage").addEventListener("click",()=>{apsOpenAccount();});
+apsEl("apsSchoolManage").addEventListener("click",()=>apsEl("apsSchoolAdminMount").scrollIntoView({behavior:"smooth"}));
 apsEl("apsSchoolBilling").addEventListener("click",()=>{apsOpenAccount();});
 document.querySelectorAll("[data-aps-app-scroll]").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.apsAppScroll)?.scrollIntoView({behavior:"smooth"});}));
 document.querySelectorAll("[data-aps-app-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.apsAppAction;if(a==="revision")openRevisionPage();if(a==="corrections")openCorrections("all");if(a==="logout")apsEl("apsSignOut").click();}));
