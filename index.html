@@ -736,7 +736,7 @@ main{max-width:1280px;padding:36px 28px 80px}
 .aps-plan-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .aps-plan-actions .btn{min-height:48px;line-height:1.4;padding:10px 12px;font-size:11px}
 .aps-plan-actions[hidden]{display:none!important}
-#apsWorkspaceForm[hidden],#apsCodeForm[hidden],#apsJoinClassBlock[hidden],
+#apsWorkspaceForm[hidden],
 #apsWorkspaceSetupBlock[hidden],#apsWorkspaceTools[hidden],#apsOrgSelectorWrap[hidden],
 #apsCenterNameWrap[hidden],#apsWorkspaceNameWrap[hidden]{display:none!important}
 #apsWorkspaceType[hidden],#apsSignupType[hidden]{display:none!important}
@@ -1061,7 +1061,7 @@ main{max-width:1280px;padding:36px 28px 80px}
      <div class="aps-workspace-selector" id="apsOrgSelectorWrap" hidden><label for="apsOrgSelect">Espace utilisé pour ma progression</label><select id="apsOrgSelect"></select></div>
     </div>
     <div class="aps-block" id="apsWorkspaceTools">
-     <div class="aps-account-section-head"><div><h3>Mes accès</h3><p>Rejoins une classe ou termine la configuration de ton espace.</p></div><span class="aps-section-tag">ACCÈS</span></div>
+     <div class="aps-account-section-head"><div><h3>Configuration de l’espace</h3><p>Crée un espace personnel ou un espace entreprise.</p></div><span class="aps-section-tag">ESPACE</span></div>
      <div id="apsWorkspaceSetupBlock" class="aps-account-action">
       <h4>Créer mon espace</h4><p>Choisis un espace personnel ou un espace entreprise.</p>
       <form id="apsWorkspaceForm" class="aps-form">
@@ -1452,10 +1452,6 @@ async function apsSignup(ev){
   }
  }catch(e){apsToast("Inscription impossible : "+e.message);}
  finally{if(submit){submit.disabled=false;apsUpdateSignupTypeUI();}}
-}
-async function apsRedeemCode(ev){
- ev.preventDefault();try{const code=apsEl("apsClassCode").value.trim().toUpperCase();const r=await apsInvoke("redeem-class-code",{code});await apsRefreshContext();apsEl("apsClassCode").value="";apsToast("Tu as rejoint la classe.");}
- catch(e){apsToast("Code non accepté : "+e.message);}
 }
 async function apsCreateWorkspaceForm(ev){
  ev.preventDefault();const type=apsEl("apsWorkspaceType").value;const name=type==="individual"?([apsContext?.profile?.first_name,apsContext?.profile?.last_name].filter(Boolean).join(" ")||"Mon compte individuel"):apsEl("apsWorkspaceName").value.trim();
