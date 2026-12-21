@@ -2967,6 +2967,19 @@ document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.ad
  apsEl("apsWorkspaceType").value=button.dataset.apsWorkspaceType;apsUpdateWorkspaceTypeUI();
 }));
 apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
+// Lien d'invitation école : ouvre directement le formulaire élève avec le code prérempli.
+(function apsHandleSchoolInviteLink(){
+ const params=new URLSearchParams(location.search);
+ if(params.get("inscription")!=="eleve"||!params.get("code"))return;
+ const inviteCode=params.get("code").trim().toUpperCase();
+ if(inviteCode.length<6||inviteCode.length>80)return;
+ apsOpenAccount();
+ if(apsUser)return;
+ apsSetAuthMode("signup");
+ apsShowSignupForm("student");
+ apsEl("apsStudentClassCode").value=inviteCode;
+ apsEl("apsFirstName").focus({preventScroll:true});
+})();
 apsEl("apsOrgSelect").addEventListener("change",async()=>{apsSelectedOrgId=apsEl("apsOrgSelect").value;localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);await apsRefreshContext();});
 apsEl("apsManageBilling").addEventListener("click",apsManageBilling);apsEl("apsOpenDashboard").addEventListener("click",apsOpenAdminDashboard);
 apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsEl("apsPublicAppLink").hidden=true;apsEl("home").hidden=false;apsEl("apsAppShell").hidden=true;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsSetSignedInUI(false);apsCloseAccount();apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
