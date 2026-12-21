@@ -1,16 +1,24 @@
-## Hi there 👋
+# Révise APS
 
-<!--
-**loukaib34-gif/loukaib34-gif** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Plateforme de révision pour la formation d'Agent de prévention et de sécurité (APS).
 
-Here are some ideas to get you started:
+## Accès au site
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+https://aps-revise.github.io/revise_aps/
+
+## Fonctionnalités
+
+- Révisions et fiches pédagogiques
+- QCU et examens blancs
+- Corrections et suivi des résultats
+- Comptes individuels et espaces d'établissements
+- Accès des élèves par code d'école
+- Gestion des classes et des apprenants pour les centres de formation
+
+## Technologies
+
+- Interface web : HTML, CSS et JavaScript
+- Authentification, données et fonctions serveur : Supabase
+- Hébergement : GitHub Pages
+
+Les paiements en ligne nécessitent encore la configuration des produits et tarifs Stripe dans Supabase.
