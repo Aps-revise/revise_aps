@@ -873,7 +873,7 @@ async function apsOpenAdminDashboard(){
  }catch(e){box.innerHTML='<p class="aps-muted">Tableau de bord indisponible : '+apsEsc(e.message)+'</p>';}
 }
 async function apsLoadQuestionBank(withAnswers=false){
- const org=apsCurrentOrg();if(!org||!org.has_access)throw new Error("subscription_required");
+ const org=apsCurrentOrg();if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
  if(apsQuestionCacheOrg===org.id&&(!withAnswers||apsQuestionCacheWithAnswers)&&BANK.length)return BANK;
  const endpoint=withAnswers?"get-question-corrections":"get-questions";
  const data=await apsInvoke(endpoint,{organization_id:org.id});
@@ -883,7 +883,7 @@ async function apsLoadQuestionBank(withAnswers=false){
  return BANK;
 }
 async function apsLoadStudyContent(){
- const org=apsCurrentOrg();if(!org||!org.has_access)throw new Error("subscription_required");
+ const org=apsCurrentOrg();if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
  if(!Object.keys(STUDY).length){
   const data=await apsInvoke("get-study-content",{organization_id:org.id});
   STUDY=data.study||{};REV_ORDER=data.order||Object.keys(STUDY);
@@ -902,7 +902,7 @@ async function apsFinishSecure(){
  if(apsFinishBusy)return;apsFinishBusy=true;stopExamTimer();
  try{
   const org=apsCurrentOrg();if(!apsUser||!org||!org.has_access)throw new Error("subscription_required");
-  const payload={organization_id:org.id,mode:lastConfig?.type||"random",topic:lastConfig?.theme||null,answers:current.map((q,i)=>({id:q.id,answer:answers[i]})),duration_seconds:null};
+  const payload={organization_id:org.id,mode:lastConfig?.type==="guided"?"random":(lastConfig?.type||"random"),topic:lastConfig?.theme||null,answers:current.map((q,i)=>({id:q.id,answer:Number.isInteger(answers[i])?answers[i]:null})),duration_seconds:null};
   const data=await apsInvoke("save-attempt",payload);
   const correct=Number(data.attempt.correct_answers),total=Number(data.attempt.total_questions),score20=Number(data.attempt.score),passed=!!data.passed;
   apsVerifiedReview=data.review||[];
