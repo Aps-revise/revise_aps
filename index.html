@@ -1783,7 +1783,7 @@ async function apsRefreshContext() {
   const pform=apsEl("apsPlatformInviteForm");if(pform)pform.addEventListener("submit",apsInvitePlatformAdmin);
   const cform=apsEl("apsCenterInviteForm");if(cform)cform.addEventListener("submit",apsInviteCenterMember);
   const codeBtn=apsEl("apsCreateClassCode");if(codeBtn)codeBtn.addEventListener("click",apsCreateClassCode);
-  await apsRegisterDevice();
+  void apsRegisterDevice();
   if(typeof updateStats==="function")updateStats();
   if(!current&&!ctx.platform_admin)apsMessage("Ton compte est bien connecté. Choisis maintenant un compte personnel ou entreprise pour configurer ton espace.");
   else if(apsHasAccess)apsMessage("Ton accès est actif. Tes résultats peuvent être enregistrés dans ton espace.");
@@ -2076,12 +2076,8 @@ apsClient.auth.onAuthStateChange((_event,session)=>{
  if(session?.user){setTimeout(async()=>{try{await apsRefreshContext();await apsEnsurePendingWorkspace();await apsRefreshRemoteStats();}catch(e){console.warn("Compte Révise APS",e);apsToast("Compte connecté, mais la configuration de l'espace n'a pas abouti : "+e.message);}},0);}
  else{apsUser=null;apsContext=null;apsHasAccess=false;apsSetSignedInUI(false);apsEl("apsPublicAppLink").hidden=true;apsEl("home").hidden=false;apsEl("apsAppShell").hidden=true;apsCloseAccount();apsResetPrivateContent();}
 });
-// Initialisation silencieuse : le contenu de révision reste visible, mais les actions payantes sont protégées.
-apsClient.auth.getSession().then(async({data})=>{
- apsSetSignedInUI(!!data.session);
- if(data.session){try{await apsRefreshContext();await apsRefreshRemoteStats();}catch(e){console.warn("Session détectée, chargement du compte impossible",e);}}
- else{apsUser=null;apsContext=null;apsHasAccess=false;}
-});
+// Supabase émet INITIAL_SESSION via onAuthStateChange : pas besoin d’un second getSession().
+// Cela évite de charger deux fois le contexte, les appareils et les statistiques au démarrage.
 
 </script>
 <script>if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
