@@ -62,7 +62,7 @@ if (!html.includes('data-aps-signup-type="individual"')
 
 if (!html.includes('functions.invoke("create-student-account"')
  || !html.includes('mode:"login"')
- || !html.includes('functions.invoke("save-attempt"')) {
+ || !html.includes('apsInvoke("save-attempt"')) {
   fail("Student onboarding, school login or quiz-result submission wiring is missing");
 } else {
   pass("Student onboarding, school login and quiz-result submission wiring is present");
