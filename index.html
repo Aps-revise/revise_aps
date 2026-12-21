@@ -1513,7 +1513,7 @@ function openCorrections(mode='all'){
  $('correctionSearch').value='';$('correctionTheme').value='all';
  renderCorrections();window.scrollTo(0,0);
 }
-function closeCorrections(){ $('correctionsPage').classList.add('hidden'); $(correctionReturn).classList.remove('hidden'); window.scrollTo(0,0); }
+function closeCorrections(){ $('correctionsPage').classList.add('hidden'); if(correctionReturn==='apsAppShell'&&apsUser)apsShowApp();else $(correctionReturn).classList.remove('hidden'); window.scrollTo(0,0); }
 function setCorrectionFilter(mode){correctionFilter=mode;$('filterAll').classList.toggle('active',mode==='all');$('filterWrong').classList.toggle('active',mode==='wrong');renderCorrections()}
 function renderCorrections(){
  const search=($('correctionSearch').value||'').trim().toLocaleLowerCase('fr');
@@ -2048,7 +2048,7 @@ document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.ad
 apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
 apsEl("apsOrgSelect").addEventListener("change",async()=>{apsSelectedOrgId=apsEl("apsOrgSelect").value;localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);await apsRefreshContext();});
 apsEl("apsManageBilling").addEventListener("click",apsManageBilling);apsEl("apsOpenDashboard").addEventListener("click",apsOpenAdminDashboard);
-apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsSetSignedInUI(false);apsCloseAccount();apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
+apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsEl("apsPublicAppLink").hidden=true;apsEl("home").hidden=false;apsEl("apsAppShell").hidden=true;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsSetSignedInUI(false);apsCloseAccount();apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
 document.querySelectorAll("[data-aps-plan]").forEach(btn=>btn.addEventListener("click",()=>{if(!apsUser){apsOpenAccount();apsSetAuthMode("signup");return;}void apsStartCheckout(btn.dataset.apsPlan);}));
 apsClient.auth.onAuthStateChange((_event,session)=>{
  apsSetSignedInUI(!!session?.user);
