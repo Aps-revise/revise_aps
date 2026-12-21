@@ -1052,7 +1052,7 @@ async function apsResetPassword(){
  const email=apsEl("apsLoginEmail").value.trim();
  if(!email){apsToast("Saisis ton adresse e-mail avant de demander la réinitialisation.");return;}
  try{
-  const redirectTo=location.origin+location.pathname+"?recovery=1";
+  const redirectTo=location.origin+location.pathname;
   const {error}=await apsClient.auth.resetPasswordForEmail(email,{redirectTo});
   if(error)throw error;
   apsToast("Un e-mail de réinitialisation vient de t'être envoyé.");
@@ -1140,12 +1140,35 @@ async function apsRegisterDevice(){
   await apsClient.from("registered_devices").upsert({user_id:apsUser.id,device_id:deviceId,device_name:deviceName,last_seen_at:new Date().toISOString()},{onConflict:"user_id,device_id"});
  }catch(e){console.warn("Enregistrement appareil",e);}
 }
+let apsCreateWorkspacePromise=null;
 async function apsCreateWorkspace(type,name){
- const result=await apsInvoke("create-workspace",{organization_type:type,name});
- localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
- await apsRefreshContext();
- if(!apsHasAccess)apsMessage("Espace créé. L'accès complet sera activé après souscription.");
- return result;
+ if(apsCreateWorkspacePromise)return apsCreateWorkspacePromise;
+ apsCreateWorkspacePromise=(async()=>{
+  const result=await apsInvoke("create-workspace",{organization_type:type,name});
+  localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
+  await apsRefreshContext();
+  if(!apsHasAccess)apsMessage("Espace créé. L'accès complet sera activé après souscription.");
+  return result;
+ })();
+ try{return await apsCreateWorkspacePromise;}
+ finally{apsCreateWorkspacePromise=null;}
+}
+async function apsEnsurePendingWorkspace(){
+ if(!apsUser)return null;
+ const organizations=apsContext?.organizations||[];
+ if(organizations.length){
+  localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
+  return null;
+ }
+ const metadata=apsUser.user_metadata||{};
+ const type=localStorage.getItem("apsPendingWorkspaceType")||metadata.aps_account_type;
+ if(type!=="individual"&&type!=="training_center")return null;
+ const first=String(apsContext?.profile?.first_name||metadata.first_name||"").trim();
+ const last=String(apsContext?.profile?.last_name||metadata.last_name||"").trim();
+ const savedName=String(localStorage.getItem("apsPendingWorkspaceName")||metadata.aps_organization_name||"").trim();
+ const name=type==="individual"?(savedName||[first,last].filter(Boolean).join(" ")||"Compte individuel"):savedName;
+ if(name.length<2||name.length>120)throw new Error("Nom d'espace invalide");
+ return apsCreateWorkspace(type,name);
 }
 async function apsLogin(ev){
  ev.preventDefault();const email=apsEl("apsLoginEmail").value.trim();const password=apsEl("apsLoginPassword").value;
@@ -1153,22 +1176,44 @@ async function apsLogin(ev){
  catch(e){apsToast("Connexion impossible : "+e.message);}
 }
 async function apsSignup(ev){
- ev.preventDefault();const first=apsEl("apsFirstName").value.trim(),last=apsEl("apsLastName").value.trim(),email=apsEl("apsSignupEmail").value.trim(),password=apsEl("apsSignupPassword").value,type=apsEl("apsSignupType").value,center=apsEl("apsCenterName").value.trim();
+ ev.preventDefault();
+ const first=apsEl("apsFirstName").value.trim(),last=apsEl("apsLastName").value.trim();
+ const email=apsEl("apsSignupEmail").value.trim(),password=apsEl("apsSignupPassword").value;
+ const type=apsEl("apsSignupType").value,center=apsEl("apsCenterName").value.trim();
+ if(!first||!last){apsToast("Renseigne ton prénom et ton nom.");return;}
+ if(password.length<8){apsToast("Le mot de passe doit contenir au moins 8 caractères.");return;}
+ if(!["individual","student","training_center"].includes(type)){apsToast("Choisis un type de compte valide.");return;}
  if(type==="training_center"&&center.length<2){apsToast("Indique le nom de ton centre.");return;}
- localStorage.setItem("apsPendingWorkspaceType",type);localStorage.setItem("apsPendingWorkspaceName",center);
+ const workspaceName=type==="individual"?([first,last].filter(Boolean).join(" ")||"Compte individuel"):type==="training_center"?center:"";
+ const submit=apsEl("apsSignupForm").querySelector('button[type="submit"]');
+ if(submit?.disabled)return;
+ if(submit){submit.disabled=true;submit.textContent="Création du compte…";}
+ localStorage.setItem("apsPendingWorkspaceType",type);
+ localStorage.setItem("apsPendingWorkspaceName",workspaceName);
  try{
-  const {data,error}=await apsClient.auth.signUp({email,password,options:{data:{first_name:first,last_name:last}}});
+  const {data,error}=await apsClient.auth.signUp({
+   email,password,
+   options:{data:{
+    first_name:first,last_name:last,
+    aps_account_type:type,
+    aps_organization_name:workspaceName
+   }}
+  });
   if(error)throw error;
   if(data.session){
-    await apsRefreshContext();
-    if(type==="individual"||type==="training_center")await apsCreateWorkspace(type,type==="individual"?[first,last].filter(Boolean).join(" ")||"Compte individuel":center);
-    else{localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");apsMessage("Compte créé. Connecte-toi ensuite avec le code transmis par ton centre.");}
-    apsToast("Compte créé.");
+   await apsRefreshContext();
+   if(type==="individual"||type==="training_center")await apsEnsurePendingWorkspace();
+   else{
+    localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
+    apsMessage("Compte créé. Saisis ensuite le code transmis par ton centre pour rejoindre ta classe.");
+   }
+   apsToast("Compte créé. Ton espace est prêt.");
   }else{
-    apsToast("Compte créé. Vérifie ton e-mail, puis connecte-toi pour terminer la configuration.");
-    apsSetAuthMode("login");
+   apsToast("Compte créé. Vérifie ta boîte e-mail, valide le lien reçu, puis connecte-toi. Ton espace sera créé automatiquement.");
+   apsSetAuthMode("login");
   }
  }catch(e){apsToast("Inscription impossible : "+e.message);}
+ finally{if(submit){submit.disabled=false;submit.textContent="Créer mon compte →";}}
 }
 async function apsRedeemCode(ev){
  ev.preventDefault();try{const code=apsEl("apsClassCode").value.trim().toUpperCase();const r=await apsInvoke("redeem-class-code",{code});await apsRefreshContext();apsEl("apsClassCode").value="";apsToast("Tu as rejoint la classe.");}
@@ -1293,7 +1338,7 @@ apsClient.auth.onAuthStateChange((_event,session)=>{
  if(_event==="PASSWORD_RECOVERY"){
   setTimeout(()=>{apsOpenAccount();apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=true;apsEl("apsRecoveryView").hidden=false;apsEl("apsAccountTitle").textContent="Nouveau mot de passe";apsEl("apsAuthSubtitle").textContent="Choisis un mot de passe sécurisé.";},0);
  }
- if(session?.user){setTimeout(async()=>{try{await apsRefreshContext();if(apsUser&&(apsContext?.organizations||[]).length===0){const type=localStorage.getItem("apsPendingWorkspaceType");if(type==="individual"||type==="training_center"){const n=localStorage.getItem("apsPendingWorkspaceName")||([apsContext.profile?.first_name,apsContext.profile?.last_name].filter(Boolean).join(" ")||"Compte individuel");await apsCreateWorkspace(type,n);}}await apsRefreshRemoteStats();}catch(e){console.warn("Compte Révise APS",e);}},0);}
+ if(session?.user){setTimeout(async()=>{try{await apsRefreshContext();await apsEnsurePendingWorkspace();await apsRefreshRemoteStats();}catch(e){console.warn("Compte Révise APS",e);apsToast("Compte connecté, mais la configuration de l'espace n'a pas abouti : "+e.message);}},0);}
  else{apsUser=null;apsContext=null;apsHasAccess=false;apsResetPrivateContent();}
 });
 // Initialisation silencieuse : le contenu de révision reste visible, mais les actions payantes sont protégées.
