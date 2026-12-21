@@ -662,6 +662,23 @@ main{max-width:1280px;padding:36px 28px 80px}
 /* Garde-fou : hidden doit rester prioritaire sur les formulaires en display:grid */
 #apsLoginView[hidden],#apsSignupView[hidden],#apsLoginForm[hidden],#apsSignupForm[hidden],#apsRecoveryView[hidden],#apsAccountView[hidden]{display:none!important}
 
+
+/* Inscription : parcours personnel, entreprise et élève */
+#apsSignupAccountChoices.aps-signup-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#apsSignupAccountChoices .aps-account-choice{min-height:112px;padding:12px 10px;gap:8px}
+#apsSignupAccountChoices .aps-choice-copy strong{font-size:11px}
+#apsSignupAccountChoices .aps-choice-copy small{font-size:9px;line-height:1.45}
+.aps-signup-credentials{display:grid;gap:9px}
+.aps-signup-credentials[hidden],#apsStudentClassCodeWrap[hidden]{display:none!important}
+#apsStudentClassCodeWrap{display:grid;gap:8px;padding:14px;border:1px solid #3c6388;border-radius:13px;background:linear-gradient(140deg,#142d47,#102035)}
+#apsStudentClassCodeWrap label{font-size:11px;font-weight:850;color:#c9def5}
+#apsStudentClassCode{width:100%;padding:13px;border:1px solid #45698f;border-radius:11px;background:#091729;color:#fff;font:inherit;font-size:15px;letter-spacing:1.5px;text-transform:uppercase}
+#apsSignupButtonText{display:inline}
+@media(max-width:850px){
+ #apsSignupAccountChoices.aps-signup-choice-grid{grid-template-columns:1fr}
+ #apsSignupAccountChoices .aps-account-choice{min-height:72px}
+}
+
 /* Révise APS — compte utilisateur réorganisé */
 .aps-visually-hidden{display:none!important}
 .aps-account-card{
@@ -1005,17 +1022,27 @@ main{max-width:1280px;padding:36px 28px 80px}
      <div class="aps-auth-page-heading"><span class="aps-auth-page-step">NOUVEAU SUR RÉVISE APS</span><h3>Créer un compte</h3><p>Renseigne tes informations pour créer ton espace personnel ou celui de ton centre.</p></div>
      <form id="apsSignupForm" class="aps-form">
       <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
-      <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
-      <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
       <div class="aps-choice-label">Quel type de compte souhaites-tu créer ?</div>
-      <div class="aps-account-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Type de compte">
-       <button type="button" class="aps-account-choice is-selected" data-aps-signup-type="individual" aria-pressed="true"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Compte personnel</strong><small>Pour réviser seul et rejoindre une classe avec un code.</small></span><span class="aps-choice-check">✓</span></button>
-       <button type="button" class="aps-account-choice" data-aps-signup-type="training_center" aria-pressed="false"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Compte entreprise</strong><small>Pour un centre de formation, gérer une équipe et ses élèves.</small></span><span class="aps-choice-check">✓</span></button>
+      <div class="aps-account-choice-grid aps-signup-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Type de compte">
+       <button type="button" class="aps-account-choice is-selected" data-aps-signup-type="individual" aria-pressed="true"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Compte personnel</strong><small>Un espace autonome pour réviser. Aucun code nécessaire.</small></span><span class="aps-choice-check">✓</span></button>
+       <button type="button" class="aps-account-choice" data-aps-signup-type="training_center" aria-pressed="false"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Compte entreprise</strong><small>Pour gérer un centre, ses formateurs et ses élèves.</small></span><span class="aps-choice-check">✓</span></button>
+       <button type="button" class="aps-account-choice" data-aps-signup-type="student" aria-pressed="false"><span class="aps-choice-number">03</span><span class="aps-choice-copy"><strong>Compte élève</strong><small>Pour rejoindre ton école avec le code communiqué par le centre.</small></span><span class="aps-choice-check">✓</span></button>
       </div>
-      <select id="apsSignupType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true"><option value="individual">Compte personnel</option><option value="training_center">Compte entreprise</option></select>
-      <p class="aps-field-hint" id="apsSignupTypeHint">Ton espace personnel te permettra de réviser et de rejoindre une classe avec son code.</p>
+      <select id="apsSignupType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true">
+       <option value="individual">Compte personnel</option><option value="training_center">Compte entreprise</option><option value="student">Compte élève</option>
+      </select>
+      <div id="apsSignupCredentials" class="aps-signup-credentials">
+       <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
+       <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
+      </div>
+      <div id="apsStudentClassCodeWrap" hidden>
+       <label for="apsStudentClassCode">Code fourni par ton école</label>
+       <input id="apsStudentClassCode" minlength="6" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Saisis le code de ta classe">
+       <p class="aps-field-hint">Aucune adresse e-mail ni aucun mot de passe à créer. Pour retrouver ton compte sur un autre appareil, saisis les mêmes nom, prénom et code.</p>
+      </div>
+      <p class="aps-field-hint" id="apsSignupTypeHint">Ton compte personnel crée directement ton espace de révision, sans code d'école.</p>
       <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom de l'entreprise ou du centre</label><input id="apsCenterName" maxlength="120" autocomplete="organization" placeholder="Nom de ton organisme"></div>
-      <button class="btn aps-auth-submit" type="submit">Créer mon compte <span>→</span></button>
+      <button class="btn aps-auth-submit" type="submit"><span id="apsSignupButtonText">Créer mon compte</span><span>→</span></button>
       <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
      </form>
     </section>
@@ -1035,10 +1062,6 @@ main{max-width:1280px;padding:36px 28px 80px}
     </div>
     <div class="aps-block" id="apsWorkspaceTools">
      <div class="aps-account-section-head"><div><h3>Mes accès</h3><p>Rejoins une classe ou termine la configuration de ton espace.</p></div><span class="aps-section-tag">ACCÈS</span></div>
-     <div id="apsJoinClassBlock" class="aps-account-action">
-      <h4>Rejoindre une classe</h4><p>Utilise le code communiqué par ton centre de formation.</p>
-      <form id="apsCodeForm" class="aps-inline-form"><input id="apsClassCode" placeholder="Code de classe" minlength="6" required><button class="btn" type="submit">Rejoindre la classe</button></form>
-     </div>
      <div id="apsWorkspaceSetupBlock" class="aps-account-action">
       <h4>Créer mon espace</h4><p>Choisis un espace personnel ou un espace entreprise.</p>
       <form id="apsWorkspaceForm" class="aps-form">
@@ -1185,11 +1208,22 @@ function apsSetAuthMode(mode) {
 }
 function apsUpdateSignupTypeUI(){
  const type=apsEl("apsSignupType").value;
- const company=type==="training_center";
+ const company=type==="training_center",student=type==="student";
+ const credentials=apsEl("apsSignupCredentials");
+ const email=apsEl("apsSignupEmail"),password=apsEl("apsSignupPassword");
+ const code=apsEl("apsStudentClassCode");
  apsEl("apsCenterNameWrap").hidden=!company;
+ credentials.hidden=student;
+ email.disabled=student;email.required=!student;
+ password.disabled=student;password.required=!student;
+ apsEl("apsStudentClassCodeWrap").hidden=!student;
+ code.disabled=!student;code.required=student;
+ apsEl("apsSignupButtonText").textContent=student?"Créer / retrouver mon compte élève":"Créer mon compte";
  apsEl("apsSignupTypeHint").textContent=company
   ?"Crée l'espace de ton entreprise ou de ton centre. Tu pourras ensuite inviter les formateurs et gérer les accès des élèves."
-  :"Ton espace personnel te permettra de réviser à ton rythme et de rejoindre une classe avec le code de ton centre.";
+  :student
+   ?"Renseigne uniquement ton prénom, ton nom et le code communiqué par ton école. Ton compte élève sera rattaché à ce centre."
+   :"Ton compte personnel crée directement ton espace de révision. Aucun code d'école n'est nécessaire.";
  document.querySelectorAll("#apsSignupAccountChoices [data-aps-signup-type]").forEach(button=>{
   const selected=button.dataset.apsSignupType===type;
   button.classList.toggle("is-selected",selected);
@@ -1290,9 +1324,8 @@ async function apsRefreshContext() {
     ?(current.organization_type==="training_center"?(role==="student"?"Élève dans un centre":"Compte entreprise · "+(roleLabels[role]||"Membre")):"Compte personnel")
     :"Compte à configurer";
   const isCompany=current?.organization_type==="training_center";
-  apsEl("apsJoinClassBlock").hidden=isCompany;
   apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
-  apsEl("apsWorkspaceTools").hidden=orgs.length>0&&isCompany;
+  apsEl("apsWorkspaceTools").hidden=orgs.length>0;
   apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Abonnement actif · ${current.subscription?.plan_code||"Offre active"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:!current?"Choisis d'abord un type d'espace. Les offres adaptées à ton compte seront ensuite affichées.":isCompany&&role==="student"?"L'accès à cet espace est géré par ton centre de formation.": "Aucun abonnement actif. Choisis l'offre correspondant à ton espace pour débloquer les entraînements.";
   const canPurchase=!!ctx.platform_admin||!!current&&(current.organization_type==="individual"||["owner","admin"].includes(role));
   const planActions=apsEl("apsSubscriptionBlock").querySelector(".aps-plan-actions");
@@ -1366,19 +1399,40 @@ async function apsLogin(ev){
 async function apsSignup(ev){
  ev.preventDefault();
  const first=apsEl("apsFirstName").value.trim(),last=apsEl("apsLastName").value.trim();
- const email=apsEl("apsSignupEmail").value.trim(),password=apsEl("apsSignupPassword").value;
  const type=apsEl("apsSignupType").value,center=apsEl("apsCenterName").value.trim();
- if(!first||!last){apsToast("Renseigne ton prénom et ton nom.");return;}
- if(password.length<8){apsToast("Le mot de passe doit contenir au moins 8 caractères.");return;}
- if(!["individual","student","training_center"].includes(type)){apsToast("Choisis un type de compte valide.");return;}
- if(type==="training_center"&&center.length<2){apsToast("Indique le nom de ton centre.");return;}
- const workspaceName=type==="individual"?([first,last].filter(Boolean).join(" ")||"Compte individuel"):type==="training_center"?center:"";
+ const email=apsEl("apsSignupEmail").value.trim(),password=apsEl("apsSignupPassword").value;
  const submit=apsEl("apsSignupForm").querySelector('button[type="submit"]');
  if(submit?.disabled)return;
- if(submit){submit.disabled=true;submit.textContent="Création du compte…";}
- localStorage.setItem("apsPendingWorkspaceType",type);
- localStorage.setItem("apsPendingWorkspaceName",workspaceName);
+ if(!first||!last){apsToast("Renseigne ton prénom et ton nom.");return;}
+ if(!["individual","training_center","student"].includes(type)){apsToast("Choisis un type de compte valide.");return;}
+ if(type==="training_center"&&center.length<2){apsToast("Indique le nom de ton centre.");return;}
+ const code=apsEl("apsStudentClassCode").value.trim().toUpperCase();
+ if(type==="student"&&(code.length<6||code.length>80)){apsToast("Saisis le code communiqué par ton école.");return;}
+ if(type!=="student"&&password.length<8){apsToast("Le mot de passe doit contenir au moins 8 caractères.");return;}
+ if(submit){submit.disabled=true;}
  try{
+  if(type==="student"){
+   if(submit)submit.innerHTML="Création du compte élève…";
+   const {data,error}=await apsClient.functions.invoke("create-student-account",{body:{first_name:first,last_name:last,code}});
+   if(error){
+    let payload=null;
+    try{payload=await error.context?.json();}catch{}
+    throw new Error(payload?.message||data?.message||"Impossible de créer le compte élève. Vérifie le code de ton école.");
+   }
+   if(data?.error)throw new Error(data.message||"Code école invalide.");
+   if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error("La session du compte élève n'a pas pu être créée.");
+   const {error:sessionError}=await apsClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+   if(sessionError)throw sessionError;
+   localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
+   await apsRefreshContext();
+   apsToast(data.existing_account?"Ton compte élève a été retrouvé.":"Ton compte élève a été créé et rattaché à ton école.");
+   return;
+  }
+
+  if(submit)submit.innerHTML="Création du compte…";
+  const workspaceName=type==="individual"?([first,last].filter(Boolean).join(" ")||"Compte individuel"):center;
+  localStorage.setItem("apsPendingWorkspaceType",type);
+  localStorage.setItem("apsPendingWorkspaceName",workspaceName);
   const {data,error}=await apsClient.auth.signUp({
    email,password,
    options:{data:{
@@ -1391,17 +1445,13 @@ async function apsSignup(ev){
   if(data.session){
    await apsRefreshContext();
    if(type==="individual"||type==="training_center")await apsEnsurePendingWorkspace();
-   else{
-    localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
-    apsMessage("Compte créé. Saisis ensuite le code transmis par ton centre pour rejoindre ta classe.");
-   }
    apsToast("Compte créé. Ton espace est prêt.");
   }else{
    apsToast("Compte créé. Vérifie ta boîte e-mail, valide le lien reçu, puis connecte-toi. Ton espace sera créé automatiquement.");
    apsSetAuthMode("login");
   }
  }catch(e){apsToast("Inscription impossible : "+e.message);}
- finally{if(submit){submit.disabled=false;submit.textContent="Créer mon compte →";}}
+ finally{if(submit){submit.disabled=false;apsUpdateSignupTypeUI();}}
 }
 async function apsRedeemCode(ev){
  ev.preventDefault();try{const code=apsEl("apsClassCode").value.trim().toUpperCase();const r=await apsInvoke("redeem-class-code",{code});await apsRefreshContext();apsEl("apsClassCode").value="";apsToast("Tu as rejoint la classe.");}
