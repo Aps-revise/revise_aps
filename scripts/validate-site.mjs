@@ -68,6 +68,29 @@ if (!html.includes('functions.invoke("create-student-account"')
   pass("Student onboarding, school login and quiz-result submission wiring is present");
 }
 
+if (!html.includes('id="apsStudentLoginForm"')
+ || !html.includes('apsEl("apsStudentLoginForm").addEventListener("submit",apsStudentLogin)')
+ || !html.includes('mode:"login"')) {
+  fail("The school-code login path is missing or not wired");
+} else {
+  pass("School-code student login form is wired");
+}
+
+if (!html.includes('if(login){')
+ || !html.includes('apsEl("apsLoginForm").hidden=false;')
+ || !html.includes('apsEl("apsStudentLoginForm").hidden=true;')) {
+  fail("The normal login form does not reset after student login");
+} else {
+  pass("Login view resets to the standard email/password form");
+}
+
+if (!html.includes('if(doneEl)doneEl.textContent="0";')
+ || !html.includes('if(bestEl)bestEl.textContent="—";')) {
+  fail("Remote progress counters are not reset between accounts");
+} else {
+  pass("Progress counters reset before loading another account");
+}
+
 if (/SUPABASE_SERVICE_ROLE_KEY|sb_secret_[A-Za-z0-9_]+/.test(html)) {
   fail("A server-side Supabase secret appears in the public HTML");
 } else {
