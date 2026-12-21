@@ -2353,7 +2353,7 @@ function renderQuestion(resetTimer=true){
  if(resetTimer)startExamTimer();
 }
 function choose(i){
- if(answers[index]!==null)return;
+ if(lastConfig?.type==="random"&&confirmedAnswers[index])return;
  answers[index]=i;renderQuestion(false);
  if(guided){$("explainBox").classList.remove("hidden");$("explainText").textContent="Ta réponse sera corrigée à la fin de la série. La correction est vérifiée par Révise APS.";$("nextBtn").textContent=index===current.length-1?"Terminer la révision":"Question suivante";}
 }
