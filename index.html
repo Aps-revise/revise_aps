@@ -640,6 +640,18 @@ main{max-width:1280px;padding:36px 28px 80px}
 @media(max-width:850px){main{padding:24px 16px 55px}.nav{padding:11px 15px}.brand-logo{width:38px;height:38px}.brand{font-size:14px}.brand-sub{display:none}.nav-right{gap:7px}.aps-nav-login{display:none}.aps-nav-cta,.aps-nav-account{font-size:10px;padding:9px 10px}.aps-hero{grid-template-columns:1fr;min-height:0;padding:37px 0 25px}.aps-hero h1{font-size:clamp(38px,11vw,52px);letter-spacing:-1.8px}.aps-hero-lead{font-size:14px}.aps-hero-preview{min-height:0;padding:19px}.aps-preview-title{margin-top:24px}.aps-preview-title strong{font-size:20px}.aps-trust-strip{justify-content:flex-start;gap:11px}.aps-trust-strip>span:first-child{width:100%}.aps-pricing-redesign{margin:40px 0}.aps-section-heading{display:block}.aps-pricing-pill{display:inline-block;margin-top:14px}.aps-pricing-grid-four{grid-template-columns:1fr}.aps-plan-card p{min-height:0}.aps-feature-grid{grid-template-columns:1fr 1fr}.aps-feature-card{min-height:180px;padding:16px}.aps-account-overlay{padding:8px}.aps-overlay{padding:8px;align-items:flex-end}.aps-account-card{grid-template-columns:1fr;width:100%;height:min(94vh,900px);max-height:94vh;border-radius:21px 21px 10px 10px;overflow:auto}.aps-auth-visual{padding:18px 20px;min-height:190px;border-right:0;border-bottom:1px solid #355270}.aps-auth-visual-copy{padding:20px 0;margin:0}.aps-auth-visual-copy h2{font-size:22px;margin:9px 0 6px;max-width:440px}.aps-auth-visual-copy>p{font-size:10px;max-width:470px}.aps-auth-benefits{display:none}.aps-auth-visual-foot{font-size:8px}.aps-account-content{overflow:visible;padding:22px 19px 20px}.aps-account-head{margin-bottom:14px}.aps-account-head h2{font-size:21px}.aps-account-legal{margin-top:18px}.aps-account-footer{flex-direction:column-reverse}.aps-account-footer .btn{width:100%}.aps-inline-form{flex-direction:column}.aps-inline-form .btn{width:100%}.aps-admin-row{grid-template-columns:1.2fr .8fr .55fr .7fr}.aps-admin-row>*:nth-child(5){display:none}}
 @media(max-width:390px){.aps-feature-grid{grid-template-columns:1fr}.aps-two-cols{grid-template-columns:1fr 1fr}.aps-plan-actions{grid-template-columns:1fr}.aps-hero-proof{gap:8px}.aps-hero-proof span{font-size:9px}.aps-auth-visual-foot{gap:7px}.aps-pricing-pill{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Connexion et inscription : deux écrans réellement séparés */
+.aps-auth-tabs{display:none!important}
+.aps-auth-page{animation:apsAuthEnter .22s ease both}
+.aps-auth-page[hidden]{display:none!important}
+.aps-auth-page-heading{padding:17px 18px;margin:8px 0 17px;border:1px solid #2e4968;border-radius:15px;background:linear-gradient(125deg,#18314e,#122238)}
+.aps-auth-page-step{font-size:9px;letter-spacing:1.35px;font-weight:900;color:#91bdF4}
+.aps-auth-page-heading h3{margin:5px 0 3px;font-size:23px;letter-spacing:-.5px;color:#f4f7fc}
+.aps-auth-page-heading p{margin:0;color:#aebfd3;font-size:12px;line-height:1.55}
+.aps-auth-page .aps-form{margin-top:0}
+@keyframes apsAuthEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.aps-auth-page{animation:none}}
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
@@ -849,25 +861,30 @@ main{max-width:1280px;padding:36px 28px 80px}
   <div class="aps-account-content">
    <div class="aps-account-head"><div><div class="aps-eyebrow">BIENVENUE SUR RÉVISE APS</div><h2 id="apsAccountTitle">Ton espace personnel</h2><p id="apsAuthSubtitle">Connecte-toi ou crée un compte pour commencer.</p></div><button type="button" class="aps-close" id="apsAccountClose" aria-label="Fermer">×</button></div>
    <div id="apsAuthView">
-    <div class="aps-auth-tabs"><button type="button" class="active" id="apsShowLogin">Connexion</button><button type="button" id="apsShowSignup">Créer un compte</button></div>
-    <form id="apsLoginForm" class="aps-form">
-     <label for="apsLoginEmail">Adresse e-mail</label><input id="apsLoginEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
-     <label for="apsLoginPassword">Mot de passe</label><input id="apsLoginPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Ton mot de passe">
-     <button type="button" class="aps-forgot-link" id="apsForgotPassword">Mot de passe oublié ?</button>
-     <button class="btn aps-auth-submit" type="submit">Se connecter <span>→</span></button>
-     <div class="aps-auth-switch">Pas encore de compte ? <button type="button" id="apsShowSignupInline">Créer un compte</button></div>
-    </form>
-    <form id="apsSignupForm" class="aps-form" hidden>
-     <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
-     <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
-     <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
-     <label for="apsSignupType">Comment souhaites-tu utiliser Révise APS ?</label>
-     <select id="apsSignupType"><option value="individual">Je révise individuellement</option><option value="student">Je suis élève dans un centre</option><option value="training_center">Je représente un centre de formation</option></select>
-     <p class="aps-field-hint" id="apsSignupTypeHint">Crée ton espace personnel et choisis ensuite ton abonnement.</p>
-     <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom du centre de formation</label><input id="apsCenterName" maxlength="120" placeholder="Nom de ton organisme"></div>
-     <button class="btn aps-auth-submit" type="submit">Créer mon compte <span>→</span></button>
-     <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
-    </form>
+    <section id="apsLoginView" class="aps-auth-page">
+     <div class="aps-auth-page-heading"><span class="aps-auth-page-step">ACCÈS À TON ESPACE</span><h3>Connexion</h3><p>Connecte-toi pour retrouver tes espaces et ta progression.</p></div>
+     <form id="apsLoginForm" class="aps-form">
+      <label for="apsLoginEmail">Adresse e-mail</label><input id="apsLoginEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
+      <label for="apsLoginPassword">Mot de passe</label><input id="apsLoginPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Ton mot de passe">
+      <button type="button" class="aps-forgot-link" id="apsForgotPassword">Mot de passe oublié ?</button>
+      <button class="btn aps-auth-submit" type="submit">Se connecter <span>→</span></button>
+      <div class="aps-auth-switch">Pas encore de compte ? <button type="button" id="apsShowSignupInline">Créer un compte</button></div>
+     </form>
+    </section>
+    <section id="apsSignupView" class="aps-auth-page" hidden>
+     <div class="aps-auth-page-heading"><span class="aps-auth-page-step">NOUVEAU SUR RÉVISE APS</span><h3>Créer un compte</h3><p>Renseigne tes informations pour créer ton espace personnel ou celui de ton centre.</p></div>
+     <form id="apsSignupForm" class="aps-form">
+      <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
+      <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
+      <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
+      <label for="apsSignupType">Comment souhaites-tu utiliser Révise APS ?</label>
+      <select id="apsSignupType"><option value="individual">Je révise individuellement</option><option value="student">Je suis élève dans un centre</option><option value="training_center">Je représente un centre de formation</option></select>
+      <p class="aps-field-hint" id="apsSignupTypeHint">Crée ton espace personnel et choisis ensuite ton abonnement.</p>
+      <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom du centre de formation</label><input id="apsCenterName" maxlength="120" placeholder="Nom de ton organisme"></div>
+      <button class="btn aps-auth-submit" type="submit">Créer mon compte <span>→</span></button>
+      <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
+     </form>
+    </section>
    </div>
    <div id="apsRecoveryView" hidden>
     <div class="aps-recovery-intro"><span class="aps-recovery-icon">↻</span><h3>Réinitialiser ton mot de passe</h3><p>Choisis un nouveau mot de passe pour sécuriser ton compte.</p></div>
@@ -1008,10 +1025,10 @@ function apsSetAuthMode(mode) {
   const login=mode==="login";
   apsEl("apsAuthView").hidden=false;
   if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
-  apsEl("apsLoginForm").hidden=!login;apsEl("apsSignupForm").hidden=login;
-  apsEl("apsShowLogin").classList.toggle("active",login);apsEl("apsShowSignup").classList.toggle("active",!login);
-  apsEl("apsAccountTitle").textContent=login?"Content de te retrouver.":"Crée ton espace Révise APS.";
-  apsEl("apsAuthSubtitle").textContent=login?"Retrouve tes espaces et ta progression.":"Quelques informations pour commencer.";
+  apsEl("apsLoginView").hidden=!login;
+  apsEl("apsSignupView").hidden=login;
+  apsEl("apsAccountTitle").textContent=login?"Connexion à ton compte":"Créer ton compte";
+  apsEl("apsAuthSubtitle").textContent=login?"Accède à tes espaces et retrouve ta progression.":"Crée ton espace individuel ou celui de ton centre de formation.";
 }
 function apsOpenSignup(type="individual") {
   apsOpenAccount();
