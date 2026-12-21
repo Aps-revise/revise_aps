@@ -806,6 +806,236 @@ button.aps-nav-account:not([hidden]){display:inline-flex!important}
  .aps-plan-actions{grid-template-columns:1fr}
  .aps-account-choice{padding:11px}
 }
+
+/* Révise APS — refonte visuelle du parcours d'inscription */
+body.aps-signup-mode .aps-account-card{
+ width:min(1060px,calc(100vw - 36px));
+ height:min(790px,92vh);
+ grid-template-columns:minmax(280px,.76fr) minmax(500px,1.24fr);
+ border-radius:28px;
+ border:1px solid #3b5b7c;
+ box-shadow:0 40px 120px #000c,0 0 0 1px #8dbfff12;
+}
+body.aps-signup-mode .aps-auth-visual{
+ padding:36px 34px;
+ background:
+  radial-gradient(ellipse at 18% 14%,#387fd04a,transparent 42%),
+  radial-gradient(ellipse at 88% 82%,#1b8c9560,transparent 38%),
+  linear-gradient(155deg,#102943 0%,#0b1c2e 54%,#091522 100%);
+}
+body.aps-signup-mode .aps-auth-visual:before{
+ content:"";
+ position:absolute;inset:0;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(#a6cfff0b 1px,transparent 1px),linear-gradient(90deg,#a6cfff0b 1px,transparent 1px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(145deg,#000 0%,transparent 72%);
+}
+body.aps-signup-mode .aps-auth-brand{font-size:14px;letter-spacing:1.35px}
+body.aps-signup-mode .aps-auth-brand-mark{
+ width:42px;height:42px;border-radius:13px;
+ background:linear-gradient(145deg,#78b9ff,#2866c8);
+ box-shadow:0 10px 28px #276bc866, inset 0 1px #ffffff55;
+}
+body.aps-signup-mode .aps-auth-visual-copy{padding:42px 0}
+body.aps-signup-mode .aps-auth-kicker{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:7px 10px;border:1px solid #80baff30;border-radius:99px;
+ background:#8fc4ff0d;color:#a8cefb;font-size:9px;letter-spacing:1.55px;
+}
+body.aps-signup-mode .aps-auth-visual-copy h2{
+ max-width:340px;margin:19px 0 13px;
+ font-size:clamp(30px,3vw,39px);line-height:1.08;letter-spacing:-1.6px;
+}
+body.aps-signup-mode .aps-auth-visual-copy>p{max-width:330px;font-size:12px;line-height:1.75;color:#b5cbe2}
+body.aps-signup-mode .aps-auth-benefits{gap:17px;margin-top:30px}
+body.aps-signup-mode .aps-auth-benefits>div>span{
+ width:25px;height:25px;border-radius:8px;background:#1a5552;border-color:#4c9d8a;color:#a9f4dc;
+}
+body.aps-signup-mode .aps-auth-visual-foot{
+ padding-top:13px;border-top:1px solid #ffffff17;
+ color:#adc7e2;font-size:9px;letter-spacing:.65px;
+}
+body.aps-signup-mode .aps-account-content{
+ display:flex;flex-direction:column;justify-content:center;
+ padding:38px clamp(28px,4vw,54px) 28px;
+ background:linear-gradient(165deg,#111f31 0%,#0e1a29 65%,#0b1725 100%);
+}
+body.aps-signup-mode .aps-account-head{
+ align-items:flex-start;margin:0 auto 23px;width:100%;max-width:560px;
+ padding-bottom:18px;border-bottom:1px solid #ffffff13;
+}
+body.aps-signup-mode .aps-account-head .aps-eyebrow{font-size:9px;letter-spacing:1.65px;color:#8ebdf5}
+body.aps-signup-mode .aps-account-head h2{margin:8px 0 4px;font-size:25px;letter-spacing:-.7px}
+body.aps-signup-mode .aps-account-head p{font-size:11px;color:#93a9c2}
+body.aps-signup-mode .aps-close{
+ width:34px;height:34px;border-radius:11px;
+ background:#172a40;border:1px solid #344d68;color:#b7cce3;font-size:22px;
+ transition:background .18s,border-color .18s;
+}
+body.aps-signup-mode .aps-close:hover{background:#203b58;border-color:#5b83ae}
+body.aps-signup-mode #apsAuthView{width:100%;max-width:560px;margin:0 auto}
+body.aps-signup-mode #apsSignupView{width:100%}
+body.aps-signup-mode #apsSignupChoiceView{width:100%}
+body.aps-signup-mode #apsSignupChoiceView>.aps-auth-page-heading{
+ margin:0 0 22px;padding:0;border:0;background:transparent;
+}
+body.aps-signup-mode #apsSignupChoiceView .aps-auth-page-step{
+ display:inline-flex;align-items:center;gap:8px;
+ color:#8dbfff;font-size:9px;letter-spacing:1.7px;font-weight:900;
+}
+body.aps-signup-mode #apsSignupChoiceView .aps-auth-page-step:before{
+ content:"";width:18px;height:1px;background:#5c9fe9;
+}
+body.aps-signup-mode #apsSignupChoiceView .aps-auth-page-heading h3{
+ margin:10px 0 7px;font-size:clamp(23px,2.4vw,29px);line-height:1.12;
+ letter-spacing:-.9px;color:#f5f8fd;
+}
+body.aps-signup-mode #apsSignupChoiceView .aps-auth-page-heading p{
+ max-width:480px;font-size:12px;line-height:1.65;color:#9eb2c9;
+}
+body.aps-signup-mode #apsSignupAccountChoices.aps-signup-choice-grid{
+ display:grid;grid-template-columns:1fr!important;gap:11px;margin:0;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice{
+ position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 36px;
+ align-items:center;gap:15px;width:100%;min-height:91px;
+ padding:15px 17px;border-radius:17px;
+ border:1px solid #2a435e;
+ background:linear-gradient(110deg,#14263a 0%,#112135 100%);
+ color:#f2f7fd;text-align:left;overflow:hidden;
+ box-shadow:0 5px 16px #00000014;
+ transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:3px;
+ background:linear-gradient(180deg,#8ec4ff,#3479d2);
+ opacity:0;transition:opacity .2s;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice:hover{
+ transform:translateY(-2px);border-color:#5b83ae;
+ background:linear-gradient(110deg,#1a3551 0%,#142a43 100%);
+ box-shadow:0 12px 25px #00000026;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice:hover:before{opacity:1}
+body.aps-signup-mode #apsSignupAccountChoices .aps-choice-number{
+ width:46px;height:46px;border-radius:14px;
+ border:1px solid #47719a;background:linear-gradient(145deg,#244b70,#183450);
+ color:#b8d9ff;font-size:12px;letter-spacing:.3px;
+ box-shadow:inset 0 1px #ffffff10;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-choice-copy{gap:5px}
+body.aps-signup-mode #apsSignupAccountChoices .aps-choice-copy strong{
+ display:block;color:#f3f7fd;font-size:14px;font-weight:800;letter-spacing:-.15px;line-height:1.3;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-choice-copy small{
+ display:block;max-width:400px;color:#94aac2;font-size:11px;line-height:1.5;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-choice-check{
+ display:grid;place-items:center;justify-self:end;
+ width:32px;height:32px;border:1px solid #365573;border-radius:50%;
+ background:#152a40;color:#9fcaff;font-size:17px;font-weight:500;
+ transition:transform .2s,background .2s,border-color .2s;
+}
+body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice:hover .aps-choice-check{
+ transform:translateX(2px);background:#2769b8;border-color:#4d8bd0;color:#fff;
+}
+body.aps-signup-mode #apsSignupChoiceView .aps-auth-switch{
+ margin:20px 0 0;color:#8198b1;font-size:11px;
+}
+body.aps-signup-mode #apsSignupChoiceView .aps-auth-switch button,
+body.aps-signup-mode #apsSignupForm .aps-auth-switch button{
+ color:#a9cefb;font-size:11px;
+}
+body.aps-signup-mode .aps-signup-form-heading{
+ gap:9px;margin:0 0 19px;padding:0 0 17px;
+ border:0;border-bottom:1px solid #ffffff16;border-radius:0;background:transparent;
+}
+body.aps-signup-mode .aps-signup-back{
+ display:inline-flex;align-items:center;gap:7px;
+ color:#9fc8f6;font-size:11px;font-weight:800;
+ transition:color .18s;
+}
+body.aps-signup-mode .aps-signup-back:hover{color:#fff}
+body.aps-signup-mode .aps-signup-form-heading h3{
+ margin:4px 0 0;font-size:27px;letter-spacing:-.8px;
+}
+body.aps-signup-mode .aps-signup-form-heading p{font-size:12px;color:#9eb2c9}
+body.aps-signup-mode #apsSignupForm{
+ display:grid;gap:13px;margin:0;width:100%;
+}
+body.aps-signup-mode #apsSignupForm .aps-two-cols{gap:12px}
+body.aps-signup-mode #apsSignupForm label{
+ display:block;margin-bottom:1px;color:#c5d5e7;font-size:11px;font-weight:800;
+}
+body.aps-signup-mode #apsSignupForm input{
+ min-height:48px;padding:13px 14px;border:1px solid #304a67;border-radius:12px;
+ background:#0b1726;color:#f4f8ff;font-size:13px;
+ transition:border-color .18s,box-shadow .18s,background .18s;
+}
+body.aps-signup-mode #apsSignupForm input::placeholder{color:#647d98}
+body.aps-signup-mode #apsSignupForm input:focus{
+ border-color:#6eaaeb;background:#102239;box-shadow:0 0 0 4px #4f91df20;
+}
+body.aps-signup-mode #apsCenterNameWrap{display:grid;gap:8px}
+body.aps-signup-mode #apsCenterNameWrap[hidden]{display:none!important}
+body.aps-signup-mode #apsSignupCredentials{display:grid;gap:8px}
+body.aps-signup-mode #apsSignupCredentials[hidden]{display:none!important}
+body.aps-signup-mode #apsStudentClassCodeWrap{
+ gap:9px;padding:16px;border:1px solid #385b80;border-radius:15px;
+ background:linear-gradient(135deg,#142e49,#102238);
+}
+body.aps-signup-mode #apsStudentClassCodeWrap label{margin:0;color:#cfe3fa}
+body.aps-signup-mode #apsStudentClassCode{
+ text-transform:uppercase;letter-spacing:2px;font-size:16px;font-weight:850;
+}
+body.aps-signup-mode #apsSignupTypeHint,
+body.aps-signup-mode #apsStudentClassCodeWrap .aps-field-hint{
+ font-size:11px;line-height:1.6;color:#91a9c2;
+}
+body.aps-signup-mode #apsSignupButtonText{font-size:13px}
+body.aps-signup-mode #apsSignupForm .aps-auth-submit{
+ min-height:51px;margin:3px 0 0;padding:14px 17px;border-radius:13px;
+ justify-content:center;gap:12px;font-size:13px;font-weight:850;
+ box-shadow:0 12px 25px #276ed13a;
+}
+body.aps-signup-mode #apsSignupForm .aps-auth-submit span:last-child{font-size:18px}
+body.aps-signup-mode #apsSignupForm .aps-auth-switch{
+ margin:2px 0 0;color:#8198b1;font-size:11px;
+}
+body.aps-signup-mode #apsSignupForm .aps-two-cols>div{gap:7px}
+body.aps-signup-mode #apsSignupForm .aps-field-hint{margin:0}
+body.aps-signup-mode #apsSignupForm[hidden],
+body.aps-signup-mode #apsSignupChoiceView[hidden]{display:none!important}
+@media(max-width:900px){
+ body.aps-signup-mode .aps-account-card{
+  display:block;width:min(620px,calc(100vw - 20px));height:auto;max-height:94vh;overflow:auto;
+  border-radius:23px;
+ }
+ body.aps-signup-mode .aps-auth-visual{display:none}
+ body.aps-signup-mode .aps-account-content{display:block;padding:28px clamp(20px,5vw,34px) 25px}
+ body.aps-signup-mode .aps-account-head{margin-bottom:20px}
+ body.aps-signup-mode #apsAuthView{max-width:100%}
+}
+@media(max-width:560px){
+ body.aps-signup-mode .aps-overlay{padding:8px;align-items:center}
+ body.aps-signup-mode .aps-account-card{width:100%;max-height:96vh;border-radius:20px}
+ body.aps-signup-mode .aps-account-content{padding:22px 17px 19px}
+ body.aps-signup-mode .aps-account-head h2{font-size:22px}
+ body.aps-signup-mode #apsSignupChoiceView .aps-auth-page-heading h3{font-size:24px}
+ body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice{
+  min-height:85px;grid-template-columns:42px minmax(0,1fr) 30px;gap:11px;padding:13px 12px;
+ }
+ body.aps-signup-mode #apsSignupAccountChoices .aps-choice-number{width:41px;height:41px;border-radius:12px}
+ body.aps-signup-mode #apsSignupAccountChoices .aps-choice-copy strong{font-size:12px}
+ body.aps-signup-mode #apsSignupAccountChoices .aps-choice-copy small{font-size:10px}
+ body.aps-signup-mode #apsSignupAccountChoices .aps-choice-check{width:28px;height:28px}
+ body.aps-signup-mode #apsSignupForm .aps-two-cols{grid-template-columns:1fr;gap:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.aps-signup-mode #apsSignupAccountChoices .aps-account-choice,
+ body.aps-signup-mode #apsSignupAccountChoices .aps-choice-check{transition:none}
+}
+
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
@@ -1052,7 +1282,6 @@ button.aps-nav-account:not([hidden]){display:inline-flex!important}
      </form>
     </section>
     <section id="apsSignupView" class="aps-auth-page" hidden>
-     <div class="aps-auth-page-heading"><span class="aps-auth-page-step">NOUVEAU SUR RÉVISE APS</span><h3>Créer un compte</h3><p>Renseigne tes informations pour créer ton espace personnel ou celui de ton centre.</p></div>
      <div id="apsSignupChoiceView" class="aps-auth-page">
      <div class="aps-auth-page-heading"><span class="aps-auth-page-step">ÉTAPE 1 · CHOISIR UN PARCOURS</span><h3>Comment souhaites-tu utiliser Révise APS ?</h3><p>Choisis l'option qui te correspond. Nous t'ouvrirons ensuite le formulaire adapté.</p></div>
      <div class="aps-account-choice-grid aps-signup-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Choisir le type de compte">
@@ -1266,7 +1495,7 @@ function apsOpenAccount() {
 function apsCloseAccount() {
   apsEl("apsAccountOverlay").classList.remove("open");
   apsEl("apsAccountOverlay").setAttribute("aria-hidden","true");
-  document.body.classList.remove("aps-dashboard-mode");
+  document.body.classList.remove("aps-dashboard-mode","aps-signup-mode");
 }
 function apsShowSignupChoices(){
  apsEl("apsSignupChoiceView").hidden=false;
@@ -1285,9 +1514,10 @@ function apsSetAuthMode(mode) {
   if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
   apsEl("apsLoginView").hidden=!login;
   apsEl("apsSignupView").hidden=login;
+  document.body.classList.toggle("aps-signup-mode",!login);
   if(!login)apsShowSignupChoices();
   apsEl("apsAccountTitle").textContent=login?"Connexion à ton compte":"Créer ton compte";
-  apsEl("apsAuthSubtitle").textContent=login?"Accède à tes espaces et retrouve ta progression.":"Choisis d'abord ton parcours : personnel, école ou rejoindre une école.";
+  apsEl("apsAuthSubtitle").textContent=login?"Accède à tes espaces et retrouve ta progression.":"Choisis un parcours pour configurer ton espace.";
 }
 function apsUpdateSignupTypeUI(){
  const type=apsEl("apsSignupType").value;
