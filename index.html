@@ -1308,7 +1308,7 @@ async function apsRefreshContext() {
   apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=false;
   apsEl("apsAccountOpen").textContent=(ctx.profile?.first_name||"Mon espace");apsEl("apsAccountOpen").hidden=false;
   const fullName=[ctx.profile?.first_name,ctx.profile?.last_name].filter(Boolean).join(" ")||"Compte Révise APS";
-  apsEl("apsAccountName").textContent=fullName;apsEl("apsAccountEmail").textContent=ctx.user?.email||"";
+  apsEl("apsAccountName").textContent=fullName;apsEl("apsAccountEmail").textContent=String(ctx.user?.email||"").endsWith("@students.reviseaps.invalid")?"Connexion par code école":(ctx.user?.email||"");
   apsEl("apsAvatar").textContent=(ctx.profile?.first_name?.[0]||"A")+(ctx.profile?.last_name?.[0]||"P");
   apsEl("apsAccountRole").textContent=ctx.platform_admin?(ctx.platform_admin.admin_level==="super_admin"?"Super administrateur Révise APS":"Administrateur Révise APS"):("Membre Révise APS");
   const orgs=ctx.organizations||[];
@@ -1461,7 +1461,7 @@ async function apsStartCheckout(planCode){
  const org=apsCurrentOrg();if(!org){apsToast("Crée un espace ou rejoins une classe avant de choisir un abonnement.");return;}
  const center=org.organization_type==="training_center";
  if((planCode.startsWith("center_")&&!center)||(planCode.startsWith("individual_")&&center)){apsToast("Cette offre ne correspond pas au type de ton espace.");return;}
- const quantity=center?Number(apsEl("apsSeatCount").value||5):1;
+ const quantity=center?Number(apsEl("apsSeatCount")?.value||5):1;
  try{const data=await apsInvoke("create-checkout-session",{organization_id:org.id,plan_code:planCode,quantity});if(data.url)location.href=data.url;}
  catch(e){apsToast(e.message==="plan_not_available"?"Les tarifs de cette offre ne sont pas encore configurés. Aucun paiement n'a été activé.":"Impossible d'ouvrir le paiement : "+e.message);}
 }
