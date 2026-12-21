@@ -1413,7 +1413,7 @@ async function apsSignup(ev){
  if(submit){submit.disabled=true;}
  try{
   if(type==="student"){
-   if(submit)submit.innerHTML="Création du compte élève…";
+   apsEl("apsSignupButtonText").textContent="Création du compte élève…";
    const {data,error}=await apsClient.functions.invoke("create-student-account",{body:{first_name:first,last_name:last,code}});
    if(error){
     let payload=null;
@@ -1430,7 +1430,7 @@ async function apsSignup(ev){
    return;
   }
 
-  if(submit)submit.innerHTML="Création du compte…";
+  apsEl("apsSignupButtonText").textContent="Création du compte…";
   const workspaceName=type==="individual"?([first,last].filter(Boolean).join(" ")||"Compte individuel"):center;
   localStorage.setItem("apsPendingWorkspaceType",type);
   localStorage.setItem("apsPendingWorkspaceName",workspaceName);
