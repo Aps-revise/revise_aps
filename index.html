@@ -544,7 +544,7 @@ main{max-width:1280px;padding:36px 28px 80px}
 .aps-section-heading h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1px;margin:9px 0}
 .aps-section-heading p{font-size:14px;color:#a9bad0;margin:0;max-width:680px}
 .aps-pricing-pill{padding:9px 12px;border:1px solid #395574;border-radius:30px;color:#bfd6f1;font-size:10px;white-space:nowrap;background:#102239}
-.aps-pricing-grid-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.aps-pricing-grid-four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .aps-plan-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:21px;border:1px solid #2d4562;border-radius:19px;background:linear-gradient(155deg,#14263d,#0e1b2c);box-shadow:0 17px 40px #0002;transition:transform .2s,border-color .2s}
 .aps-plan-card:hover{transform:translateY(-4px);border-color:#5b8cbe}
 .aps-center-card{background:linear-gradient(155deg,#162d47,#102035)}
@@ -701,44 +701,52 @@ main{max-width:1280px;padding:36px 28px 80px}
 <div class="aps-trust-strip"><span>CONÇU POUR LA PRÉPARATION APS</span><span><b>01</b> Fiches de révision</span><span><b>02</b> QCU par thème</span><span><b>03</b> Examen chronométré</span><span><b>04</b> Suivi des résultats</span></div>
 <section class="aps-pricing aps-pricing-redesign" id="apsPricing">
  <div class="aps-section-heading">
-  <div><div class="aps-eyebrow">Des offres pour chaque besoin</div><h2>Choisis la formule qui te correspond.</h2><p>Un accès individuel pour préparer ton examen, ou une solution complète pour accompagner une promotion.</p></div>
-  <span class="aps-pricing-pill">Paiement sécurisé · Abonnement</span>
+  <div><div class="aps-eyebrow">Des offres pour chaque besoin</div><h2>Choisis la formule qui te correspond.</h2><p>Une formule gratuite pour découvrir la plateforme, des accès Premium pour progresser, et des offres dédiées aux centres de formation.</p></div>
+  <span class="aps-pricing-pill">Tarifs en euros · TTC</span>
  </div>
  <div class="aps-pricing-grid aps-pricing-grid-four">
   <article class="aps-plan-card aps-individual-card">
    <div class="aps-plan-top"><span class="aps-plan-icon">01</span><span class="aps-plan-tag">APPRENANT</span></div>
-   <h3>Individuel mensuel</h3><p>Pour réviser à ton rythme, avec un accès personnel à la plateforme.</p>
-   <div class="aps-price"><strong>Tarif bientôt disponible</strong><span>par mois</span></div>
-   <ul><li>Les 130 questions QCU</li><li>Fiches et notions à retenir</li><li>Examens blancs chronométrés</li><li>Historique et progression</li></ul>
-   <button type="button" class="btn aps-plan-cta" data-aps-open-signup="individual">Créer mon compte</button>
-   <small>1 compte · renouvellement mensuel</small>
+   <h3>Individuel Free</h3><p>Pour découvrir la plateforme et commencer à s'entraîner gratuitement.</p>
+   <div class="aps-price"><strong>0 €</strong><span>sans limite de durée</span></div>
+   <ul><li>QCM classiques en quantité limitée</li><li>Accès limité aux entraînements</li><li>Statistiques de base</li><li>Pas de questionnaires par catégories</li><li>Pas d'examens blancs complets</li><li>Pas de suivi pédagogique avancé</li></ul>
+   <button type="button" class="btn aps-plan-cta" onclick="apsOpenSignup('individual')">Créer un compte gratuit</button>
+   <small>Sans paiement · sans engagement</small>
   </article>
   <article class="aps-plan-card aps-individual-card">
    <div class="aps-plan-top"><span class="aps-plan-icon">02</span><span class="aps-plan-tag">APPRENANT</span></div>
-   <h3>Individuel annuel</h3><p>Un accès sur la durée pour organiser tes révisions et suivre tes progrès.</p>
-   <div class="aps-price"><strong>Tarif bientôt disponible</strong><span>par an</span></div>
-   <ul><li>Tous les avantages individuels</li><li>Progression synchronisée</li><li>Accès sur tes appareils</li><li>Gestion autonome de l'abonnement</li></ul>
-   <button type="button" class="btn aps-plan-cta" data-aps-open-signup="individual">Créer mon compte</button>
-   <small>1 compte · renouvellement annuel</small>
+   <h3>Premium 7 jours</h3><p>Un accès complet pour préparer une session de révision intensive.</p>
+   <div class="aps-price"><strong>3,99 €</strong><span>pour 7 jours</span></div>
+   <ul><li>Tous les QCM et toutes les catégories</li><li>Examens blancs complets</li><li>Historique détaillé des résultats</li><li>Analyse des erreurs récurrentes</li><li>Identification des points faibles</li><li>Recommandations de révision</li></ul>
+   <button type="button" class="btn aps-plan-cta" data-aps-plan="individual_weekly">Choisir Premium 7 jours</button>
+   <small>Accès complet pendant 7 jours</small>
+  </article>
+  <article class="aps-plan-card aps-individual-card aps-center-highlight">
+   <div class="aps-plan-top"><span class="aps-plan-icon">03</span><span class="aps-plan-tag">APPRENANT · POPULAIRE</span></div>
+   <h3>Premium 30 jours</h3><p>Un mois complet pour apprendre, mesurer ses progrès et consolider ses acquis.</p>
+   <div class="aps-price"><strong>7,99 €</strong><span>pour 30 jours</span></div>
+   <ul><li>Tous les QCM et toutes les catégories</li><li>Examens blancs complets</li><li>Suivi pédagogique complet</li><li>Analyse détaillée des erreurs</li><li>Progression par compétence</li><li>Conseils ciblés pour progresser</li></ul>
+   <button type="button" class="btn aps-plan-cta" data-aps-plan="individual_monthly">Choisir Premium 30 jours</button>
+   <small>Accès complet pendant 30 jours</small>
   </article>
   <article class="aps-plan-card aps-center-card">
-   <div class="aps-plan-top"><span class="aps-plan-icon">03</span><span class="aps-plan-tag">ORGANISME</span></div>
-   <h3>Centre mensuel</h3><p>Pour les centres qui veulent suivre les résultats et la progression d'une classe.</p>
-   <div class="aps-price"><strong>Tarif par siège à venir</strong><span>par mois</span></div>
-   <ul><li>Espace centre dédié</li><li>Codes de classe partagés</li><li>Invitations formateurs et admins</li><li>Niveaux et résultats des élèves</li><li>Suivi des appareils et activités</li></ul>
-   <button type="button" class="btn aps-plan-cta" data-aps-open-signup="training_center">Créer un espace centre</button>
-   <small>À partir de 5 sièges</small>
+   <div class="aps-plan-top"><span class="aps-plan-icon">04</span><span class="aps-plan-tag">CENTRE DE FORMATION</span></div>
+   <h3>École Starter</h3><p>Pour un centre qui souhaite gérer une classe et suivre ses apprenants.</p>
+   <div class="aps-price"><strong>50 €</strong><span>par mois · par établissement</span></div>
+   <ul><li>1 classe maximum</li><li>Élèves illimités</li><li>Gestion des questionnaires</li><li>Résultats et suivi de la classe</li><li>Espace formateur</li></ul>
+   <button type="button" class="btn aps-plan-cta" data-aps-plan="center_starter_monthly">Choisir École Starter</button>
+   <small>Abonnement mensuel</small>
   </article>
   <article class="aps-plan-card aps-center-card aps-center-highlight">
-   <div class="aps-plan-top"><span class="aps-plan-icon">04</span><span class="aps-plan-tag">ORGANISME</span></div>
-   <h3>Centre annuel</h3><p>Un abonnement annuel pour structurer le suivi de plusieurs promotions.</p>
-   <div class="aps-price"><strong>Tarif par siège à venir</strong><span>par an</span></div>
-   <ul><li>Tous les outils centre</li><li>Suivi des promotions</li><li>Tableau de bord administrateur</li><li>Gestion des places et accès</li><li>Facturation annuelle</li></ul>
-   <button type="button" class="btn aps-plan-cta" data-aps-open-signup="training_center">Créer un espace centre</button>
-   <small>À partir de 5 sièges</small>
+   <div class="aps-plan-top"><span class="aps-plan-icon">05</span><span class="aps-plan-tag">CENTRE DE FORMATION</span></div>
+   <h3>École Premium</h3><p>Pour les établissements qui veulent piloter toutes leurs classes et leurs équipes.</p>
+   <div class="aps-price"><strong>100 €</strong><span>par mois · par établissement</span></div>
+   <ul><li>Classes illimitées</li><li>Élèves illimités</li><li>Formateurs illimités</li><li>Suivi individuel et global</li><li>Statistiques avancées</li><li>Gestion centralisée de l'établissement</li></ul>
+   <button type="button" class="btn aps-plan-cta" data-aps-plan="center_premium_monthly">Choisir École Premium</button>
+   <small>Abonnement mensuel</small>
   </article>
  </div>
- <div class="aps-pricing-footnote"><span class="aps-footnote-icon">i</span><span>Les tarifs et le paiement récurrent sont encore en configuration. Les abonnements ne sont pas activés : aucun prélèvement ne peut être effectué pour le moment.</span></div>
+ <div class="aps-pricing-footnote"><span class="aps-footnote-icon">i</span><span>Les tarifs sont affichés à titre de grille commerciale. Le paiement en ligne sera activé après configuration et vérification des offres dans Stripe ; aucun prélèvement ne sera lancé avant cette activation.</span></div>
 </section>
 
  <div class="stats" aria-label="Ta progression">
@@ -902,7 +910,7 @@ main{max-width:1280px;padding:36px 28px 80px}
      <form id="apsCodeForm" class="aps-inline-form"><input id="apsClassCode" placeholder="Code fourni par ton centre" minlength="6" required><button class="btn" type="submit">Rejoindre la classe</button></form>
      <form id="apsWorkspaceForm" class="aps-form"><label for="apsWorkspaceType">Créer un nouvel espace</label><select id="apsWorkspaceType"><option value="individual">Espace individuel</option><option value="training_center">Centre de formation</option></select><div id="apsWorkspaceNameWrap" hidden><label for="apsWorkspaceName">Nom du centre</label><input id="apsWorkspaceName" maxlength="120" placeholder="Nom du centre"></div><button class="btn" type="submit">Créer l'espace</button></form>
     </div>
-    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon abonnement</h3><p>Gère l'accès à ton espace et tes paiements.</p></div><span class="aps-section-tag">OFFRES APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun abonnement actif sélectionné.</div><div class="aps-plan-actions"><button type="button" class="btn" data-aps-plan="individual_monthly">Individuel · mensuel</button><button type="button" class="btn" data-aps-plan="individual_yearly">Individuel · annuel</button><button type="button" class="btn" data-aps-plan="center_monthly">Centre · mensuel / siège</button><button type="button" class="btn" data-aps-plan="center_yearly">Centre · annuel / siège</button></div><div id="apsSeatCountWrap" hidden><label for="apsSeatCount">Nombre de sièges</label><input id="apsSeatCount" type="number" min="5" max="500" value="5"></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon abonnement</button></div>
+    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon abonnement</h3><p>Gère l'accès à ton espace et tes paiements.</p></div><span class="aps-section-tag">OFFRES APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun abonnement actif sélectionné.</div><div class="aps-plan-actions"><button type="button" class="btn" data-aps-plan="individual_weekly">Premium · 7 jours · 3,99 €</button><button type="button" class="btn" data-aps-plan="individual_monthly">Premium · 30 jours · 7,99 €</button><button type="button" class="btn" data-aps-plan="center_starter_monthly">École Starter · 50 €/mois</button><button type="button" class="btn" data-aps-plan="center_premium_monthly">École Premium · 100 €/mois</button></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon abonnement</button></div>
     <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
     <div class="aps-account-footer"><button type="button" class="btn btn-secondary" id="apsSignOut">Se déconnecter</button><button type="button" class="btn" id="apsAccountDone">Fermer mon espace</button></div>
    </div>
@@ -1113,7 +1121,6 @@ async function apsRefreshContext() {
   apsEl("apsWorkspaceTools").hidden=false;
   apsEl("apsWorkspaceForm").hidden=orgs.length>0;
   apsEl("apsManageBilling").hidden=!current?.subscription?.stripe_customer_id;
-  apsEl("apsSeatCountWrap").hidden=current?.organization_type!=="training_center";
   const role=current?.member_role;
   const canManage=(ctx.platform_admin||["owner","admin"].includes(role));
   const isAdmin=!!ctx.platform_admin||["owner","admin","instructor"].includes(role);
