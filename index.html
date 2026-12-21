@@ -1441,7 +1441,7 @@ let BANK = []; // Chargée depuis Supabase après vérification de l’abonnemen
 let STUDY = {}; // Le contenu complet est fourni par Supabase après vérification du compte.
 let REV_ORDER=Object.keys(STUDY);
 function openRevisionPage(){document.getElementById('correctionsPage').classList.add('hidden');document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.add('hidden');document.getElementById('revisionPage').classList.remove('hidden');renderRevision(REV_ORDER[0]);window.scrollTo(0,0)}
-function closeRevisionPage(){document.getElementById('revisionPage').classList.add('hidden');document.getElementById('home').classList.remove('hidden');window.scrollTo(0,0)}
+function closeRevisionPage(){document.getElementById('revisionPage').classList.add('hidden');if(apsUser)apsShowApp();else document.getElementById('home').classList.remove('hidden');window.scrollTo(0,0)}
 function renderRevision(theme){
  if(!Object.prototype.hasOwnProperty.call(STUDY,theme)) theme=REV_ORDER[0];
  const data=STUDY[theme];
@@ -1484,7 +1484,7 @@ function finish(){void apsFinishSecure();}
 function renderAttemptReview(filter='all'){if(!lastAttempt||!current.length)return;let rows=current.map((q,i)=>({q,i})).filter(({q,i})=>filter==='all'||answers[i]!==q.correct);$('review').innerHTML=rows.length?rows.map(({q,i})=>`<article class="attempt-question"><div class="attempt-qtop"><span class="attempt-number">Question ${i+1} / ${current.length}</span><span class="attempt-status ${answers[i]===q.correct?'status-good':'status-bad'}">${answers[i]===q.correct?'Bonne réponse':'À revoir'}</span></div><h4>${q.q}</h4><div class="attempt-options">${q.opts.map((option,j)=>`<div class="attempt-option ${j===q.correct?'option-correct':''} ${j===answers[i]&&answers[i]!==q.correct?'option-user-wrong':''}"><b>${'ABCD'[j]}</b><span>${option}</span>${j===q.correct?'<strong class="option-label">Bonne réponse</strong>':(j===answers[i]?'<strong class="option-label">Ta réponse</strong>':'')}</div>`).join('')}</div><div class="attempt-explanation"><b>Explication</b><p>${explanationFor(q)||('La réponse attendue est : '+q.opts[q.correct]+'.')}</p></div></article>`).join(''):'<div class="card" style="margin-top:16px"><b>Aucune erreur dans cette série.</b><p style="color:var(--muted);margin-bottom:0">Toutes tes réponses sont correctes.</p></div>';$('showAllAttempt').classList.toggle('active-filter',filter==='all');$('showWrongAttempt').classList.toggle('active-filter',filter==='wrong');}
 function retry(){if(!lastConfig)return goHome();if(lastConfig.type==="theme")startTheme(lastConfig.theme);else if(lastConfig.type==="exam")startExam();else if(lastConfig.type==="guided")startGuided();else startRandom()}
 function quitQuiz(){if(confirm("Quitter cette série ? Les réponses en cours ne seront pas enregistrées."))goHome()}
-function goHome(){stopExamTimer();$("correctionsPage").classList.add("hidden");$("revisionPage").classList.add("hidden");$("quiz").classList.add("hidden");$("results").classList.add("hidden");$("home").classList.remove("hidden");updateStats();window.scrollTo(0,0)}
+function goHome(){stopExamTimer();$("correctionsPage").classList.add("hidden");$("revisionPage").classList.add("hidden");$("quiz").classList.add("hidden");$("results").classList.add("hidden");if(apsUser)apsShowApp();else $("home").classList.remove("hidden");updateStats();window.scrollTo(0,0)}
 function updateStats(){let h=JSON.parse(localStorage.getItem("apsHistory")||"[]");$("statDone").textContent=localStorage.getItem("apsDone")||"0";$("statBest").textContent=h.length?Math.max(...h.map(x=>x.score)).toFixed(1).replace(".",",")+"/20":"—";$("history").innerHTML=h.length?h.slice(0,8).map(x=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.date} · ${x.mode}</span><b>${x.correct}/${x.total} · ${x.score.toFixed(1).replace(".",",")}/20</b></div>`).join(""):"Tes résultats apparaîtront ici après tes premières séries. Les données sont sauvegardées sur cet appareil."}
 function resetProgress(){if(confirm("Effacer l’historique et les statistiques sur cet appareil ?")){localStorage.removeItem("apsHistory");localStorage.removeItem("apsDone");updateStats()}}
 
@@ -1503,7 +1503,7 @@ function explanationFor(q){
  return `Réponse indiquée dans le PDF : « ${a} ». ${common[t]||'Relie la réponse à la notion du cours et vérifie les consignes de formation.'} Cette explication est un repère pédagogique ; elle ne remplace pas la vérification d’un texte ou d’un protocole officiel.`;
 }
 function openCorrections(mode='all'){
- correctionReturn=$('results').classList.contains('hidden')?'home':'results';
+ correctionReturn=$('results').classList.contains('hidden')?(apsUser?'apsAppShell':'home'):'results';
  stopExamTimer();
  ['home','quiz','results','revisionPage'].forEach(id=>$(id).classList.add('hidden'));
  $('correctionsPage').classList.remove('hidden');
@@ -2003,10 +2003,10 @@ async function apsRefreshRemoteStats(){
   apsEl("statDone").textContent=String(done);apsEl("statBest").textContent=best.toFixed(1).replace(".",",")+"/20";
  }catch(e){console.warn("Statistiques serveur",e);}
 }
-function apsProtect(fn,loadStudy=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(false);return fn.apply(this,args);}catch(e){apsOpenAccount();apsToast("Contenu indisponible : "+e.message);}};}
+function apsProtect(fn,loadStudy=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(false);apsEl("apsAppShell").hidden=true;return fn.apply(this,args);}catch(e){apsOpenAccount();apsToast("Contenu indisponible : "+e.message);}};}
 startTheme=apsProtect(startTheme);startRandom=apsProtect(startRandom);startExam=apsProtect(startExam);startGuided=apsProtect(startGuided);openRevisionPage=apsProtect(openRevisionPage,true);showThemes=apsProtect(showThemes);
 const apsOriginalOpenCorrections=openCorrections;
-openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les corrigés sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
+openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les corrigés sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);apsEl("apsAppShell").hidden=true;return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
 finish=function(){void apsFinishSecure();};
 
 apsEl("apsPublicAppLink").addEventListener("click",apsShowApp);
