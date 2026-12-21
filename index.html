@@ -1097,6 +1097,18 @@ button.aps-nav-account:not([hidden]){display:inline-flex!important}
    <div id="apsAccountView" hidden>
     <div class="aps-account-identity"><div class="aps-avatar" id="apsAvatar">APS</div><div><strong id="apsAccountName">Compte connecté</strong><div class="aps-muted" id="apsAccountEmail"></div><div class="aps-role" id="apsAccountRole"></div></div></div>
     <div id="apsAccountMessage" class="aps-message" role="status"></div>
+    <div id="apsLearnerHomeBlock" class="aps-block" hidden>
+     <div class="aps-account-section-head"><div><h3 id="apsLearnerTitle">Mon espace de révision</h3><p id="apsLearnerDescription">Retrouve tes entraînements et ta progression.</p></div><span class="aps-section-tag">APPRENANT</span></div>
+     <div class="aps-account-action"><h4>Prêt à réviser ?</h4><p>Accède aux QCU, aux fiches de révision et aux examens blancs depuis la plateforme.</p><button type="button" class="btn" id="apsGoToLearning">Accéder aux entraînements</button></div>
+    </div>
+    <div id="apsStudentSchoolBlock" class="aps-block" hidden>
+     <div class="aps-account-section-head"><div><h3>Mon établissement</h3><p>Ton compte élève est rattaché à cette école.</p></div><span class="aps-section-tag">COMPTE ÉLÈVE</span></div>
+     <div class="aps-org-card"><strong id="apsStudentSchoolName">Établissement</strong><span>Compte élève · Accès et suivi gérés par ton centre de formation.</span></div>
+    </div>
+    <div id="apsCompanyHomeBlock" class="aps-block" hidden>
+     <div class="aps-account-section-head"><div><h3 id="apsCompanyTitle">Espace de gestion</h3><p>Gère les classes, les codes d'accès, les formateurs et le suivi des élèves.</p></div><span class="aps-section-tag">CENTRE</span></div>
+     <div class="aps-account-action"><h4>Gestion pédagogique</h4><p>Les comptes entreprise servent à administrer le centre. Les QCU et les examens blancs sont réservés aux comptes apprenants.</p></div>
+    </div>
     <div class="aps-block" id="apsSpacesBlock">
      <div class="aps-account-section-head"><div><h3>Mes espaces</h3><p>Retrouve les espaces associés à ton compte.</p></div><span class="aps-section-tag">ESPACES</span></div>
      <div id="apsOrgList"></div>
@@ -1363,6 +1375,17 @@ function apsSwitchLocalProgress(userId) {
   if(typeof updateStats==="function")updateStats();
 }
 function apsCurrentOrg() { return (apsContext?.organizations||[]).find(x=>x.id===apsSelectedOrgId)||null; }
+function apsAccountMode(){
+ const org=apsCurrentOrg(), role=org?.member_role;
+ if(apsContext?.platform_admin)return "platform_admin";
+ if(org?.organization_type==="training_center"&&role==="student")return "student";
+ if(org?.organization_type==="training_center")return "company";
+ if(org?.organization_type==="individual")return "individual";
+ return "unconfigured";
+}
+function apsIsCompanyAccount(){return apsAccountMode()==="company";}
+function apsCanUseLearning(){const mode=apsAccountMode();return mode==="individual"||mode==="student"||mode==="platform_admin";}
+
 async function apsInvoke(name,body={}) {
   const {data,error}=await apsClient.functions.invoke(name,{body});
   if(error) throw new Error(error.message||"Erreur serveur");
@@ -1402,7 +1425,27 @@ async function apsRefreshContext() {
    :current
     ?(current.organization_type==="training_center"?(role==="student"?"Élève dans un centre":"Compte entreprise · "+(roleLabels[role]||"Membre")):"Compte personnel")
     :"Compte à configurer";
-  const isCompany=current?.organization_type==="training_center";
+  const isCompany=current?.organization_type==="training_center"&&role!=="student";
+  const isStudent=current?.organization_type==="training_center"&&role==="student";
+  const isIndividual=current?.organization_type==="individual";
+  const profileMode=ctx.platform_admin?"platform_admin":isStudent?"student":isCompany?"company":isIndividual?"individual":"unconfigured";
+  apsEl("apsLearnerHomeBlock").hidden=!(isIndividual||isStudent);
+  apsEl("apsStudentSchoolBlock").hidden=!isStudent;
+  apsEl("apsCompanyHomeBlock").hidden=!isCompany;
+  if(isStudent){
+   apsEl("apsStudentSchoolName").textContent=current.name||"Ton centre de formation";
+   apsEl("apsLearnerTitle").textContent="Mon espace élève";
+   apsEl("apsLearnerDescription").textContent="Révise avec les outils de ton établissement et retrouve ta progression.";
+  }else if(isIndividual){
+   apsEl("apsLearnerTitle").textContent="Mon espace personnel";
+   apsEl("apsLearnerDescription").textContent="Retrouve tes entraînements, tes fiches et tes résultats personnels.";
+  }else if(isCompany){
+   apsEl("apsCompanyTitle").textContent=current.name||"Espace de gestion du centre";
+  }
+  apsEl("apsSpacesBlock").hidden=!!(isIndividual||isStudent);
+  apsEl("apsWorkspaceTools").hidden=true;
+  apsEl("apsSubscriptionBlock").hidden=isStudent;
+  apsEl("apsAdminBlock").hidden=!(ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role)));
   apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
   apsEl("apsWorkspaceTools").hidden=orgs.length>0;
   apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Abonnement actif · ${current.subscription?.plan_code||"Offre active"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:!current?"Choisis d'abord un type d'espace. Les offres adaptées à ton compte seront ensuite affichées.":isCompany&&role==="student"?"L'accès à cet espace est géré par ton centre de formation.": "Aucun abonnement actif. Choisis l'offre correspondant à ton espace pour débloquer les entraînements.";
@@ -1563,7 +1606,7 @@ async function apsOpenAdminDashboard(){
  }catch(e){box.innerHTML='<p class="aps-muted">Tableau de bord indisponible : '+apsEsc(e.message)+'</p>';}
 }
 async function apsLoadQuestionBank(withAnswers=false){
- const org=apsCurrentOrg();if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
+ const org=apsCurrentOrg();if(!apsCanUseLearning())throw new Error("company_account_no_learning");if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
  if(apsQuestionCacheOrg===org.id&&(!withAnswers||apsQuestionCacheWithAnswers)&&BANK.length)return BANK;
  const endpoint=withAnswers?"get-question-corrections":"get-questions";
  const data=await apsInvoke(endpoint,{organization_id:org.id});
@@ -1573,7 +1616,7 @@ async function apsLoadQuestionBank(withAnswers=false){
  return BANK;
 }
 async function apsLoadStudyContent(){
- const org=apsCurrentOrg();if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
+ const org=apsCurrentOrg();if(!apsCanUseLearning())throw new Error("company_account_no_learning");if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
  if(!Object.keys(STUDY).length){
   const data=await apsInvoke("get-study-content",{organization_id:org.id});
   STUDY=data.study||{};REV_ORDER=data.order||Object.keys(STUDY);
@@ -1591,7 +1634,7 @@ renderAttemptReview=apsRenderVerifiedAttemptReview;
 async function apsFinishSecure(){
  if(apsFinishBusy)return;apsFinishBusy=true;stopExamTimer();
  try{
-  const org=apsCurrentOrg();if(!apsUser||!org||!org.has_access)throw new Error("subscription_required");
+  const org=apsCurrentOrg();if(!apsCanUseLearning())throw new Error("company_account_no_learning");if(!apsUser||!org||!org.has_access)throw new Error("subscription_required");
   const payload={organization_id:org.id,mode:lastConfig?.type==="guided"?"random":(lastConfig?.type||"random"),topic:lastConfig?.theme||null,answers:current.map((q,i)=>({id:q.id,answer:Number.isInteger(answers[i])?answers[i]:null})),duration_seconds:null};
   const data=await apsInvoke("save-attempt",payload);
   const correct=Number(data.attempt.correct_answers),total=Number(data.attempt.total_questions),score20=Number(data.attempt.score),passed=!!data.passed;
@@ -1625,6 +1668,7 @@ const apsOriginalOpenCorrections=openCorrections;
 openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
 finish=function(){void apsFinishSecure();};
 apsEl("apsAccountOpen").addEventListener("click",async()=>{apsOpenAccount();try{await apsRefreshContext();}catch(e){apsToast("Chargement du compte impossible : "+e.message);}});
+apsEl("apsGoToLearning").addEventListener("click",()=>{apsCloseAccount();const target=document.getElementById("training");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});else goHome();});
 apsEl("apsAccountClose").addEventListener("click",apsCloseAccount);apsEl("apsAccountDone").addEventListener("click",apsCloseAccount);
 apsEl("apsAccountOverlay").addEventListener("click",e=>{if(e.target===apsEl("apsAccountOverlay"))apsCloseAccount();});
 
