@@ -835,7 +835,7 @@ async function apsSignup(ev){
   if(data.session){
     await apsRefreshContext();
     if(type==="individual"||type==="training_center")await apsCreateWorkspace(type,type==="individual"?[first,last].filter(Boolean).join(" ")||"Compte individuel":center);
-    else apsMessage("Compte créé. Connecte-toi ensuite avec le code transmis par ton centre.");
+    else{localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");apsMessage("Compte créé. Connecte-toi ensuite avec le code transmis par ton centre.");}
     apsToast("Compte créé.");
   }else{
     apsToast("Compte créé. Vérifie ton e-mail, puis connecte-toi pour terminer la configuration.");
@@ -844,7 +844,7 @@ async function apsSignup(ev){
  }catch(e){apsToast("Inscription impossible : "+e.message);}
 }
 async function apsRedeemCode(ev){
- ev.preventDefault();try{const code=apsEl("apsClassCode").value.trim();const r=await apsInvoke("redeem-class-code",{code});await apsRefreshContext();apsEl("apsClassCode").value="";apsToast("Tu as rejoint la classe.");}
+ ev.preventDefault();try{const code=apsEl("apsClassCode").value.trim().toUpperCase();const r=await apsInvoke("redeem-class-code",{code});await apsRefreshContext();apsEl("apsClassCode").value="";apsToast("Tu as rejoint la classe.");}
  catch(e){apsToast("Code non accepté : "+e.message);}
 }
 async function apsCreateWorkspaceForm(ev){
