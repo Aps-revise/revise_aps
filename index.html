@@ -2018,7 +2018,7 @@ apsEl("apsSchoolBilling").addEventListener("click",()=>{apsOpenAccount();});
 document.querySelectorAll("[data-aps-app-scroll]").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.apsAppScroll)?.scrollIntoView({behavior:"smooth"});}));
 document.querySelectorAll("[data-aps-app-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.apsAppAction;if(a==="revision")openRevisionPage();if(a==="corrections")openCorrections("all");if(a==="logout")apsEl("apsSignOut").click();}));
 
-apsEl("apsAccountOpen").addEventListener("click",async()=>{apsOpenAccount();try{await apsRefreshContext();}catch(e){apsToast("Chargement du compte impossible : "+e.message);}});
+apsEl("apsAccountOpen").addEventListener("click",()=>apsOpenAccount());
 apsEl("apsGoToLearning").addEventListener("click",()=>{apsCloseAccount();const target=document.getElementById("training");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});else goHome();});
 apsEl("apsAccountClose").addEventListener("click",apsCloseAccount);apsEl("apsAccountDone").addEventListener("click",apsCloseAccount);
 apsEl("apsAccountOverlay").addEventListener("click",e=>{if(e.target===apsEl("apsAccountOverlay"))apsCloseAccount();});
