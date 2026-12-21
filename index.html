@@ -1834,6 +1834,15 @@ h1{font-weight:850}
  .aps-feature-card,.aps-public-mode-card,.aps-account-choice,.btn{transition:none!important}
 }
 
+
+/* Icônes vectorielles cohérentes — remplacent les anciens caractères décoratifs */
+.mode-card .icon{color:#a8ccff}
+.mode-card .icon svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.revision-feature-icon svg{width:36px;height:36px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.aps-preview-mark img,.aps-auth-brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.aps-preview-mark{padding:4px}
+.aps-auth-brand-mark{padding:4px}
+
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
@@ -1866,7 +1875,7 @@ h1{font-weight:850}
   <div class="aps-hero-proof"><span><b>130</b> questions QCU</span><i></i><span><b>40 s</b> par question en examen</span><i></i><span><b>12/20</b> seuil de réussite</span></div>
  </div>
  <div class="aps-hero-preview" aria-label="Aperçu de la plateforme Révise APS">
-  <div class="aps-preview-top"><div class="aps-preview-brand"><span class="aps-preview-mark">A</span><span>Ton espace de révision</span></div><span class="aps-preview-state"><i></i> Prêt à réviser</span></div>
+  <div class="aps-preview-top"><div class="aps-preview-brand"><span class="aps-preview-mark"><img src="./favicon.svg" alt="" width="22" height="22"></span><span>Ton espace de révision</span></div><span class="aps-preview-state"><i></i> Prêt à réviser</span></div>
   <div class="aps-preview-title"><span>TABLEAU DE PROGRESSION</span><strong>Construis tes automatismes.</strong><p>Un parcours simple pour préparer l'examen blanc.</p></div>
   <div class="aps-preview-stats">
    <div><small>BANQUE QCU</small><strong>130</strong><span>questions</span></div>
@@ -2001,14 +2010,14 @@ h1{font-weight:850}
  
 <div id="training" class="section-head"><div><div class="eyebrow">Étape 1</div><h2>Entraînements et examens</h2><p>Ces trois modes servent à répondre aux QCU et à mesurer tes connaissances.</p></div></div>
  <div class="modes">
-  <article class="card mode-card"><div class="icon">▦</div><h3>Réviser par thème</h3><p>Concentre-toi sur une seule matière pour mieux comprendre les notions et progresser régulièrement.</p><div class="mode-meta">10 questions · Thème au choix</div><button class="btn" onclick="showThemes()">Voir les 4 thèmes</button></article>
-  <article class="card mode-card"><div class="icon">⤨</div><h3>Entraînement aléatoire</h3><p>Mélange les sujets pour vérifier ce que tu as retenu sur l’ensemble de la banque.</p><div class="mode-meta">20 questions · Ordre aléatoire</div><button class="btn" onclick="startRandom()">Lancer l’entraînement</button></article>
-  <article class="card mode-card"><div class="icon">✓</div><h3>Examen blanc</h3><p>Entraîne-toi avec une série plus longue. Le résultat est calculé sur 20 comme repère.</p><div class="mode-meta">40 questions · Réussite à partir de 12/20</div><button class="btn" onclick="startExam()">Démarrer l’examen blanc</button></article>
+  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div><h3>Réviser par thème</h3><p>Concentre-toi sur une seule matière pour mieux comprendre les notions et progresser régulièrement.</p><div class="mode-meta">10 questions · Thème au choix</div><button class="btn" onclick="showThemes()">Voir les 4 thèmes</button></article>
+  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M4 6h5l3 6 3-6h5M4 18h5l3-6 3 6h5"/><path d="m17 3 3 3-3 3M17 15l3 3-3 3"/></svg></div><h3>Entraînement aléatoire</h3><p>Mélange les sujets pour vérifier ce que tu as retenu sur l’ensemble de la banque.</p><div class="mode-meta">20 questions · Ordre aléatoire</div><button class="btn" onclick="startRandom()">Lancer l’entraînement</button></article>
+  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M7 3.5h8l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M15 3.5v5h4M8.5 13h7M8.5 16.5h7M8.5 9.5h2"/></svg></div><h3>Examen blanc</h3><p>Entraîne-toi avec une série plus longue. Le résultat est calculé sur 20 comme repère.</p><div class="mode-meta">40 questions · Réussite à partir de 12/20</div><button class="btn" onclick="startExam()">Démarrer l’examen blanc</button></article>
  </div>
 
  <div class="section-head" style="margin-top:34px"><div><div class="eyebrow">Révision · cours</div><h2>Apprendre les connaissances</h2><p>Cette partie est différente des QCU : lis les fiches, mémorise les notions et les liens entre les questions récurrentes.</p></div></div>
  <article class="card revision-feature-card">
-  <div class="revision-feature-icon" aria-hidden="true">✦</div>
+  <div class="revision-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 10.5h8M8 14h5"/></svg></div>
   <div class="revision-feature-copy"><div class="eyebrow">Espace de connaissances</div><h3>Fiches de révision APS</h3><p>Cours synthétique, articles importants, chiffres à retenir, notions expliquées et rapprochements entre les questions qui se répètent.</p></div>
   <button class="btn revision-feature-action" onclick="openRevisionPage()">Ouvrir les fiches</button>
  </article>
@@ -2105,7 +2114,7 @@ h1{font-weight:850}
 <div class="aps-overlay" id="apsAccountOverlay" aria-hidden="true">
  <section class="aps-account-card" role="dialog" aria-modal="true" aria-labelledby="apsAccountTitle">
   <aside class="aps-auth-visual">
-   <a href="#home" class="aps-auth-brand" onclick="apsCloseAccount()"><span class="aps-auth-brand-mark">A</span><span>RÉVISE <b>APS</b></span></a>
+   <a href="#home" class="aps-auth-brand" onclick="apsCloseAccount()"><span class="aps-auth-brand-mark"><img src="./favicon.svg" alt="" width="28" height="28"></span><span>RÉVISE <b>APS</b></span></a>
    <div class="aps-auth-visual-copy">
     <span class="aps-auth-kicker">TON ESPACE DE PRÉPARATION</span>
     <h2>Chaque révision te rapproche de ton objectif.</h2>
