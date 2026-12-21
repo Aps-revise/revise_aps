@@ -655,6 +655,101 @@ main{max-width:1280px;padding:36px 28px 80px}
 
 /* Garde-fou : hidden doit rester prioritaire sur les formulaires en display:grid */
 #apsLoginView[hidden],#apsSignupView[hidden],#apsLoginForm[hidden],#apsSignupForm[hidden],#apsRecoveryView[hidden],#apsAccountView[hidden]{display:none!important}
+
+/* Révise APS — compte utilisateur réorganisé */
+.aps-account-card{
+ width:min(1220px,calc(100vw - 28px));
+ grid-template-columns:minmax(235px,.66fr) minmax(0,1.34fr);
+}
+.aps-account-content{padding:26px clamp(22px,3vw,38px) 24px;min-width:0}
+#apsAccountView:not([hidden]){
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ align-items:start;
+}
+#apsAccountView[hidden]{display:none!important}
+#apsAccountView>.aps-account-identity,
+#apsAccountView>#apsAccountMessage,
+#apsAccountView>.aps-account-footer{grid-column:1/-1}
+#apsAccountView>.aps-block{margin:0;min-width:0;height:100%}
+#apsSpacesBlock{grid-column:1}
+#apsWorkspaceTools{grid-column:2;display:flex;flex-direction:column;gap:14px}
+#apsSubscriptionBlock{grid-column:1}
+#apsAdminBlock{grid-column:2}
+#apsAccountView .aps-account-section-head{margin-bottom:13px}
+#apsAccountView .aps-account-section-head h3{font-size:16px}
+#apsAccountView .aps-account-section-head p{font-size:11px;line-height:1.45}
+.aps-workspace-selector{margin-top:13px}
+.aps-workspace-selector label{display:block;margin-bottom:7px;font-size:11px;color:#c3d5e9;font-weight:800}
+.aps-workspace-selector select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #38516d;background:#0b1726;color:#f5f8fc;font:inherit;font-size:13px}
+.aps-empty-state{margin:0;padding:14px;border:1px dashed #3c5876;border-radius:12px;background:#0d1b2b;color:#dce8f7;font-size:13px;line-height:1.6}
+.aps-empty-state span{color:#91a7c0;font-size:11px}
+.aps-account-action{padding:13px;border:1px solid #2a4562;border-radius:13px;background:#0e1c2d;min-width:0}
+.aps-account-action h4{margin:0 0 4px;font-size:13px;color:#f2f6fc}
+.aps-account-action>p{margin:0 0 12px;color:#91a7c0;font-size:11px;line-height:1.5}
+.aps-account-action .aps-form{margin:0}
+.aps-account-action .aps-inline-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.aps-account-action .aps-inline-form input{min-width:0}
+.aps-account-action .aps-inline-form .btn{white-space:nowrap;padding:10px 13px;font-size:11px}
+.aps-account-action .btn{margin-top:4px}
+.aps-account-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0 12px}
+.aps-account-choice{
+ display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0;min-height:90px;padding:13px 12px;
+ border:1px solid #314b69;border-radius:13px;background:#0d1b2c;color:#eaf2fc;
+ text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s;
+}
+.aps-account-choice:hover{border-color:#5b91d2;background:#142b45;transform:translateY(-1px)}
+.aps-account-choice.is-selected{border-color:#70aaf0;background:linear-gradient(145deg,#193c61,#11253c);box-shadow:inset 0 0 0 1px #70aaf044}
+.aps-choice-number{display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid #3c6087;border-radius:9px;background:#193552;color:#a9cefb;font-size:10px;font-weight:900}
+.aps-choice-copy{display:grid;gap:5px;min-width:0}
+.aps-choice-copy strong{font-size:12px;line-height:1.35}
+.aps-choice-copy small{color:#9db1c9;font-size:10px;line-height:1.45}
+.aps-choice-check{display:none;margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;background:#3479cb;color:white;font-size:12px;line-height:20px;text-align:center}
+.aps-account-choice.is-selected .aps-choice-check{display:block}
+.aps-choice-label{font-size:11px;color:#c3d5e9;font-weight:850;margin:10px 0 7px}
+.aps-field-hint{font-size:11px;line-height:1.5;color:#96abc4}
+.aps-plan-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.aps-plan-actions .btn{min-height:48px;line-height:1.4;padding:10px 12px;font-size:11px}
+.aps-plan-actions[hidden]{display:none!important}
+#apsWorkspaceForm[hidden],#apsCodeForm[hidden],#apsJoinClassBlock[hidden],
+#apsWorkspaceSetupBlock[hidden],#apsWorkspaceTools[hidden],#apsOrgSelectorWrap[hidden],
+#apsCenterNameWrap[hidden],#apsWorkspaceNameWrap[hidden]{display:none!important}
+#apsWorkspaceType[hidden],#apsSignupType[hidden]{display:none!important}
+#apsAccountMessage{line-height:1.5}
+#apsAccountView .aps-account-footer{margin-top:2px;padding-top:13px;border-top:1px solid #263d58}
+#apsAccountView .aps-account-identity{padding:15px 16px}
+#apsAccountView .aps-org-card{margin:8px 0}
+#apsAdminDashboard{overflow-x:auto}
+@media(max-width:900px){
+ .aps-account-card{grid-template-columns:1fr;width:min(780px,calc(100vw - 16px));height:auto;max-height:95vh;overflow:auto}
+ .aps-auth-visual{min-height:150px;padding:18px 22px;border-right:0;border-bottom:1px solid #355270}
+ .aps-auth-visual-copy{padding:15px 0;margin:0}
+ .aps-auth-visual-copy h2{font-size:23px;margin:8px 0}
+ .aps-auth-benefits{display:none}
+ .aps-account-content{overflow:visible;padding:22px}
+ #apsAccountView:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .aps-overlay{padding:6px;align-items:flex-end}
+ .aps-account-card{width:100%;max-height:96vh;border-radius:20px 20px 10px 10px}
+ .aps-account-content{padding:17px 14px}
+ #apsAccountView:not([hidden]){grid-template-columns:1fr;gap:11px}
+ #apsAccountView>#apsAccountMessage,
+ #apsAccountView>.aps-account-identity,
+ #apsAccountView>.aps-account-footer,
+ #apsSpacesBlock,#apsWorkspaceTools,#apsSubscriptionBlock,#apsAdminBlock{grid-column:1}
+ .aps-account-choice-grid{grid-template-columns:1fr}
+ .aps-account-choice{min-height:72px}
+ .aps-account-action .aps-inline-form{grid-template-columns:1fr}
+ .aps-account-action .aps-inline-form .btn{width:100%}
+ .aps-plan-actions{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){
+ .aps-account-content{padding:15px 11px}
+ .aps-plan-actions{grid-template-columns:1fr}
+ .aps-account-choice{padding:11px}
+}
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
@@ -888,10 +983,14 @@ main{max-width:1280px;padding:36px 28px 80px}
       <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
       <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
       <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
-      <label for="apsSignupType">Comment souhaites-tu utiliser Révise APS ?</label>
-      <select id="apsSignupType"><option value="individual">Je révise individuellement</option><option value="student">Je suis élève dans un centre</option><option value="training_center">Je représente un centre de formation</option></select>
-      <p class="aps-field-hint" id="apsSignupTypeHint">Crée ton espace personnel et choisis ensuite ton abonnement.</p>
-      <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom du centre de formation</label><input id="apsCenterName" maxlength="120" placeholder="Nom de ton organisme"></div>
+      <div class="aps-choice-label">Quel type de compte souhaites-tu créer ?</div>
+      <div class="aps-account-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Type de compte">
+       <button type="button" class="aps-account-choice is-selected" data-aps-signup-type="individual" aria-pressed="true"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Compte personnel</strong><small>Pour réviser seul et rejoindre une classe avec un code.</small></span><span class="aps-choice-check">✓</span></button>
+       <button type="button" class="aps-account-choice" data-aps-signup-type="training_center" aria-pressed="false"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Compte entreprise</strong><small>Pour un centre de formation, gérer une équipe et ses élèves.</small></span><span class="aps-choice-check">✓</span></button>
+      </div>
+      <select id="apsSignupType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true"><option value="individual">Compte personnel</option><option value="training_center">Compte entreprise</option></select>
+      <p class="aps-field-hint" id="apsSignupTypeHint">Ton espace personnel te permettra de réviser et de rejoindre une classe avec son code.</p>
+      <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom de l'entreprise ou du centre</label><input id="apsCenterName" maxlength="120" autocomplete="organization" placeholder="Nom de ton organisme"></div>
       <button class="btn aps-auth-submit" type="submit">Créer mon compte <span>→</span></button>
       <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
      </form>
@@ -905,10 +1004,29 @@ main{max-width:1280px;padding:36px 28px 80px}
    <div id="apsAccountView" hidden>
     <div class="aps-account-identity"><div class="aps-avatar" id="apsAvatar">APS</div><div><strong id="apsAccountName">Compte connecté</strong><div class="aps-muted" id="apsAccountEmail"></div><div class="aps-role" id="apsAccountRole"></div></div></div>
     <div id="apsAccountMessage" class="aps-message" role="status"></div>
-    <div class="aps-block"><h3>Mes espaces</h3><div id="apsOrgList"></div><label for="apsOrgSelect">Espace utilisé pour ma progression</label><select id="apsOrgSelect"></select></div>
-    <div class="aps-block" id="apsWorkspaceTools"><h3>Rejoindre ou créer un espace</h3>
-     <form id="apsCodeForm" class="aps-inline-form"><input id="apsClassCode" placeholder="Code fourni par ton centre" minlength="6" required><button class="btn" type="submit">Rejoindre la classe</button></form>
-     <form id="apsWorkspaceForm" class="aps-form"><label for="apsWorkspaceType">Créer un nouvel espace</label><select id="apsWorkspaceType"><option value="individual">Espace individuel</option><option value="training_center">Centre de formation</option></select><div id="apsWorkspaceNameWrap" hidden><label for="apsWorkspaceName">Nom du centre</label><input id="apsWorkspaceName" maxlength="120" placeholder="Nom du centre"></div><button class="btn" type="submit">Créer l'espace</button></form>
+    <div class="aps-block" id="apsSpacesBlock">
+     <div class="aps-account-section-head"><div><h3>Mes espaces</h3><p>Retrouve les espaces associés à ton compte.</p></div><span class="aps-section-tag">ESPACES</span></div>
+     <div id="apsOrgList"></div>
+     <div class="aps-workspace-selector" id="apsOrgSelectorWrap" hidden><label for="apsOrgSelect">Espace utilisé pour ma progression</label><select id="apsOrgSelect"></select></div>
+    </div>
+    <div class="aps-block" id="apsWorkspaceTools">
+     <div class="aps-account-section-head"><div><h3>Mes accès</h3><p>Rejoins une classe ou termine la configuration de ton espace.</p></div><span class="aps-section-tag">ACCÈS</span></div>
+     <div id="apsJoinClassBlock" class="aps-account-action">
+      <h4>Rejoindre une classe</h4><p>Utilise le code communiqué par ton centre de formation.</p>
+      <form id="apsCodeForm" class="aps-inline-form"><input id="apsClassCode" placeholder="Code de classe" minlength="6" required><button class="btn" type="submit">Rejoindre la classe</button></form>
+     </div>
+     <div id="apsWorkspaceSetupBlock" class="aps-account-action">
+      <h4>Créer mon espace</h4><p>Choisis un espace personnel ou un espace entreprise.</p>
+      <form id="apsWorkspaceForm" class="aps-form">
+       <div class="aps-account-choice-grid" id="apsWorkspaceAccountChoices" role="group" aria-label="Type d'espace">
+        <button type="button" class="aps-account-choice is-selected" data-aps-workspace-type="individual" aria-pressed="true"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Personnel</strong><small>Révisions et progression individuelle.</small></span><span class="aps-choice-check">✓</span></button>
+        <button type="button" class="aps-account-choice" data-aps-workspace-type="training_center" aria-pressed="false"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Entreprise</strong><small>Gestion d'un centre et de ses élèves.</small></span><span class="aps-choice-check">✓</span></button>
+       </div>
+       <select id="apsWorkspaceType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true"><option value="individual">Personnel</option><option value="training_center">Entreprise</option></select>
+       <div id="apsWorkspaceNameWrap" hidden><label for="apsWorkspaceName">Nom de l'entreprise ou du centre</label><input id="apsWorkspaceName" maxlength="120" autocomplete="organization" placeholder="Nom de ton organisme"></div>
+       <button class="btn" type="submit">Créer mon espace</button>
+      </form>
+     </div>
     </div>
     <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon abonnement</h3><p>Gère l'accès à ton espace et tes paiements.</p></div><span class="aps-section-tag">OFFRES APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun abonnement actif sélectionné.</div><div class="aps-plan-actions"><button type="button" class="btn" data-aps-plan="individual_weekly">Premium · 7 jours · 3,99 €</button><button type="button" class="btn" data-aps-plan="individual_monthly">Premium · 30 jours · 7,99 €</button><button type="button" class="btn" data-aps-plan="center_starter_monthly">École Starter · 50 €/mois</button><button type="button" class="btn" data-aps-plan="center_premium_monthly">École Premium · 100 €/mois</button></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon abonnement</button></div>
     <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
@@ -1041,14 +1159,36 @@ function apsSetAuthMode(mode) {
   apsEl("apsAccountTitle").textContent=login?"Connexion à ton compte":"Créer ton compte";
   apsEl("apsAuthSubtitle").textContent=login?"Accède à tes espaces et retrouve ta progression.":"Crée ton espace individuel ou celui de ton centre de formation.";
 }
+function apsUpdateSignupTypeUI(){
+ const type=apsEl("apsSignupType").value;
+ const company=type==="training_center";
+ apsEl("apsCenterNameWrap").hidden=!company;
+ apsEl("apsSignupTypeHint").textContent=company
+  ?"Crée l'espace de ton entreprise ou de ton centre. Tu pourras ensuite inviter les formateurs et gérer les accès des élèves."
+  :"Ton espace personnel te permettra de réviser à ton rythme et de rejoindre une classe avec le code de ton centre.";
+ document.querySelectorAll("#apsSignupAccountChoices [data-aps-signup-type]").forEach(button=>{
+  const selected=button.dataset.apsSignupType===type;
+  button.classList.toggle("is-selected",selected);
+  button.setAttribute("aria-pressed",String(selected));
+ });
+}
+function apsUpdateWorkspaceTypeUI(){
+ const type=apsEl("apsWorkspaceType").value;
+ const company=type==="training_center";
+ apsEl("apsWorkspaceNameWrap").hidden=!company;
+ document.querySelectorAll("#apsWorkspaceAccountChoices [data-aps-workspace-type]").forEach(button=>{
+  const selected=button.dataset.apsWorkspaceType===type;
+  button.classList.toggle("is-selected",selected);
+  button.setAttribute("aria-pressed",String(selected));
+ });
+}
 function apsOpenSignup(type="individual") {
   apsOpenAccount();
   if(apsUser){void apsRefreshContext();return;}
   apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;
   apsSetAuthMode("signup");
-  apsEl("apsSignupType").value=type;
-  apsEl("apsCenterNameWrap").hidden=type!=="training_center";
-  apsEl("apsSignupTypeHint").textContent=type==="student"?"Après la création du compte, saisis le code partagé par ton centre.":type==="training_center"?"Crée l'espace de ton organisme. Tu pourras ensuite inviter les formateurs et générer un code de classe.":"Crée ton espace individuel, puis choisis ton abonnement.";
+  apsEl("apsSignupType").value=type==="training_center"?"training_center":"individual";
+  apsUpdateSignupTypeUI();
 }
 function apsOpenLogin() {
   apsOpenAccount();
@@ -1114,16 +1254,32 @@ async function apsRefreshContext() {
   apsEl("apsAvatar").textContent=(ctx.profile?.first_name?.[0]||"A")+(ctx.profile?.last_name?.[0]||"P");
   apsEl("apsAccountRole").textContent=ctx.platform_admin?(ctx.platform_admin.admin_level==="super_admin"?"Super administrateur Révise APS":"Administrateur Révise APS"):("Membre Révise APS");
   const orgs=ctx.organizations||[];
-  apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Centre de formation":"Compte individuel")} · ${apsEsc(o.member_role)} · ${apsEsc(o.has_access?"Accès actif":"Abonnement requis")}</span></div>`).join(""):'<p class="aps-muted">Aucun espace associé pour le moment. Rejoins ta classe avec son code ou crée ton compte individuel.</p>';
-  apsEl("apsOrgSelect").innerHTML=orgs.map(o=>`<option value="${o.id}" ${o.id===apsSelectedOrgId?"selected":""}>${apsEsc(o.name)} — ${apsEsc(o.organization_type)}</option>`).join("");
+  apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Compte entreprise":"Compte personnel")} · ${apsEsc(o.member_role)} · ${apsEsc(o.has_access?"Accès actif":"Abonnement requis")}</span></div>`).join(""):'<p class="aps-empty-state">Aucun espace configuré pour le moment.<br><span>Choisis un compte personnel ou entreprise dans la section « Mes accès ».</span></p>';
+  apsEl("apsOrgSelect").innerHTML=orgs.map(o=>`<option value="${o.id}" ${o.id===apsSelectedOrgId?"selected":""}>${apsEsc(o.name)} — ${apsEsc(o.organization_type==="training_center"?"Entreprise":"Personnel")}</option>`).join("");
+  apsEl("apsOrgSelectorWrap").hidden=orgs.length<2;
   const current=apsCurrentOrg();
-  apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Abonnement actif · ${current.subscription?.plan_code||"Offre active"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:"Aucun abonnement actif. Choisis une offre pour débloquer les QCU, les examens et la progression centralisée.";
-  apsEl("apsWorkspaceTools").hidden=false;
-  apsEl("apsWorkspaceForm").hidden=orgs.length>0;
-  apsEl("apsManageBilling").hidden=!current?.subscription?.stripe_customer_id;
   const role=current?.member_role;
-  const canManage=(ctx.platform_admin||["owner","admin"].includes(role));
-  const isAdmin=!!ctx.platform_admin||["owner","admin","instructor"].includes(role);
+  const roleLabels={owner:"Responsable",admin:"Administrateur",instructor:"Formateur",student:"Élève"};
+  apsEl("apsAccountRole").textContent=ctx.platform_admin
+   ?(ctx.platform_admin.admin_level==="super_admin"?"Super administrateur Révise APS":"Administrateur Révise APS")
+   :current
+    ?(current.organization_type==="training_center"?(role==="student"?"Élève dans un centre":"Compte entreprise · "+(roleLabels[role]||"Membre")):"Compte personnel")
+    :"Compte à configurer";
+  const isCompany=current?.organization_type==="training_center";
+  apsEl("apsJoinClassBlock").hidden=isCompany;
+  apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
+  apsEl("apsWorkspaceTools").hidden=orgs.length>0&&isCompany;
+  apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Abonnement actif · ${current.subscription?.plan_code||"Offre active"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:!current?"Choisis d'abord un type d'espace. Les offres adaptées à ton compte seront ensuite affichées.":isCompany&&role==="student"?"L'accès à cet espace est géré par ton centre de formation.": "Aucun abonnement actif. Choisis l'offre correspondant à ton espace pour débloquer les entraînements.";
+  const canPurchase=!!ctx.platform_admin||!!current&&(current.organization_type==="individual"||["owner","admin"].includes(role));
+  const planActions=apsEl("apsSubscriptionBlock").querySelector(".aps-plan-actions");
+  planActions.hidden=!canPurchase;
+  planActions.querySelectorAll("[data-aps-plan]").forEach(button=>{
+   const isCompanyPlan=button.dataset.apsPlan.startsWith("center_");
+   button.hidden=!current||(isCompanyPlan!==isCompany);
+  });
+  apsEl("apsManageBilling").hidden=!current?.subscription?.stripe_customer_id;
+  const canManage=!!ctx.platform_admin||["owner","admin"].includes(role);
+  const isAdmin=!!ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role));
   apsEl("apsAdminBlock").hidden=!isAdmin;
   let toolsHtml="";
   if(ctx.platform_admin?.admin_level==="super_admin") toolsHtml+=`<form id="apsPlatformInviteForm" class="aps-admin-tools"><input type="email" id="apsPlatformInviteEmail" placeholder="E-mail du nouvel administrateur" required><button type="submit" class="btn">Inviter un administrateur</button></form>`;
@@ -1134,7 +1290,8 @@ async function apsRefreshContext() {
   const codeBtn=apsEl("apsCreateClassCode");if(codeBtn)codeBtn.addEventListener("click",apsCreateClassCode);
   await apsRegisterDevice();
   if(typeof updateStats==="function")updateStats();
-  if(apsHasAccess)apsMessage("Ton accès est actif. Tes résultats peuvent être enregistrés dans ton espace.");
+  if(!current&&!ctx.platform_admin)apsMessage("Ton compte est bien connecté. Choisis maintenant un compte personnel ou entreprise pour configurer ton espace.");
+  else if(apsHasAccess)apsMessage("Ton accès est actif. Tes résultats peuvent être enregistrés dans ton espace.");
   else apsMessage("Ton compte est connecté. Un abonnement actif ou un code de classe valide est nécessaire pour accéder aux entraînements.");
   return ctx;
 }
@@ -1331,12 +1488,15 @@ document.querySelectorAll("[data-aps-open-signup]").forEach(btn=>btn.addEventLis
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&apsEl("apsAccountOverlay").classList.contains("open"))apsCloseAccount();});
 
 apsEl("apsLoginForm").addEventListener("submit",apsLogin);apsEl("apsSignupForm").addEventListener("submit",apsSignup);apsEl("apsCodeForm").addEventListener("submit",apsRedeemCode);apsEl("apsWorkspaceForm").addEventListener("submit",apsCreateWorkspaceForm);
-apsEl("apsSignupType").addEventListener("change",()=>{
- const type=apsEl("apsSignupType").value;
- apsEl("apsCenterNameWrap").hidden=type!=="training_center";
- apsEl("apsSignupTypeHint").textContent=type==="student"?"Après la création du compte, saisis le code partagé par ton centre.":type==="training_center"?"Crée l'espace de ton organisme. Tu pourras ensuite inviter les formateurs et générer un code de classe.":"Crée ton espace individuel, puis choisis ton abonnement.";
-});
-apsEl("apsWorkspaceType").addEventListener("change",()=>{apsEl("apsWorkspaceNameWrap").hidden=apsEl("apsWorkspaceType").value!=="training_center";});
+apsEl("apsSignupType").addEventListener("change",apsUpdateSignupTypeUI);
+document.querySelectorAll("[data-aps-signup-type]").forEach(button=>button.addEventListener("click",()=>{
+ apsEl("apsSignupType").value=button.dataset.apsSignupType;apsUpdateSignupTypeUI();
+}));
+apsEl("apsWorkspaceType").addEventListener("change",apsUpdateWorkspaceTypeUI);
+document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.addEventListener("click",()=>{
+ apsEl("apsWorkspaceType").value=button.dataset.apsWorkspaceType;apsUpdateWorkspaceTypeUI();
+}));
+apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
 apsEl("apsOrgSelect").addEventListener("change",async()=>{apsSelectedOrgId=apsEl("apsOrgSelect").value;localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);await apsRefreshContext();});
 apsEl("apsManageBilling").addEventListener("click",apsManageBilling);apsEl("apsOpenDashboard").addEventListener("click",apsOpenAdminDashboard);
 apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
