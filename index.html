@@ -694,6 +694,15 @@ main{max-width:1280px;padding:36px 28px 80px}
  #apsSignupAccountChoices .aps-account-choice{min-height:72px}
 }
 
+/* Parcours d'inscription : choix puis formulaire ciblé */
+#apsSignupChoiceView[hidden],#apsSignupForm[hidden]{display:none!important}
+.aps-signup-form-heading{display:grid;gap:7px;margin:0 0 7px;padding:15px 16px;border:1px solid #2e4968;border-radius:14px;background:linear-gradient(125deg,#18314e,#122238)}
+.aps-signup-back{justify-self:start;padding:0;border:0;background:transparent;color:#a8cafa;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.aps-signup-form-heading h3{margin:2px 0 0;font-size:21px;color:#f4f7fc}
+.aps-signup-form-heading p{margin:0;color:#aebfd3;font-size:11px;line-height:1.5}
+.aps-signup-choice-grid{grid-template-columns:1fr!important}
+.aps-signup-choice-grid .aps-account-choice{min-height:84px}
+.aps-signup-choice-grid .aps-choice-check{display:grid;place-items:center}
 /* Navigation : visibilité stricte selon la session Supabase */
 button.aps-nav-login[hidden],
 button.aps-nav-cta[hidden],
@@ -1044,31 +1053,40 @@ button.aps-nav-account:not([hidden]){display:inline-flex!important}
     </section>
     <section id="apsSignupView" class="aps-auth-page" hidden>
      <div class="aps-auth-page-heading"><span class="aps-auth-page-step">NOUVEAU SUR RÉVISE APS</span><h3>Créer un compte</h3><p>Renseigne tes informations pour créer ton espace personnel ou celui de ton centre.</p></div>
-     <form id="apsSignupForm" class="aps-form">
-      <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
-      <div class="aps-choice-label">Quel type de compte souhaites-tu créer ?</div>
-      <div class="aps-account-choice-grid aps-signup-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Type de compte">
-       <button type="button" class="aps-account-choice is-selected" data-aps-signup-type="individual" aria-pressed="true"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Compte personnel</strong><small>Un espace autonome pour réviser. Aucun code nécessaire.</small></span><span class="aps-choice-check">✓</span></button>
-       <button type="button" class="aps-account-choice" data-aps-signup-type="training_center" aria-pressed="false"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Compte entreprise</strong><small>Pour gérer un centre, ses formateurs et ses élèves.</small></span><span class="aps-choice-check">✓</span></button>
-       <button type="button" class="aps-account-choice" data-aps-signup-type="student" aria-pressed="false"><span class="aps-choice-number">03</span><span class="aps-choice-copy"><strong>Compte élève</strong><small>Pour rejoindre ton école avec le code communiqué par le centre.</small></span><span class="aps-choice-check">✓</span></button>
-      </div>
-      <select id="apsSignupType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true">
-       <option value="individual">Compte personnel</option><option value="training_center">Compte entreprise</option><option value="student">Compte élève</option>
-      </select>
-      <div id="apsSignupCredentials" class="aps-signup-credentials">
-       <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
-       <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
-      </div>
-      <div id="apsStudentClassCodeWrap" hidden>
-       <label for="apsStudentClassCode">Code fourni par ton école</label>
-       <input id="apsStudentClassCode" minlength="6" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Saisis le code de ta classe">
-       <p class="aps-field-hint">Aucune adresse e-mail ni aucun mot de passe à créer. Pour retrouver ton compte sur un autre appareil, saisis les mêmes nom, prénom et code.</p>
-      </div>
-      <p class="aps-field-hint" id="apsSignupTypeHint">Ton compte personnel crée directement ton espace de révision, sans code d'école.</p>
-      <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom de l'entreprise ou du centre</label><input id="apsCenterName" maxlength="120" autocomplete="organization" placeholder="Nom de ton organisme"></div>
-      <button class="btn aps-auth-submit" type="submit"><span id="apsSignupButtonText">Créer mon compte</span><span>→</span></button>
-      <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
-     </form>
+     <div id="apsSignupChoiceView" class="aps-auth-page">
+     <div class="aps-auth-page-heading"><span class="aps-auth-page-step">ÉTAPE 1 · CHOISIR UN PARCOURS</span><h3>Comment souhaites-tu utiliser Révise APS ?</h3><p>Choisis l'option qui te correspond. Nous t'ouvrirons ensuite le formulaire adapté.</p></div>
+     <div class="aps-account-choice-grid aps-signup-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Choisir le type de compte">
+      <button type="button" class="aps-account-choice" data-aps-signup-type="individual"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Créer un compte perso</strong><small>Un espace personnel pour réviser en autonomie. Aucun code d'école nécessaire.</small></span><span class="aps-choice-check">→</span></button>
+      <button type="button" class="aps-account-choice" data-aps-signup-type="training_center"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Créer un compte pour une école</strong><small>Un espace entreprise pour gérer l'établissement, les formateurs et les élèves.</small></span><span class="aps-choice-check">→</span></button>
+      <button type="button" class="aps-account-choice" data-aps-signup-type="student"><span class="aps-choice-number">03</span><span class="aps-choice-copy"><strong>Rejoindre une école</strong><small>Tu as reçu un code de ton école ? Saisis-le pour rejoindre sa classe.</small></span><span class="aps-choice-check">→</span></button>
+     </div>
+     <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
+    </div>
+    <form id="apsSignupForm" class="aps-form" hidden>
+     <div class="aps-signup-form-heading">
+      <button type="button" class="aps-signup-back" id="apsSignupBack">← Retour aux trois choix</button>
+      <span class="aps-auth-page-step" id="apsSignupStepLabel">ÉTAPE 2 · COMPTE PERSONNEL</span>
+      <h3 id="apsSignupFormTitle">Créer mon compte personnel</h3>
+      <p id="apsSignupFormDescription">Renseigne tes coordonnées pour ouvrir ton espace.</p>
+     </div>
+     <select id="apsSignupType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true">
+      <option value="individual">Compte personnel</option><option value="training_center">Compte école</option><option value="student">Élève</option>
+     </select>
+     <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
+     <div id="apsSignupCredentials" class="aps-signup-credentials">
+      <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
+      <label for="apsSignupPassword">Mot de passe</label><input id="apsSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
+     </div>
+     <div id="apsStudentClassCodeWrap" hidden>
+      <label for="apsStudentClassCode">Code fourni par ton école</label>
+      <input id="apsStudentClassCode" minlength="6" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Saisis le code de ta classe">
+      <p class="aps-field-hint">Aucune adresse e-mail ni aucun mot de passe à créer. Ton prénom, ton nom et le code suffisent pour rejoindre ton école.</p>
+     </div>
+     <p class="aps-field-hint" id="apsSignupTypeHint">Ton compte personnel sera créé automatiquement, sans code d'école.</p>
+     <div id="apsCenterNameWrap" hidden><label for="apsCenterName">Nom de l'école ou du centre</label><input id="apsCenterName" maxlength="120" autocomplete="organization" placeholder="Nom de ton établissement"></div>
+     <button class="btn aps-auth-submit" type="submit"><span id="apsSignupButtonText">Créer mon compte personnel</span><span>→</span></button>
+     <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginFromSignup">Se connecter</button></div>
+    </form>
     </section>
    </div>
    <div id="apsRecoveryView" hidden>
@@ -1238,14 +1256,26 @@ function apsCloseAccount() {
   apsEl("apsAccountOverlay").setAttribute("aria-hidden","true");
   document.body.classList.remove("aps-dashboard-mode");
 }
+function apsShowSignupChoices(){
+ apsEl("apsSignupChoiceView").hidden=false;
+ apsEl("apsSignupForm").hidden=true;
+}
+function apsShowSignupForm(type){
+ if(!["individual","training_center","student"].includes(type))type="individual";
+ apsEl("apsSignupType").value=type;
+ apsEl("apsSignupChoiceView").hidden=true;
+ apsEl("apsSignupForm").hidden=false;
+ apsUpdateSignupTypeUI();
+}
 function apsSetAuthMode(mode) {
   const login=mode==="login";
   apsEl("apsAuthView").hidden=false;
   if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
   apsEl("apsLoginView").hidden=!login;
   apsEl("apsSignupView").hidden=login;
+  if(!login)apsShowSignupChoices();
   apsEl("apsAccountTitle").textContent=login?"Connexion à ton compte":"Créer ton compte";
-  apsEl("apsAuthSubtitle").textContent=login?"Accède à tes espaces et retrouve ta progression.":"Crée ton espace individuel ou celui de ton centre de formation.";
+  apsEl("apsAuthSubtitle").textContent=login?"Accède à tes espaces et retrouve ta progression.":"Choisis d'abord ton parcours : personnel, école ou rejoindre une école.";
 }
 function apsUpdateSignupTypeUI(){
  const type=apsEl("apsSignupType").value;
@@ -1253,22 +1283,29 @@ function apsUpdateSignupTypeUI(){
  const credentials=apsEl("apsSignupCredentials");
  const email=apsEl("apsSignupEmail"),password=apsEl("apsSignupPassword");
  const code=apsEl("apsStudentClassCode");
+ const titles={
+  individual:{step:"ÉTAPE 2 · COMPTE PERSONNEL",title:"Créer mon compte personnel",description:"Renseigne tes coordonnées pour ouvrir ton espace de révision."},
+  training_center:{step:"ÉTAPE 2 · COMPTE ÉCOLE",title:"Créer le compte de mon école",description:"Crée l'espace de ton établissement pour gérer les formateurs et les élèves."},
+  student:{step:"ÉTAPE 2 · REJOINDRE UNE ÉCOLE",title:"Rejoindre mon école",description:"Renseigne ton prénom, ton nom et le code donné par ton école."}
+ };
+ const config=titles[type]||titles.individual;
+ apsEl("apsSignupStepLabel").textContent=config.step;
+ apsEl("apsSignupFormTitle").textContent=config.title;
+ apsEl("apsSignupFormDescription").textContent=config.description;
  apsEl("apsCenterNameWrap").hidden=!company;
  credentials.hidden=student;
  email.disabled=student;email.required=!student;
  password.disabled=student;password.required=!student;
  apsEl("apsStudentClassCodeWrap").hidden=!student;
  code.disabled=!student;code.required=student;
- apsEl("apsSignupButtonText").textContent=student?"Créer / retrouver mon compte élève":"Créer mon compte";
+ apsEl("apsSignupButtonText").textContent=student?"Créer / retrouver mon compte élève":company?"Créer le compte de l'école":"Créer mon compte personnel";
  apsEl("apsSignupTypeHint").textContent=company
-  ?"Crée l'espace de ton entreprise ou de ton centre. Tu pourras ensuite inviter les formateurs et gérer les accès des élèves."
+  ?"Le compte de ton école disposera de son espace de gestion."
   :student
-   ?"Renseigne uniquement ton prénom, ton nom et le code communiqué par ton école. Ton compte élève sera rattaché à ce centre."
-   :"Ton compte personnel crée directement ton espace de révision. Aucun code d'école n'est nécessaire.";
+   ?"Le code sera vérifié et ton compte sera rattaché à l'école correspondante."
+   :"Ton espace personnel sera créé automatiquement. Aucun code d'école n'est nécessaire.";
  document.querySelectorAll("#apsSignupAccountChoices [data-aps-signup-type]").forEach(button=>{
-  const selected=button.dataset.apsSignupType===type;
-  button.classList.toggle("is-selected",selected);
-  button.setAttribute("aria-pressed",String(selected));
+  button.classList.toggle("is-selected",button.dataset.apsSignupType===type);
  });
 }
 function apsUpdateWorkspaceTypeUI(){
@@ -1281,13 +1318,12 @@ function apsUpdateWorkspaceTypeUI(){
   button.setAttribute("aria-pressed",String(selected));
  });
 }
-function apsOpenSignup(type="individual") {
+function apsOpenSignup() {
   apsOpenAccount();
   if(apsUser){void apsRefreshContext();return;}
   apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;
   apsSetAuthMode("signup");
-  apsEl("apsSignupType").value=["individual","training_center","student"].includes(type)?type:"individual";
-  apsUpdateSignupTypeUI();
+  apsShowSignupChoices();
 }
 function apsOpenLogin() {
   apsOpenAccount();
@@ -1594,7 +1630,7 @@ apsEl("apsAccountOverlay").addEventListener("click",e=>{if(e.target===apsEl("aps
 
 apsEl("apsShowSignupInline").addEventListener("click",()=>apsSetAuthMode("signup"));apsEl("apsShowLoginInline").addEventListener("click",()=>apsSetAuthMode("login"));
 apsEl("apsForgotPassword").addEventListener("click",apsResetPassword);
-apsEl("apsStudentAccessFromLogin").addEventListener("click",()=>apsOpenSignup("student"));
+
 apsEl("apsRecoveryForm").addEventListener("submit",apsSaveNewPassword);
 apsEl("apsRecoveryBack").addEventListener("click",()=>apsSetAuthMode("login"));
 document.querySelectorAll("[data-aps-open-login]").forEach(btn=>btn.addEventListener("click",apsOpenLogin));
@@ -1602,10 +1638,12 @@ document.querySelectorAll("[data-aps-open-signup]").forEach(btn=>btn.addEventLis
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&apsEl("apsAccountOverlay").classList.contains("open"))apsCloseAccount();});
 
 apsEl("apsLoginForm").addEventListener("submit",apsLogin);apsEl("apsSignupForm").addEventListener("submit",apsSignup);apsEl("apsWorkspaceForm").addEventListener("submit",apsCreateWorkspaceForm);
-apsEl("apsSignupType").addEventListener("change",apsUpdateSignupTypeUI);
 document.querySelectorAll("[data-aps-signup-type]").forEach(button=>button.addEventListener("click",()=>{
- apsEl("apsSignupType").value=button.dataset.apsSignupType;apsUpdateSignupTypeUI();
+ apsShowSignupForm(button.dataset.apsSignupType);
 }));
+apsEl("apsSignupBack").addEventListener("click",apsShowSignupChoices);
+apsEl("apsShowLoginFromSignup").addEventListener("click",()=>apsSetAuthMode("login"));
+apsEl("apsStudentAccessFromLogin").addEventListener("click",()=>{apsSetAuthMode("signup");apsShowSignupForm("student");});
 apsEl("apsWorkspaceType").addEventListener("change",apsUpdateWorkspaceTypeUI);
 document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.addEventListener("click",()=>{
  apsEl("apsWorkspaceType").value=button.dataset.apsWorkspaceType;apsUpdateWorkspaceTypeUI();
