@@ -490,6 +490,21 @@ header{background:#08111feF;border-bottom:1px solid #263d58;box-shadow:0 12px 40
 .aps-nav-login{background:transparent;border-color:#425c7b;color:#e8f1fb}
 .aps-nav-cta{background:linear-gradient(120deg,#438ff0,#2d67c5);box-shadow:0 8px 22px #3279d733}
 .aps-nav-account{background:#18304b;border-color:#3a5c82}
+/* Espace connecté : affichage en page dédiée, distinct de la fenêtre d'authentification */
+body.aps-dashboard-mode{overflow:hidden}
+body.aps-dashboard-mode .aps-overlay{display:flex;position:fixed;inset:0;z-index:10000;align-items:stretch;justify-content:center;padding:0;background:#081321;backdrop-filter:none}
+body.aps-dashboard-mode .aps-account-card{display:block;width:min(1120px,100%);height:100%;max-height:100%;overflow:auto;margin:0;border:0;border-radius:0;padding:clamp(20px,4vw,48px);background:#0d1a2a;box-shadow:none}
+body.aps-dashboard-mode .aps-auth-visual{display:none}
+body.aps-dashboard-mode .aps-account-content{width:100%;max-width:100%;padding:0;overflow:visible}
+body.aps-dashboard-mode .aps-account-head{padding-bottom:22px;border-bottom:1px solid #2a405a;margin-bottom:24px}
+body.aps-dashboard-mode .aps-account-head h2{font-size:clamp(26px,4vw,36px)}
+body.aps-dashboard-mode #apsAccountClose{display:none}
+body.aps-dashboard-mode .aps-account-legal{margin-top:30px}
+body.aps-dashboard-mode .aps-account-footer{position:sticky;bottom:0;padding:16px 0;background:#0d1a2a;border-top:1px solid #2a405a}
+body.aps-dashboard-mode #apsAccountDone{font-size:0}
+body.aps-dashboard-mode #apsAccountDone:after{content:"Retour au site";font-size:13px}
+@media(max-width:680px){body.aps-dashboard-mode .aps-account-card{padding:20px 16px}body.aps-dashboard-mode .aps-account-footer{flex-direction:column-reverse}}
+
 main{max-width:1280px;padding:36px 28px 80px}
 .aps-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:clamp(34px,6vw,86px);align-items:center;padding:56px 0 42px;min-height:510px}
 .aps-hero-copy{max-width:690px}
@@ -1196,8 +1211,22 @@ function apsToast(message) {
   clearTimeout(apsToast._timer);apsToast._timer=setTimeout(()=>el.classList.remove("show"),6500);
 }
 function apsMessage(message) { const el=apsEl("apsAccountMessage"); if(!el)return;el.textContent=message;el.classList.add("show"); }
-function apsOpenAccount() { apsEl("apsAccountOverlay").classList.add("open");apsEl("apsAccountOverlay").setAttribute("aria-hidden","false");if(!apsUser)apsSetAuthMode("login"); }
-function apsCloseAccount() { apsEl("apsAccountOverlay").classList.remove("open");apsEl("apsAccountOverlay").setAttribute("aria-hidden","true"); }
+function apsSetSignedInUI(signedIn) {
+  apsEl("apsAccountOpen").hidden=!signedIn;
+  document.querySelectorAll(".aps-nav-login,.aps-nav-cta").forEach(button=>button.hidden=!!signedIn);
+  if(!signedIn) document.body.classList.remove("aps-dashboard-mode");
+}
+function apsOpenAccount() {
+  apsEl("apsAccountOverlay").classList.add("open");
+  apsEl("apsAccountOverlay").setAttribute("aria-hidden","false");
+  if(apsUser){document.body.classList.add("aps-dashboard-mode");apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=false;}
+  else apsSetAuthMode("login");
+}
+function apsCloseAccount() {
+  apsEl("apsAccountOverlay").classList.remove("open");
+  apsEl("apsAccountOverlay").setAttribute("aria-hidden","true");
+  document.body.classList.remove("aps-dashboard-mode");
+}
 function apsSetAuthMode(mode) {
   const login=mode==="login";
   apsEl("apsAuthView").hidden=false;
@@ -1298,7 +1327,7 @@ async function apsRefreshContext() {
   apsUser=session?.user||null;
   if(!apsUser){
     apsContext=null;apsHasAccess=false;apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
-    apsEl("apsAccountOpen").textContent="Mon espace";apsEl("apsAccountOpen").hidden=true;return null;
+    apsSetSignedInUI(false);apsEl("apsAccountOpen").textContent="Mon espace";return null;
   }
   apsSwitchLocalProgress(apsUser.id);
   const ctx=await apsInvoke("get-account-context");apsContext=ctx;
@@ -1307,11 +1336,12 @@ async function apsRefreshContext() {
   if(apsSelectedOrgId)localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);
   apsHasAccess=!!ctx.platform_admin||!!(ctx.organizations||[]).find(x=>x.id===apsSelectedOrgId&&x.has_access);
   apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=false;
-  apsEl("apsAccountOpen").textContent=(ctx.profile?.first_name||"Mon espace");apsEl("apsAccountOpen").hidden=false;
+  apsSetSignedInUI(true);apsEl("apsAccountOpen").textContent="Mon espace";
   const fullName=[ctx.profile?.first_name,ctx.profile?.last_name].filter(Boolean).join(" ")||"Compte Révise APS";
   apsEl("apsAccountName").textContent=fullName;apsEl("apsAccountEmail").textContent=String(ctx.user?.email||"").endsWith("@students.reviseaps.invalid")?"Connexion par code école":(ctx.user?.email||"");
   apsEl("apsAvatar").textContent=(ctx.profile?.first_name?.[0]||"A")+(ctx.profile?.last_name?.[0]||"P");
   apsEl("apsAccountRole").textContent=ctx.platform_admin?(ctx.platform_admin.admin_level==="super_admin"?"Super administrateur Révise APS":"Administrateur Révise APS"):("Membre Révise APS");
+  apsOpenAccount();
   const roleLabels={owner:"Responsable",admin:"Administrateur",instructor:"Formateur",student:"Élève"};
   const orgs=ctx.organizations||[];
   apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Compte entreprise":"Compte personnel")} · ${apsEsc(roleLabels[o.member_role]||"Membre")} · ${apsEsc(o.has_access?"Accès actif":"Abonnement requis")}</span></div>`).join(""):'<p class="aps-empty-state">Aucun espace configuré pour le moment.<br><span>Choisis un compte personnel ou entreprise dans la section « Configuration de l’espace ».</span></p>';
@@ -1571,14 +1601,14 @@ document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.ad
 apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
 apsEl("apsOrgSelect").addEventListener("change",async()=>{apsSelectedOrgId=apsEl("apsOrgSelect").value;localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);await apsRefreshContext();});
 apsEl("apsManageBilling").addEventListener("click",apsManageBilling);apsEl("apsOpenDashboard").addEventListener("click",apsOpenAdminDashboard);
-apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
+apsEl("apsSignOut").addEventListener("click",async()=>{await apsClient.auth.signOut();apsUser=null;apsContext=null;apsHasAccess=false;apsSwitchLocalProgress("guest");apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;apsSetAuthMode("login");apsSetSignedInUI(false);apsCloseAccount();apsEl("apsAccountOpen").textContent="Mon compte";apsToast("Déconnexion effectuée.");});
 document.querySelectorAll("[data-aps-plan]").forEach(btn=>btn.addEventListener("click",()=>{if(!apsUser){apsOpenAccount();apsSetAuthMode("signup");return;}void apsStartCheckout(btn.dataset.apsPlan);}));
 apsClient.auth.onAuthStateChange((_event,session)=>{
  if(_event==="PASSWORD_RECOVERY"){
   setTimeout(()=>{apsOpenAccount();apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=true;apsEl("apsRecoveryView").hidden=false;apsEl("apsAccountTitle").textContent="Nouveau mot de passe";apsEl("apsAuthSubtitle").textContent="Choisis un mot de passe sécurisé.";},0);
  }
  if(session?.user){setTimeout(async()=>{try{await apsRefreshContext();await apsEnsurePendingWorkspace();await apsRefreshRemoteStats();}catch(e){console.warn("Compte Révise APS",e);apsToast("Compte connecté, mais la configuration de l'espace n'a pas abouti : "+e.message);}},0);}
- else{apsUser=null;apsContext=null;apsHasAccess=false;apsResetPrivateContent();}
+ else{apsUser=null;apsContext=null;apsHasAccess=false;apsSetSignedInUI(false);apsCloseAccount();apsResetPrivateContent();}
 });
 // Initialisation silencieuse : le contenu de révision reste visible, mais les actions payantes sont protégées.
 apsClient.auth.getSession().then(async({data})=>{if(data.session){try{await apsRefreshContext();await apsRefreshRemoteStats();}catch(e){console.warn(e);}}});
