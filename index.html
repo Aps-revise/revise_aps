@@ -1702,7 +1702,7 @@ function apsAccountMode(){
 function apsIsCompanyAccount(){return apsAccountMode()==="company";}
 function apsCanUseLearning(){const mode=apsAccountMode();return mode==="individual"||mode==="student"||mode==="platform_admin";}
 
-async function apsInvoke(name,body={}) {
+async async function apsInvoke(name,body={}) {
   const {data,error}=await apsClient.functions.invoke(name,{body});
   if(error) throw new Error(error.message||"Erreur serveur");
   if(data?.error) throw new Error(data.error);
@@ -1974,7 +1974,7 @@ async function apsLoadQuestionBank(withAnswers=false){
  if(!BANK.length)throw new Error("question_bank_unavailable");
  return BANK;
 }
-async function apsLoadStudyContent(){
+async async function apsLoadStudyContent(){
  const org=apsCurrentOrg();if(!apsCanUseLearning())throw new Error("company_account_no_learning");if(!org||(!org.has_access&&!apsContext?.platform_admin))throw new Error("subscription_required");
  if(!Object.keys(STUDY).length){
   const data=await apsInvoke("get-study-content",{organization_id:org.id});
