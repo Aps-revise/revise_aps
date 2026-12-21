@@ -1015,6 +1015,7 @@ main{max-width:1280px;padding:36px 28px 80px}
       <label for="apsLoginPassword">Mot de passe</label><input id="apsLoginPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Ton mot de passe">
       <button type="button" class="aps-forgot-link" id="apsForgotPassword">Mot de passe oublié ?</button>
       <button class="btn aps-auth-submit" type="submit">Se connecter <span>→</span></button>
+      <div class="aps-auth-switch">Élève d'un centre ? <button type="button" id="apsStudentAccessFromLogin">Accéder avec mon code d'école</button></div>
       <div class="aps-auth-switch">Pas encore de compte ? <button type="button" id="apsShowSignupInline">Créer un compte</button></div>
      </form>
     </section>
@@ -1245,7 +1246,7 @@ function apsOpenSignup(type="individual") {
   if(apsUser){void apsRefreshContext();return;}
   apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;
   apsSetAuthMode("signup");
-  apsEl("apsSignupType").value=type==="training_center"?"training_center":"individual";
+  apsEl("apsSignupType").value=["individual","training_center","student"].includes(type)?type:"individual";
   apsUpdateSignupTypeUI();
 }
 function apsOpenLogin() {
@@ -1311,13 +1312,13 @@ async function apsRefreshContext() {
   apsEl("apsAccountName").textContent=fullName;apsEl("apsAccountEmail").textContent=String(ctx.user?.email||"").endsWith("@students.reviseaps.invalid")?"Connexion par code école":(ctx.user?.email||"");
   apsEl("apsAvatar").textContent=(ctx.profile?.first_name?.[0]||"A")+(ctx.profile?.last_name?.[0]||"P");
   apsEl("apsAccountRole").textContent=ctx.platform_admin?(ctx.platform_admin.admin_level==="super_admin"?"Super administrateur Révise APS":"Administrateur Révise APS"):("Membre Révise APS");
+  const roleLabels={owner:"Responsable",admin:"Administrateur",instructor:"Formateur",student:"Élève"};
   const orgs=ctx.organizations||[];
-  apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Compte entreprise":"Compte personnel")} · ${apsEsc(o.member_role)} · ${apsEsc(o.has_access?"Accès actif":"Abonnement requis")}</span></div>`).join(""):'<p class="aps-empty-state">Aucun espace configuré pour le moment.<br><span>Choisis un compte personnel ou entreprise dans la section « Mes accès ».</span></p>';
+  apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Compte entreprise":"Compte personnel")} · ${apsEsc(roleLabels[o.member_role]||"Membre")} · ${apsEsc(o.has_access?"Accès actif":"Abonnement requis")}</span></div>`).join(""):'<p class="aps-empty-state">Aucun espace configuré pour le moment.<br><span>Choisis un compte personnel ou entreprise dans la section « Configuration de l’espace ».</span></p>';
   apsEl("apsOrgSelect").innerHTML=orgs.map(o=>`<option value="${o.id}" ${o.id===apsSelectedOrgId?"selected":""}>${apsEsc(o.name)} — ${apsEsc(o.organization_type==="training_center"?"Entreprise":"Personnel")}</option>`).join("");
   apsEl("apsOrgSelectorWrap").hidden=orgs.length<2;
   const current=apsCurrentOrg();
   const role=current?.member_role;
-  const roleLabels={owner:"Responsable",admin:"Administrateur",instructor:"Formateur",student:"Élève"};
   apsEl("apsAccountRole").textContent=ctx.platform_admin
    ?(ctx.platform_admin.admin_level==="super_admin"?"Super administrateur Révise APS":"Administrateur Révise APS")
    :current
@@ -1551,6 +1552,7 @@ apsEl("apsAccountOverlay").addEventListener("click",e=>{if(e.target===apsEl("aps
 
 apsEl("apsShowSignupInline").addEventListener("click",()=>apsSetAuthMode("signup"));apsEl("apsShowLoginInline").addEventListener("click",()=>apsSetAuthMode("login"));
 apsEl("apsForgotPassword").addEventListener("click",apsResetPassword);
+apsEl("apsStudentAccessFromLogin").addEventListener("click",()=>apsOpenSignup("student"));
 apsEl("apsRecoveryForm").addEventListener("submit",apsSaveNewPassword);
 apsEl("apsRecoveryBack").addEventListener("click",()=>apsSetAuthMode("login"));
 document.querySelectorAll("[data-aps-open-login]").forEach(btn=>btn.addEventListener("click",apsOpenLogin));
