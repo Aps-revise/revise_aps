@@ -653,7 +653,7 @@ main{max-width:1280px;padding:36px 28px 80px}
    <a class="nav-link" href="#training">Entraînements</a>
    <button type="button" class="btn aps-nav-login" data-aps-open-login>Se connecter</button>
    <button type="button" class="btn aps-nav-cta" data-aps-open-signup="individual">Créer mon compte</button>
-   <button type="button" class="btn aps-nav-account" id="apsAccountOpen" aria-label="Ouvrir mon espace">Mon espace</button>
+   <button type="button" class="btn aps-nav-account" id="apsAccountOpen" aria-label="Ouvrir mon espace" hidden>Mon espace</button>
   </nav>
  </div>
 </header>
@@ -1071,7 +1071,7 @@ async function apsRefreshContext() {
   apsUser=session?.user||null;
   if(!apsUser){
     apsContext=null;apsHasAccess=false;apsResetPrivateContent();apsEl("apsAuthView").hidden=false;apsEl("apsAccountView").hidden=true;if(apsEl("apsRecoveryView"))apsEl("apsRecoveryView").hidden=true;
-    apsEl("apsAccountOpen").textContent="Mon compte";return null;
+    apsEl("apsAccountOpen").textContent="Mon espace";apsEl("apsAccountOpen").hidden=true;return null;
   }
   apsSwitchLocalProgress(apsUser.id);
   const ctx=await apsInvoke("get-account-context");apsContext=ctx;
@@ -1080,7 +1080,7 @@ async function apsRefreshContext() {
   if(apsSelectedOrgId)localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);
   apsHasAccess=!!ctx.platform_admin||!!(ctx.organizations||[]).find(x=>x.id===apsSelectedOrgId&&x.has_access);
   apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=false;
-  apsEl("apsAccountOpen").textContent=(ctx.profile?.first_name||"Mon compte");
+  apsEl("apsAccountOpen").textContent=(ctx.profile?.first_name||"Mon espace");apsEl("apsAccountOpen").hidden=false;
   const fullName=[ctx.profile?.first_name,ctx.profile?.last_name].filter(Boolean).join(" ")||"Compte Révise APS";
   apsEl("apsAccountName").textContent=fullName;apsEl("apsAccountEmail").textContent=ctx.user?.email||"";
   apsEl("apsAvatar").textContent=(ctx.profile?.first_name?.[0]||"A")+(ctx.profile?.last_name?.[0]||"P");
