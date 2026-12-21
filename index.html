@@ -2309,11 +2309,14 @@ async function apsSignup(ev){
   localStorage.setItem("apsPendingWorkspaceName",workspaceName);
   const {data,error}=await apsClient.auth.signUp({
    email,password,
-   options:{data:{
-    first_name:first,last_name:last,
-    aps_account_type:type,
-    aps_organization_name:workspaceName
-   }}
+   options:{
+    emailRedirectTo:location.origin+location.pathname,
+    data:{
+     first_name:first,last_name:last,
+     aps_account_type:type,
+     aps_organization_name:workspaceName
+    }
+   }
   });
   if(error)throw error;
   if(data.session){
