@@ -1879,6 +1879,8 @@ h1{font-weight:850}
 #answers .answer.answer-wrong .answer-feedback-label{background:rgba(237,119,119,.12);color:#ffaaaa!important}
 #nextBtn:disabled{opacity:.48;cursor:not-allowed}
 
+
+.aps-priority-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.aps-priority-kpi{padding:13px;border:1px solid var(--line);border-radius:12px;background:#12263d;display:grid;gap:4px}.aps-priority-kpi strong{font-size:23px;color:#a8cbff}.aps-priority-kpi span{font-size:11px;color:var(--muted)}.aps-priority-chart{display:grid;gap:12px}.aps-priority-barrow>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}.aps-priority-barrow>div:first-child span{font-weight:850;color:#b9d5ff}.aps-priority-track{height:10px;background:#263a52;border-radius:20px;overflow:hidden}.aps-priority-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#367de0,#71b6ff)}.aps-priority-table th,.aps-priority-table td{padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px}.aps-priority-table th{color:var(--muted);font-weight:750}.aps-priority-tag{display:inline-block;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:800;white-space:nowrap}.aps-priority-tag.is-high{background:#4b2930;color:#ffb1b8}.aps-priority-tag.is-medium{background:#493b25;color:#f5d28c}.aps-priority-tag.is-low{background:#173d35;color:#9be2c5}@media(max-width:600px){.aps-priority-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.aps-priority-kpi{padding:10px 7px}.aps-priority-kpi strong{font-size:19px}.aps-priority-kpi span{font-size:9px}.aps-priority-table th,.aps-priority-table td{font-size:10px;padding:9px 5px}}
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 </head>
@@ -2143,6 +2145,20 @@ h1{font-weight:850}
   <div class="eyebrow">Série terminée</div><h2 style="margin:8px 0">Ton résultat</h2><div class="resultscore" id="score"></div><h3 id="resultText"></h3><p class="sub" id="resultDetail"></p>
   <div class="quizactions"><button class="btn secondary" onclick="goHome()">Retour à l’accueil</button><button class="btn" onclick="retry()">Refaire une série</button></div>
   <div class="card" style="margin:18px 0"><h3 style="margin:0 0 6px">Revoir les corrections</h3><p style="color:var(--muted);margin:0">Ouvre une page dédiée pour revoir toutes les questions ou seulement celles ratées pendant cette série.</p><div class="quizactions"><button class="btn" onclick="openCorrections('wrong')">Voir mes erreurs</button><button class="btn secondary" onclick="openCorrections('all')">Voir les 130 corrigés</button></div></div>
+  <section id="apsRevisionAnalytics" class="card" style="margin:18px 0;padding:20px">
+   <div class="eyebrow">ANALYSE DE TA PROGRESSION</div>
+   <h3 style="margin:5px 0 6px">Tes priorités de révision</h3>
+   <p class="sub" style="margin:0 0 16px">Analyse calculée à partir de tes réponses enregistrées, classées par thème.</p>
+   <div id="apsPrioritySummary" class="aps-priority-summary"></div>
+   <div id="apsPriorityChart" class="aps-priority-chart" aria-label="Graphique de réussite par thème"></div>
+   <div style="overflow-x:auto;margin-top:16px">
+    <table class="aps-priority-table" style="width:100%;border-collapse:collapse;text-align:left">
+     <thead><tr><th>Thème</th><th>Réussite</th><th>Erreurs</th><th>Priorité</th></tr></thead>
+     <tbody id="apsPriorityRows"></tbody>
+    </table>
+   </div>
+   <p class="sub" id="apsPriorityAdvice" style="margin:14px 0 0"></p>
+  </section>
   <div class="attempt-review-head"><div><div class="eyebrow">Correction détaillée</div><h3 class="section-title" style="margin:4px 0">Toutes les questions de ta série</h3><p class="sub">Retrouve chaque énoncé, les quatre propositions, ta réponse et la bonne réponse. Les explications sont affichées juste en dessous.</p></div><div class="attempt-review-filters"><button class="btn" id="showAllAttempt" onclick="renderAttemptReview('all')">Toutes les questions</button><button class="btn secondary" id="showWrongAttempt" onclick="renderAttemptReview('wrong')">Mes erreurs</button></div></div><div id="review" aria-live="polite"></div>
  </div>
 </section>
@@ -2876,6 +2892,49 @@ async function apsLoadStudyContent(){
   STUDY=data.study||{};REV_ORDER=data.order||Object.keys(STUDY);
  }
 }
+async function apsRenderRevisionPriorities(){
+ const summary=$("apsPrioritySummary"),chart=$("apsPriorityChart"),rows=$("apsPriorityRows"),advice=$("apsPriorityAdvice");
+ if(!summary||!chart||!rows||!advice)return;
+ const themes=["Cadre juridique","Sécurité incendie & technique","Communication & comportement","Risques majeurs & secours"];
+ const counts=Object.fromEntries(themes.map(t=>[t,{total:0,correct:0}]));
+ let attempts=[];
+ try{
+  const org=apsCurrentOrg();
+  if(apsUser&&org){
+   const {data,error}=await apsClient.from("quiz_attempts").select("answers,completed_at").eq("organization_id",org.id).eq("user_id",apsUser.id).order("completed_at",{ascending:false}).limit(100);
+   if(error)throw error;
+   attempts=data||[];
+  }
+ }catch(e){console.warn("Analyse des priorités",e);}
+ const themeById=new Map((BANK||[]).map(q=>[Number(q.id),q.theme]));
+ if(attempts.length){
+  for(const attempt of attempts){
+   for(const a of (attempt.answers||[])){
+    const theme=themeById.get(Number(a.id));
+    if(!counts[theme])continue;
+    counts[theme].total++;
+    if(Number(a.selected)===Number(a.correct_index))counts[theme].correct++;
+   }
+  }
+ }else{
+  for(const q of (apsVerifiedReview||[])){
+   const theme=q.theme;if(!counts[theme])continue;
+   counts[theme].total++;
+   if(q.selected===q.correct_index)counts[theme].correct++;
+  }
+ }
+ const data=themes.map(theme=>({theme,...counts[theme],rate:counts[theme].total?Math.round(counts[theme].correct/counts[theme].total*100):0}))
+  .filter(x=>x.total).sort((a,b)=>(a.rate-b.rate)||(b.total-a.total));
+ if(!data.length){
+  summary.innerHTML="<p class='sub'>Pas encore assez de réponses enregistrées pour établir tes priorités.</p>";
+  chart.innerHTML="";rows.innerHTML="";advice.textContent="Termine quelques QCU pour obtenir une analyse fiable par thème.";return;
+ }
+ const weakest=data[0],all=data.reduce((n,x)=>n+x.total,0),good=data.reduce((n,x)=>n+x.correct,0);
+ summary.innerHTML=`<div class="aps-priority-kpi"><strong>${Math.round(good/all*100)}%</strong><span>Réussite globale</span></div><div class="aps-priority-kpi"><strong>${all}</strong><span>Réponses analysées</span></div><div class="aps-priority-kpi"><strong>${data.length}</strong><span>Thèmes évalués</span></div>`;
+ chart.innerHTML=data.map(x=>`<div class="aps-priority-barrow"><div><b>${apsEsc(x.theme)}</b><span>${x.rate}%</span></div><div class="aps-priority-track"><i style="width:${x.rate}%"></i></div></div>`).join("");
+ rows.innerHTML=data.map((x,i)=>`<tr><td>${apsEsc(x.theme)}</td><td>${x.rate}%</td><td>${x.total-x.correct}</td><td><span class="aps-priority-tag ${i===0?"is-high":x.rate<75?"is-medium":"is-low"}">${i===0?"À travailler en premier":x.rate<75?"À renforcer":"Bien maîtrisé"}</span></td></tr>`).join("");
+ advice.textContent=`Priorité conseillée : ${weakest.theme} (${weakest.rate}% de réussite sur ${weakest.total} réponse(s)). Reprends ce thème, puis refais un QCU pour mesurer ta progression.`;
+}
 function apsRenderVerifiedAttemptReview(filter="all"){
  const rows=apsVerifiedReview.filter(q=>filter!=="wrong"||q.selected!==q.correct_index);
  $("review").innerHTML=rows.length?rows.map((q,i)=>{
@@ -2903,7 +2962,7 @@ async function apsFinishSecure(){
   $("score").className="resultscore "+(lastConfig.type==="exam"?(passed?"pass":"fail"):"");
   $("resultText").textContent=lastConfig.type==="exam"?(passed?"Admis — seuil atteint":"Non admis — seuil de 12/20 non atteint"):(score20>=12?"Très bon travail":"Continue tes révisions");
   $("resultDetail").textContent=`${correct} bonne(s) réponse(s) sur ${total}. ${lastConfig.type==="exam"?"Il fallait au moins 24 bonnes réponses sur 40.":""}`;
-  renderAttemptReview("all");updateStats();await apsRefreshRemoteStats();window.scrollTo(0,0);
+  renderAttemptReview("all");updateStats();await apsRefreshRemoteStats();await apsRenderRevisionPriorities();window.scrollTo(0,0);
  }catch(e){apsToast("Correction serveur impossible : "+e.message+". Tes réponses restent affichées ; réessaie quand la connexion fonctionne.");}
  finally{apsFinishBusy=false;}
 }
