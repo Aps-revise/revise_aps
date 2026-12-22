@@ -8,7 +8,7 @@ const fail = (message) => { failed = true; console.error("FAIL: " + message); };
 const pass = (message) => console.log("PASS: " + message);
 const htmlFiles = [
   "index.html", "classe.html", "plateforme.html", "ecoles.html", "tarifs.html",
-  "faq.html", "mentions-legales.html", "confidentialite.html", "conditions.html", "cookies.html"
+  "faq.html", "404.html", "mentions-legales.html", "confidentialite.html", "conditions.html", "cookies.html"
 ];
 
 const pages = new Map();
