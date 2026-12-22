@@ -29,8 +29,8 @@ if (!existsSync(classPagePath)) {
   } else {
     pass("Dedicated class signup page has two student fields and the school access flow");
   }
-  const classScripts = [...classPage.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
-    .filter((match) => !/\\bsrc\\s*=/.test(match[1]) && match[2].trim().length > 0);
+  const classScripts = [...classPage.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+    .filter((match) => !/\bsrc\s*=/.test(match[1]) && match[2].trim().length > 0);
   for (let index = 0; index < classScripts.length; index += 1) {
     const tempFile = join(tmpdir(), `revise-aps-class-${process.pid}-${index}.cjs`);
     writeFileSync(tempFile, classScripts[index][2], "utf8");
