@@ -29,6 +29,13 @@ if (!existsSync(classPagePath)) {
   } else {
     pass("Dedicated class signup page has two student fields and the school access flow");
   }
+  if (!classPage.includes('client.auth.getSession()')
+   || !classPage.includes('if(data?.session?.user)')
+   || !classPage.includes('window.location.replace("./");')) {
+    fail("The dedicated class link does not resume an existing student session");
+  } else {
+    pass("Existing signed-in students are redirected directly to their revision space");
+  }
   const classScripts = [...classPage.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
     .filter((match) => !/\bsrc\s*=/.test(match[1]) && match[2].trim().length > 0);
   for (let index = 0; index < classScripts.length; index += 1) {
