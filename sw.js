@@ -1,4 +1,4 @@
-const CACHE = "revise-aps-release-20261222-v24";
+const CACHE = "revise-aps-release-20261222-v25";
 const FILES = [
   "./",
   "./index.html",
@@ -14,6 +14,8 @@ const FILES = [
   "./404.html",
   "./assets/public.css",
   "./assets/public.js",
+  "./assets/home-refresh.css",
+  "./assets/workspace-refresh.css",
   "./manifest.webmanifest",
   "./favicon.svg"
 ];
