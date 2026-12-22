@@ -81,7 +81,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-1.8px;margin:
 .footer{margin-top:42px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;line-height:1.7}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .card,.stat,.quizbox,.resultbox{animation:rise .35s ease both}
-@media(max-width:760px){main{padding:25px 17px 50px}.nav{padding:11px 17px}.nav-right .nav-link{display:none}.modes{grid-template-columns:1fr}.guide-row{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.mode-card{min-height:0}}
+@media(max-width:760px){main{padding:25px 17px 50px}.nav{padding:11px 17px;flex-wrap:wrap}.nav-right{width:100%;order:3;justify-content:center;flex-wrap:wrap;gap:7px;padding:0 0 7px}.nav-right .nav-link{display:inline-flex!important;font-size:10px}.modes{grid-template-columns:1fr}.guide-row{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.mode-card{min-height:0}}
 @media(max-width:480px){main{padding:20px 13px 40px}.nav{padding:10px 13px}.tag{font-size:10px}.stats{gap:7px}.stat{padding:12px 10px}.stat strong{font-size:21px}.stat span{font-size:11px}.themes{grid-template-columns:1fr}.quizactions{flex-direction:column-reverse}.quizactions .btn{width:100%}.quiztop{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -3220,4 +3220,7 @@ apsClient.auth.onAuthStateChange((_event,session)=>{
 
 </script>
 <script>if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>
+(()=>{const params=new URLSearchParams(location.search);const action=params.get("open");if(!action)return;const type=params.get("type");setTimeout(()=>{if(action==="signup"&&typeof apsOpenSignup==="function"){apsOpenSignup();if(type==="school"&&typeof apsShowSignupForm==="function")apsShowSignupForm("training_center");else if(type==="individual"&&typeof apsShowSignupForm==="function")apsShowSignupForm("individual");}else if(action==="login"&&typeof apsOpenLogin==="function"){apsOpenLogin();}},180);})();
+</script>
 </body></html>
