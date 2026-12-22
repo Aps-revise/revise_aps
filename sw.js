@@ -1,4 +1,4 @@
-const CACHE="revise-aps-v20-dedicated-class-page-20261222";
+const CACHE="revise-aps-v21-clear-homepage-20261222";
 const FILES=["./","./index.html","./classe.html","./manifest.webmanifest","./favicon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
