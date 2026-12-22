@@ -16,6 +16,26 @@ if (!existsSync(htmlPath)) {
 }
 const html = readFileSync(htmlPath, "utf8");
 
+if (!html.includes('href="./classe.html"')
+ || !html.includes('id="apsSteps"')
+ || !html.includes('id="apsFeatures"')
+ || !html.includes('id="apsPublicTraining"')
+ || !html.includes('id="apsPricing"')
+ || !html.includes('J\'ai déjà un compte')) {
+  fail("The homepage is missing its clear class access path or key explanations");
+} else {
+  pass("Homepage has clear class access, sign-in, steps and revision explanations");
+}
+if (html.includes("Premium 7 jours")
+ || html.includes("Premium 30 jours")
+ || html.includes("3,99 €")
+ || html.includes("7,99 €")
+ || html.includes('id="apsPricingIndividual"')) {
+  fail("Unavailable subscription prices or inactive pricing controls are still shown on the homepage");
+} else {
+  pass("Homepage no longer shows unavailable subscriptions or inactive pricing controls");
+}
+
 const classPagePath = resolve("classe.html");
 if (!existsSync(classPagePath)) {
   fail("The dedicated class signup page is missing");
