@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08111f">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Accès gratuit à l'espace de révision APS de la classe FGF FORMATIONS.">
+<meta name="description" content="Accès élève à l’espace de révision APS de votre centre de formation.">
 <title>Rejoindre ma classe — Révise APS</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
@@ -55,12 +55,12 @@ input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
   <span><span class="brand-name">RÉVISE <span>APS</span></span><span class="brand-sub">La préparation APS, plus claire et plus efficace</span></span>
  </a>
  <section class="card" aria-labelledby="title">
-  <div class="eyebrow"><i class="dot"></i> Accès élève · FGF FORMATIONS</div>
-  <h1 id="title">Bienvenue dans ta classe !</h1>
-  <p class="lead">Crée ton accès à la plateforme de révision APS. C'est simple : indique ton prénom et ton nom, et tu pourras commencer à réviser.</p>
+  <div class="eyebrow"><i class="dot"></i> Accès élève · votre centre de formation</div>
+  <h1 id="title">Bienvenue dans ton espace de révision !</h1>
+  <p class="lead">Crée ou retrouve ton accès à la plateforme de révision APS. Indique ton prénom et ton nom pour rejoindre l’espace transmis par ton centre.</p>
   <div class="free">
    <span class="free-mark" aria-hidden="true">✓</span>
-   <span><strong>100 % gratuit pour la classe</strong><small>Accès offert pendant la période bêta. Aucun paiement à effectuer.</small></span>
+   <span><strong>Accès transmis par ton établissement</strong><small>Ce lien te permet de rejoindre l’espace de révision associé à ton centre.</small></span>
   </div>
   <div class="steps" aria-label="Les étapes">
    <div class="step"><span class="num">1</span><span>Écris ton prénom.</span></div>
@@ -70,12 +70,12 @@ input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
   <form id="joinForm" novalidate hidden>
    <div><label for="firstName">Ton prénom</label><input id="firstName" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Exemple : Marie" required></div>
    <div><label for="lastName">Ton nom de famille</label><input id="lastName" name="family-name" type="text" autocomplete="family-name" autocapitalize="characters" maxlength="60" placeholder="Exemple : Dupont" required></div>
-   <button class="submit" id="submitButton" type="submit"><span id="buttonText">Créer mon accès gratuit</span><span aria-hidden="true">→</span></button>
+   <button class="submit" id="submitButton" type="submit"><span id="buttonText">Créer mon accès élève</span><span aria-hidden="true">→</span></button>
   </form>
   <div id="status" role="status" aria-live="polite"></div>
-  <p class="privacy">Le code de FGF FORMATIONS est déjà intégré. Tu n'as pas besoin de créer d'adresse e-mail ni de mot de passe.</p>
+  <p class="privacy">Le code d’accès de ton établissement est déjà associé à ce lien. Tu n’as pas besoin de le saisir.</p>
  </section>
- <p class="footer">Révise APS · Accès réservé aux élèves de FGF FORMATIONS</p>
+ <p class="footer">Révise APS · Accès réservé aux apprenants invités par leur établissement</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
 <script>
@@ -154,7 +154,7 @@ input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
    if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error("Ton accès n'a pas pu être ouvert. Réessaie.");
    const {error:sessionError}=await client.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
    if(sessionError)throw sessionError;
-   showStatus(data.existing_account?"Ton compte a été retrouvé. Tu vas accéder à tes révisions.":"Ton accès gratuit est créé. Tu vas accéder à tes révisions.","success");
+   showStatus(data.existing_account?"Ton compte a été retrouvé. Tu vas accéder à tes révisions.":"Ton accès élève est créé. Tu vas accéder à tes révisions.","success");
    buttonText.textContent="Accès créé";
    setTimeout(function(){window.location.replace("./");},1000);
   }catch(error){
