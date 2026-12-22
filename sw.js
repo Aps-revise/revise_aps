@@ -1,4 +1,4 @@
-const CACHE = "revise-aps-release-20261222-v26";
+const CACHE = "revise-aps-release-20261222-v27";
 const FILES = [
   "./",
   "./index.html",
@@ -17,7 +17,12 @@ const FILES = [
   "./assets/home-refresh.css?v=20261222",
   "./assets/workspace-refresh.css?v=20261222",
   "./manifest.webmanifest",
-  "./favicon.svg"
+  "./favicon.svg",
+  "./assets/brand-mark.webp",
+  "./assets/theme-cadre-juridique.jpg",
+  "./assets/theme-incendie-technique.jpg",
+  "./assets/theme-communication.jpg",
+  "./assets/theme-risques-secours.jpg",
 ];
 
 self.addEventListener("install", (event) => {
