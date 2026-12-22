@@ -1993,94 +1993,102 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
  </div>
 </header>
 <main>
-<section id="home">
- <section class="aps-hero" aria-labelledby="apsHeroTitle">
- <div class="aps-hero-copy">
-  <div class="aps-eyebrow"><span class="aps-live-dot"></span> Révision en ligne · TFP APS</div>
-  <h1 id="apsHeroTitle">Prépare ton examen APS, <em>étape par étape.</em></h1>
-  <p class="aps-hero-lead">Apprends avec les fiches, entraîne-toi avec les QCU et teste tes connaissances avec un examen blanc. Tes résultats sont regroupés dans ton espace.</p>
-  <div class="aps-hero-actions">
-   <button type="button" class="aps-secondary-link aps-home-login-link" data-aps-open-login>J'ai déjà un compte · Me connecter</button>
+<section id="home" class="public-home">
+<style>
+.public-home{--pub-blue:#8bbaff;--pub-muted:#aebdd0;color:#f1f5fb}
+.public-home .pub-wrap{max-width:1120px;margin:auto}
+.public-home .pub-hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center;padding:76px 0 64px}
+.public-home .pub-kicker{display:inline-flex;align-items:center;gap:9px;color:#a9cbfa;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.public-home .pub-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#59d6a5;box-shadow:0 0 0 5px #59d6a51c}
+.public-home h1{font-size:clamp(38px,5.3vw,64px);line-height:1.04;letter-spacing:-2.3px;margin:18px 0}
+.public-home h1 em{font-style:normal;color:#8bbaff}
+.public-home .pub-lead{max-width:590px;color:#b9c8da;font-size:17px;line-height:1.75}
+.public-home .pub-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.public-home .pub-btn{display:inline-flex;justify-content:center;align-items:center;min-height:49px;padding:12px 19px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;border:1px solid #477fca;background:#397fe5;color:white;cursor:pointer}
+.public-home .pub-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.public-home .pub-btn.alt{background:#15263b;border-color:#344b68;color:#e5efff}
+.public-home .pub-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;color:#9eafc5;font-size:12px}
+.public-home .pub-trust span:before{content:"✓";color:#5bd4a2;font-weight:900;margin-right:7px}
+.public-home .pub-preview{position:relative;padding:22px;border:1px solid #345477;border-radius:24px;background:linear-gradient(145deg,#172c45,#0e1929);box-shadow:0 28px 75px #0005;overflow:hidden}
+.public-home .pub-preview:before{content:"";position:absolute;width:250px;height:250px;right:-110px;top:-130px;border-radius:50%;background:#397fe522;filter:blur(8px)}
+.public-home .pub-preview-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:17px;border-bottom:1px solid #30445e;color:#b7c9df;font-size:12px}
+.public-home .pub-preview-head strong{color:#fff;font-size:14px}
+.public-home .pub-preview-title{padding:24px 0 18px}
+.public-home .pub-preview-title small{color:#8bbaff;font-weight:850;letter-spacing:1.4px}
+.public-home .pub-preview-title h2{font-size:25px;margin:7px 0}
+.public-home .pub-preview-title p{margin:0;color:#aebdd0;font-size:13px}
+.public-home .pub-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.public-home .pub-preview-tile{padding:15px 11px;background:#1a304a;border:1px solid #304b69;border-radius:13px}
+.public-home .pub-preview-tile b{display:block;font-size:20px;color:#fff}
+.public-home .pub-preview-tile span{font-size:11px;color:#b1c2d6}
+.public-home .pub-preview-foot{margin-top:13px;padding:14px;border-radius:13px;background:#102239;color:#dce9f8;font-size:12px}
+.public-home .pub-section{padding:54px 0;border-top:1px solid #263a52}
+.public-home .pub-section-head{max-width:690px;margin-bottom:25px}
+.public-home .pub-section-head small{color:#8bbaff;font-weight:850;letter-spacing:1.3px;text-transform:uppercase}
+.public-home .pub-section-head h2{font-size:clamp(26px,3.5vw,38px);letter-spacing:-1px;line-height:1.15;margin:8px 0}
+.public-home .pub-section-head p{margin:0;color:#aebdd0;font-size:14px;line-height:1.7}
+.public-home .pub-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.public-home .pub-card{padding:22px;border:1px solid #2d4562;border-radius:17px;background:linear-gradient(145deg,#14243a,#101b2b)}
+.public-home .pub-card .pub-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#203d60;color:#a8ccff;font-size:19px;font-weight:900}
+.public-home .pub-card h3{margin:16px 0 7px;font-size:17px}
+.public-home .pub-card p{margin:0;color:#aebdd0;font-size:13px;line-height:1.65}
+.public-home .pub-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.public-home .pub-method{padding:20px;border-radius:16px;background:#14243a;border:1px solid #2d4562}
+.public-home .pub-method small{color:#8bbaff;font-size:10px;font-weight:850;letter-spacing:1.2px}
+.public-home .pub-method h3{margin:8px 0;font-size:18px}
+.public-home .pub-method p{margin:0;color:#aebdd0;font-size:13px;line-height:1.6}
+.public-home .pub-method strong{display:block;margin-top:15px;color:#d7e8ff;font-size:12px}
+.public-home .pub-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;border:1px solid #36577d;border-radius:20px;background:linear-gradient(110deg,#173456,#13243a)}
+.public-home .pub-callout h2{margin:0 0 6px;font-size:25px}
+.public-home .pub-callout p{margin:0;color:#c0d0e3;font-size:13px}
+.public-home .pub-footer{padding:28px 0 42px;color:#8fa2ba;font-size:12px;line-height:1.7;border-top:1px solid #263a52}
+@media(max-width:780px){.public-home .pub-hero{grid-template-columns:1fr;padding:48px 0;gap:28px}.public-home .pub-cards,.public-home .pub-methods{grid-template-columns:1fr}.public-home .pub-callout{align-items:flex-start;flex-direction:column}.public-home .pub-preview{max-width:560px}}
+@media(max-width:480px){.public-home .pub-hero{padding:35px 0}.public-home h1{font-size:39px;letter-spacing:-1.5px}.public-home .pub-lead{font-size:15px}.public-home .pub-section{padding:38px 0}.public-home .pub-preview{padding:16px}.public-home .pub-preview-grid{gap:7px}.public-home .pub-preview-tile{padding:12px 8px}.public-home .pub-preview-tile b{font-size:17px}.public-home .pub-actions .pub-btn{width:100%}}
+</style>
+<div class="pub-wrap">
+ <section class="pub-hero">
+  <div>
+   <div class="pub-kicker">Plateforme de préparation · TFP APS</div>
+   <h1>Réussis ta préparation <em>APS.</em></h1>
+   <p class="pub-lead">Une plateforme conçue pour t’aider à maîtriser les connaissances du TFP Agent de prévention et de sécurité : révise les notions essentielles, entraîne-toi avec des QCU et évalue ton niveau avant l’examen.</p>
+   <div class="pub-actions">
+    <button class="pub-btn" type="button" data-aps-open-signup>Créer mon compte <span aria-hidden="true">→</span></button>
+    <button class="pub-btn alt" type="button" data-aps-open-login>Se connecter</button>
+   </div>
+   <div class="pub-trust"><span>Fiches organisées par thème</span><span>Entraînements corrigés</span><span>Suivi des résultats</span></div>
   </div>
-  <div class="aps-home-note"><strong>Élèves de FGF FORMATIONS :</strong> l'accès est gratuit pendant la bêta. Pour créer ton compte, ton prénom et ton nom suffisent. Le code est déjà intégré au lien.</div>
-  <div class="aps-hero-proof"><span><b>130</b> questions disponibles</span><i></i><span><b>40 s</b> par question en examen blanc</span><i></i><span><b>12/20</b> objectif de réussite</span></div>
- </div>
- <div class="aps-hero-preview" aria-label="Aperçu de l'espace de révision">
-  <div class="aps-preview-top"><div class="aps-preview-brand"><span class="aps-preview-mark"><img src="./favicon.svg" alt="" width="22" height="22"></span><span>Ton espace de révision</span></div><span class="aps-preview-state"><i></i> Fiches · QCU · Résultats</span></div>
-  <div class="aps-preview-title"><span>TOUT AU MÊME ENDROIT</span><strong>Révise à ton rythme.</strong><p>Apprends une notion, entraîne-toi, puis vérifie ce que tu as retenu.</p></div>
-  <div class="aps-preview-stats">
-   <div><small>BANQUE DE QCU</small><strong>130</strong><span>questions</span></div>
-   <div><small>EXAMEN BLANC</small><strong>40</strong><span>questions</span></div>
-   <div><small>NOTE CIBLE</small><strong>12/20</strong><span>sur 20</span></div>
+  <div class="pub-preview" aria-label="Aperçu des outils de révision">
+   <div class="pub-preview-head"><strong>RÉVISE APS</strong><span>Ton espace de préparation</span></div>
+   <div class="pub-preview-title"><small>APPRENDRE · S'ENTRAÎNER · PROGRESSER</small><h2>Prépare chaque étape.</h2><p>Retrouve tes outils de révision dans un seul espace.</p></div>
+   <div class="pub-preview-grid">
+    <div class="pub-preview-tile"><b>10</b><span>Questions par thème</span></div>
+    <div class="pub-preview-tile"><b>20</b><span>Questions mélangées</span></div>
+    <div class="pub-preview-tile"><b>40</b><span>Questions d'examen</span></div>
+   </div>
+   <div class="pub-preview-foot">✓ Des corrections pour comprendre tes erreurs et identifier les notions à retravailler.</div>
   </div>
-  <div class="aps-preview-progress"><div class="aps-preview-progress-head"><span>TON SUIVI PERSONNEL</span><b>Automatique</b></div><p class="aps-preview-followup">Après chaque série, retrouve ton résultat et les questions à revoir.</p></div>
-  <div class="aps-preview-bottom"><span class="aps-preview-check">✓</span><span><b>Apprendre · S'entraîner · Progresser</b><small>Commence avec une série courte, puis avance à ton rythme.</small></span><span class="aps-preview-arrow">↗</span></div>
-  <div class="aps-preview-orbit aps-orbit-one"></div><div class="aps-preview-orbit aps-orbit-two"></div>
- </div>
-</section>
-<section class="aps-steps-section" id="apsSteps" aria-labelledby="apsStepsTitle">
- <div class="aps-section-heading">
-  <div><div class="aps-eyebrow">Pour les élèves de FGF FORMATIONS</div><h2 id="apsStepsTitle">Ton accès est gratuit. Voici comment commencer.</h2><p>Pas besoin de connaître Internet ou de créer une adresse e-mail. Suis simplement ces trois étapes.</p></div>
-  <span class="aps-pricing-pill">Bêta · 0 € pour la classe</span>
- </div>
- <div class="aps-steps-grid">
-  <article class="aps-step-card"><span class="aps-step-number">1</span><div><h3>Ouvre le lien de la classe</h3><p>Le code de FGF FORMATIONS est déjà ajouté. Tu n'as rien à chercher.</p></div></article>
-  <article class="aps-step-card"><span class="aps-step-number">2</span><div><h3>Écris ton prénom et ton nom</h3><p>Utilise toujours la même orthographe pour retrouver ton compte.</p></div></article>
-  <article class="aps-step-card"><span class="aps-step-number">3</span><div><h3>Appuie sur le bouton bleu</h3><p>Ton espace s'ouvre. Tu peux commencer à réviser.</p></div></article>
- </div>
-
-</section>
-<section class="aps-features" id="apsFeatures">
- <div class="aps-section-heading">
-  <div><div class="aps-eyebrow">Dans ton espace élève</div><h2>Tout est rangé au même endroit.</h2><p>Tu peux apprendre, t'entraîner et revoir tes erreurs sans chercher dans plusieurs pages.</p></div>
- </div>
- <div class="aps-feature-grid">
-  <article class="aps-feature-card"><span class="aps-feature-number">01</span><div class="aps-feature-symbol">▤</div><h3>Les fiches de révision</h3><p>Lis les cours classés par thème. Retrouve les notions et les articles importants à mémoriser.</p></article>
-  <article class="aps-feature-card"><span class="aps-feature-number">02</span><div class="aps-feature-symbol">⌁</div><h3>Les questions par thème</h3><p>Travaille une matière à la fois avec une série de 10 questions.</p></article>
-  <article class="aps-feature-card"><span class="aps-feature-number">03</span><div class="aps-feature-symbol">⤨</div><h3>Les séries mélangées</h3><p>Réponds à 20 questions prises dans différents thèmes pour vérifier ce que tu as retenu.</p></article>
-  <article class="aps-feature-card"><span class="aps-feature-number">04</span><div class="aps-feature-symbol">↗</div><h3>Les corrections et résultats</h3><p>À la fin d'une série, consulte ta note, tes bonnes réponses et les points à revoir.</p></article>
- </div>
-</section>
-<section class="aps-public-training" id="apsPublicTraining">
- <div class="aps-section-heading">
-  <div><div class="aps-eyebrow">Trois façons de t'entraîner</div><h2>Commence doucement, puis augmente la difficulté.</h2><p>Tu peux refaire les séries autant de fois que tu le souhaites pendant que ton accès est actif.</p></div>
-  <span class="aps-section-note">QCU · TFP APS</span>
- </div>
- <div class="aps-public-mode-grid">
-  <article class="aps-public-mode-card"><span class="aps-mode-step">POUR APPRENDRE</span><h3>10 questions par thème</h3><p>Choisis une matière et travaille-la seule. C'est le meilleur point de départ pour apprendre progressivement.</p><div class="aps-mode-meta">10 questions · 1 thème</div></article>
-  <article class="aps-public-mode-card"><span class="aps-mode-step">POUR S'ENTRAÎNER</span><h3>20 questions mélangées</h3><p>Les questions viennent de plusieurs thèmes. Tu vérifies ce que tu connais déjà et ce qu'il faut revoir.</p><div class="aps-mode-meta">20 questions · thèmes mélangés</div></article>
-  <article class="aps-public-mode-card aps-public-mode-featured"><span class="aps-mode-step">POUR SE TESTER</span><h3>Examen blanc</h3><p>Réponds à 40 questions chronométrées. Tu disposes de 40 secondes par question et obtiens une note sur 20.</p><div class="aps-mode-meta">40 questions · objectif : 12/20</div></article>
- </div>
- <p class="aps-qcu-explanation"><strong>QCU</strong> signifie « question à choix unique » : pour chaque question, tu sélectionnes une seule réponse.</p>
-</section>
-
-<section class="aps-pricing aps-pricing-redesign" id="apsPricing">
- <div class="aps-section-heading">
-  <div><div class="aps-eyebrow">Les accès à Révise APS</div><h2>Quel accès dois-tu utiliser ?</h2><p>La plateforme est en phase bêta. Voici ce qui est disponible aujourd'hui.</p></div>
- </div>
- <div class="aps-access-grid">
-  <article class="aps-access-card aps-access-featured">
-   <div class="aps-plan-top"><span class="aps-plan-icon">01</span><span class="aps-plan-tag">FGF FORMATIONS</span></div>
-   <h3>Élève de la classe</h3>
-   <div class="aps-access-price">0 € <span>· gratuit pendant la bêta</span></div>
-   <p>Tu fais partie de la classe FGF FORMATIONS ? Tu peux utiliser toutes les fonctions de révision prévues pour ta classe, sans payer.</p>
-   <ul><li>Pas d'adresse e-mail à créer</li><li>Pas de mot de passe à retenir</li><li>Code de l'école déjà intégré</li><li>Fiches, QCU et examens blancs</li></ul>
-  </article>
-  <article class="aps-access-card">
-   <div class="aps-plan-top"><span class="aps-plan-icon">02</span><span class="aps-plan-tag">AUTRES ÉTABLISSEMENTS</span></div>
-   <h3>Tu étudies dans une autre école ?</h3>
-   <p>Demande à ton formateur si ton établissement utilise Révise APS et s'il peut te communiquer un code d'accès.</p>
-   <div class="aps-access-info"><strong>À savoir</strong><span>Les abonnements individuels et les paiements en ligne ne sont pas encore ouverts. Aucun paiement ne t'est demandé sur cette version bêta.</span></div>
-  </article>
- </div>
-</section>
-
-
- <section class="aps-public-cta">
- <div><span class="aps-eyebrow">PRÊT À COMMENCER ?</span><h2>Ouvre ton espace et fais ta première série.</h2><p>Pour les élèves de FGF FORMATIONS, l'accès est gratuit pendant la bêta. Le lien t'explique chaque étape.</p></div>
-</section>
-<div class="footer">Révise APS est un outil d'entraînement pédagogique. Les QCU et leurs corrections servent à réviser et ne remplacent pas les supports de formation ni les textes officiels à jour. Pour toute question sur l'accès, rapproche-toi de ton formateur.</div>
-
+ </section>
+ <section class="pub-section">
+  <div class="pub-section-head"><small>Une méthode complète</small><h2>Tous les outils pour réviser efficacement.</h2><p>Révise à ton rythme avec des contenus structurés et des entraînements qui te permettent de mesurer tes acquis.</p></div>
+  <div class="pub-cards">
+   <article class="pub-card"><span class="pub-icon">▤</span><h3>Fiches de révision</h3><p>Retrouve les notions importantes, les définitions, les articles de référence et les points essentiels à mémoriser.</p></article>
+   <article class="pub-card"><span class="pub-icon">✓</span><h3>QCU et corrections</h3><p>Entraîne-toi avec des questions à choix unique et consulte les explications pour comprendre tes réponses.</p></article>
+   <article class="pub-card"><span class="pub-icon">↗</span><h3>Progression personnelle</h3><p>Consulte tes résultats, repère tes difficultés et concentre tes révisions sur les thèmes à améliorer.</p></article>
+  </div>
+ </section>
+ <section class="pub-section">
+  <div class="pub-section-head"><small>Trois formats d'entraînement</small><h2>Progresse du travail ciblé à l'examen blanc.</h2><p>Choisis le format adapté à ton objectif du moment.</p></div>
+  <div class="pub-methods">
+   <article class="pub-method"><small>01 · APPRENDRE</small><h3>Par thème</h3><p>Travaille une matière à la fois pour consolider tes connaissances et revoir les notions précises.</p><strong>10 questions · 1 thème</strong></article>
+   <article class="pub-method"><small>02 · S'ENTRAÎNER</small><h3>Série mélangée</h3><p>Teste tes connaissances sur plusieurs thèmes et vérifie si tu maîtrises l'ensemble du programme.</p><strong>20 questions · thèmes variés</strong></article>
+   <article class="pub-method"><small>03 · SE PRÉPARER</small><h3>Examen blanc</h3><p>Place-toi en conditions d'évaluation avec une série chronométrée et une note calculée sur 20.</p><strong>40 questions · 40 secondes par question · objectif 12/20</strong></article>
+  </div>
+ </section>
+ <section class="pub-section">
+  <div class="pub-callout"><div><h2>Prêt à commencer ta préparation ?</h2><p>Crée ton espace Révise APS ou connecte-toi pour retrouver ta progression.</p></div><div class="pub-actions" style="margin:0"><button class="pub-btn" type="button" data-aps-open-signup>Créer mon compte</button><button class="pub-btn alt" type="button" data-aps-open-login>Connexion</button></div></div>
+ </section>
+ <footer class="pub-footer">Révise APS est une plateforme pédagogique indépendante d'entraînement au TFP Agent de prévention et de sécurité. Les fiches et QCU sont des supports de révision et ne remplacent pas les cours de formation ni la consultation des textes officiels à jour. Les modalités d'accès dépendent du type de compte et de l'établissement.</footer>
+</div>
 </section>
 <section id="apsAppShell" class="aps-app-shell" hidden>
  <div class="aps-app-top">
