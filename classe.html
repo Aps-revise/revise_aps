@@ -67,7 +67,7 @@ input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
    <div class="step"><span class="num">2</span><span>Écris ton nom de famille.</span></div>
    <div class="step"><span class="num">3</span><span>Appuie sur le bouton bleu.</span></div>
   </div>
-  <form id="joinForm" novalidate>
+  <form id="joinForm" novalidate hidden>
    <div><label for="firstName">Ton prénom</label><input id="firstName" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Exemple : Marie" required></div>
    <div><label for="lastName">Ton nom de famille</label><input id="lastName" name="family-name" type="text" autocomplete="family-name" autocapitalize="characters" maxlength="60" placeholder="Exemple : Dupont" required></div>
    <button class="submit" id="submitButton" type="submit"><span id="buttonText">Créer mon accès gratuit</span><span aria-hidden="true">→</span></button>
@@ -104,10 +104,34 @@ input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
   return error&&error.message?error.message:"Une erreur est survenue. Vérifie ta connexion et réessaie.";
  }
  if(!window.supabase){
+  form.hidden=false;
   showStatus("Le service d'inscription n'a pas pu se charger. Vérifie ta connexion Internet puis actualise la page.", "error");
   return;
  }
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+ // Si l'élève a déjà une session active sur ce téléphone/navigateur,
+ // on l'envoie directement vers son espace sans lui redemander ses informations.
+ (async function resumeExistingSession(){
+  showStatus("Vérification de ta connexion…","success");
+  try{
+   const {data,error}=await client.auth.getSession();
+   if(error)throw error;
+   if(data?.session?.user){
+    showStatus("Tu es déjà connecté. Ouverture de ton espace…","success");
+    window.location.replace("./");
+    return;
+   }
+   status.className="";
+   form.hidden=false;
+   first.focus({preventScroll:true});
+  }catch(error){
+   form.hidden=false;
+   showStatus("La connexion automatique n'a pas pu être vérifiée. Tu peux continuer en indiquant ton prénom et ton nom.","error");
+   first.focus({preventScroll:true});
+  }
+ })();
+
  form.addEventListener("submit",async function(event){
   event.preventDefault();
   const firstName=first.value.trim().replace(/\s+/g," ");
@@ -138,7 +162,6 @@ input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
    setBusy(false);
   }
  });
- first.focus({preventScroll:true});
 })();
 </script>
 </body>
