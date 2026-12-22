@@ -16,6 +16,31 @@ if (!existsSync(htmlPath)) {
 }
 const html = readFileSync(htmlPath, "utf8");
 
+const classPagePath = resolve("classe.html");
+if (!existsSync(classPagePath)) {
+  fail("The dedicated class signup page is missing");
+} else {
+  const classPage = readFileSync(classPagePath, "utf8");
+  if (!classPage.includes('functions.invoke("create-student-account"')
+   || !classPage.includes('const CLASS_CODE="MWKTWN2H5J";')
+   || !classPage.includes('id="firstName"')
+   || !classPage.includes('id="lastName"')) {
+    fail("The dedicated class signup page is missing its student account flow");
+  } else {
+    pass("Dedicated class signup page has two student fields and the school access flow");
+  }
+  const classScripts = [...classPage.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
+    .filter((match) => !/\\bsrc\\s*=/.test(match[1]) && match[2].trim().length > 0);
+  for (let index = 0; index < classScripts.length; index += 1) {
+    const tempFile = join(tmpdir(), `revise-aps-class-${process.pid}-${index}.cjs`);
+    writeFileSync(tempFile, classScripts[index][2], "utf8");
+    const check = spawnSync(process.execPath, ["--check", tempFile], { encoding: "utf8" });
+    try { unlinkSync(tempFile); } catch {}
+    if (check.status !== 0) fail(`Class signup script has a JavaScript syntax error:\\n${check.stderr || check.stdout}`);
+    else pass("Dedicated class signup JavaScript parses");
+  }
+}
+
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
