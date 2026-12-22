@@ -2041,6 +2041,23 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
 .public-home .pub-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;border:1px solid #36577d;border-radius:20px;background:linear-gradient(110deg,#173456,#13243a)}
 .public-home .pub-callout h2{margin:0 0 6px;font-size:25px}
 .public-home .pub-callout p{margin:0;color:#c0d0e3;font-size:13px}
+.public-home .pub-pricing-switch{display:flex;gap:6px;width:max-content;max-width:100%;padding:5px;margin:0 0 18px;border:1px solid #304b69;border-radius:13px;background:#0b192a}
+.public-home .pub-pricing-switch-btn{border:0;border-radius:9px;padding:11px 18px;background:transparent;color:#a9bad0;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.public-home .pub-pricing-switch-btn.is-active{background:#347ce5;color:#fff}
+.public-home .pub-pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.public-home .pub-school-pricing{grid-template-columns:repeat(2,minmax(0,1fr))}
+.public-home .pub-plan{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:21px;border:1px solid #2d4562;border-radius:18px;background:linear-gradient(155deg,#14263d,#0e1b2c);min-width:0}
+.public-home .pub-plan-highlight{border-color:#5488c4;background:linear-gradient(155deg,#183553,#102035)}
+.public-home .pub-plan-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#8bbaff;font-weight:850}
+.public-home .pub-plan h3{margin:0;font-size:19px}
+.public-home .pub-plan-price{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.7px}
+.public-home .pub-plan-price small{font-size:12px;color:#aebdd0;font-weight:600;letter-spacing:0}
+.public-home .pub-plan p{margin:0;min-height:62px;color:#aebdd0;font-size:13px;line-height:1.6}
+.public-home .pub-plan ul{padding:0 0 0 18px;margin:4px 0 12px;color:#c5d5e8;font-size:12px;line-height:1.8;flex:1}
+.public-home .pub-plan .pub-btn{width:100%;margin-top:auto}
+.public-home .pub-pricing-note{margin:16px 0 0;color:#91a5bd;font-size:11px;line-height:1.6}
+@media(max-width:780px){.public-home .pub-pricing-grid,.public-home .pub-school-pricing{grid-template-columns:1fr}.public-home .pub-plan p{min-height:0}}
+@media(max-width:440px){.public-home .pub-pricing-switch{width:100%}.public-home .pub-pricing-switch-btn{flex:1;padding:10px 8px;font-size:12px}}
 .public-home .pub-footer{padding:28px 0 42px;color:#8fa2ba;font-size:12px;line-height:1.7;border-top:1px solid #263a52}
 @media(max-width:780px){.public-home .pub-hero{grid-template-columns:1fr;padding:48px 0;gap:28px}.public-home .pub-cards,.public-home .pub-methods{grid-template-columns:1fr}.public-home .pub-callout{align-items:flex-start;flex-direction:column}.public-home .pub-preview{max-width:560px}}
 @media(max-width:480px){.public-home .pub-hero{padding:35px 0}.public-home h1{font-size:39px;letter-spacing:-1.5px}.public-home .pub-lead{font-size:15px}.public-home .pub-section{padding:38px 0}.public-home .pub-preview{padding:16px}.public-home .pub-preview-grid{gap:7px}.public-home .pub-preview-tile{padding:12px 8px}.public-home .pub-preview-tile b{font-size:17px}.public-home .pub-actions .pub-btn{width:100%}}
@@ -2083,6 +2100,23 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
    <article class="pub-method"><small>02 · S'ENTRAÎNER</small><h3>Série mélangée</h3><p>Teste tes connaissances sur plusieurs thèmes et vérifie si tu maîtrises l'ensemble du programme.</p><strong>20 questions · thèmes variés</strong></article>
    <article class="pub-method"><small>03 · SE PRÉPARER</small><h3>Examen blanc</h3><p>Place-toi en conditions d'évaluation avec une série chronométrée et une note calculée sur 20.</p><strong>40 questions · 40 secondes par question · objectif 12/20</strong></article>
   </div>
+ </section>
+ <section class="pub-section" id="apsPublicPricing">
+  <div class="pub-section-head"><small>Offres et abonnements</small><h2>Choisis la formule adaptée à ta préparation.</h2><p>Un accès individuel pour réviser à ton rythme ou une formule dédiée aux centres de formation.</p></div>
+  <div class="pub-pricing-switch" role="tablist" aria-label="Type d'abonnement">
+   <button class="pub-pricing-switch-btn is-active" type="button" role="tab" aria-selected="true" data-pub-pricing="individual">Particulier</button>
+   <button class="pub-pricing-switch-btn" type="button" role="tab" aria-selected="false" data-pub-pricing="school">École / Centre</button>
+  </div>
+  <div class="pub-pricing-grid" id="pubPricingIndividual">
+   <article class="pub-plan"><span class="pub-plan-label">Découverte</span><h3>Accès gratuit</h3><div class="pub-plan-price">0 €</div><p>Pour découvrir la plateforme et commencer à réviser avec un accès limité.</p><ul><li>Découverte des outils de révision</li><li>Accès limité aux contenus</li><li>Possibilité d'évoluer vers une formule complète</li></ul><button class="pub-btn alt" type="button" data-aps-open-signup>Créer un compte</button></article>
+   <article class="pub-plan"><span class="pub-plan-label">Souplesse</span><h3>Abonnement semaine</h3><div class="pub-plan-price">3,99 € <small>/ 7 jours</small></div><p>Une formule courte pour intensifier tes révisions avant une échéance.</p><ul><li>Accès individuel pendant 7 jours</li><li>Fiches et entraînements</li><li>Corrections et suivi des résultats</li></ul><button class="pub-btn" type="button" data-aps-open-signup>Choisir cette formule</button></article>
+   <article class="pub-plan pub-plan-highlight"><span class="pub-plan-label">Le plus avantageux</span><h3>Abonnement mensuel</h3><div class="pub-plan-price">7,99 € <small>/ mois</small></div><p>Pour organiser tes révisions et progresser sur la durée.</p><ul><li>Accès individuel pendant 1 mois</li><li>Fiches et entraînements</li><li>Corrections et suivi des résultats</li></ul><button class="pub-btn" type="button" data-aps-open-signup>Choisir cette formule</button></article>
+  </div>
+  <div class="pub-pricing-grid pub-school-pricing" id="pubPricingSchool" hidden>
+   <article class="pub-plan"><span class="pub-plan-label">Pour démarrer</span><h3>École Starter</h3><div class="pub-plan-price">50 €</div><p>Une formule pour un établissement qui souhaite proposer Révise APS à ses apprenants.</p><ul><li>Espace établissement</li><li>Gestion des accès élèves par code</li><li>Outils de révision APS</li></ul><button class="pub-btn alt" type="button" data-aps-open-signup>Créer un compte établissement</button></article>
+   <article class="pub-plan pub-plan-highlight"><span class="pub-plan-label">Pour aller plus loin</span><h3>École Premium</h3><div class="pub-plan-price">100 €</div><p>Une formule renforcée pour accompagner le suivi des apprenants.</p><ul><li>Espace établissement</li><li>Gestion des accès et des élèves</li><li>Suivi des niveaux et des résultats</li></ul><button class="pub-btn" type="button" data-aps-open-signup>Créer un compte établissement</button></article>
+  </div>
+  <p class="pub-pricing-note">Les abonnements individuels et les offres établissement sont présentés à titre indicatif. Le paiement en ligne et l'activation automatique ne sont pas encore disponibles sur cette version. La création d'un compte ne déclenche aucun paiement.</p>
  </section>
  <section class="pub-section">
   <div class="pub-callout"><div><h2>Prêt à commencer ta préparation ?</h2><p>Crée ton espace Révise APS ou connecte-toi pour retrouver ta progression.</p></div><div class="pub-actions" style="margin:0"><button class="pub-btn" type="button" data-aps-open-signup>Créer mon compte</button><button class="pub-btn alt" type="button" data-aps-open-login>Connexion</button></div></div>
@@ -3082,6 +3116,14 @@ apsEl("apsForgotPassword").addEventListener("click",apsResetPassword);
 
 apsEl("apsRecoveryForm").addEventListener("submit",apsSaveNewPassword);
 apsEl("apsRecoveryBack").addEventListener("click",()=>apsSetAuthMode("login"));
+document.querySelectorAll("[data-pub-pricing]").forEach(button=>button.addEventListener("click",()=>{
+ const school=button.dataset.pubPricing==="school";
+ document.getElementById("pubPricingIndividual").hidden=school;
+ document.getElementById("pubPricingSchool").hidden=!school;
+ document.querySelectorAll("[data-pub-pricing]").forEach(tab=>{
+  const active=tab===button;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));
+ });
+}));
 document.querySelectorAll("[data-aps-open-login]").forEach(btn=>btn.addEventListener("click",apsOpenLogin));
 document.querySelectorAll("[data-aps-open-signup]").forEach(btn=>btn.addEventListener("click",()=>apsOpenSignup(btn.dataset.apsOpenSignup)));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&apsEl("apsAccountOverlay").classList.contains("open"))apsCloseAccount();});
