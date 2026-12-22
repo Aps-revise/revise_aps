@@ -2413,7 +2413,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
       </form>
      </div>
     </div>
-    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon accès</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">ACCÈS APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun accès actif sélectionné.</div><div class="aps-plan-actions"><p class="aps-muted">La gestion des formules et des paiements n’est pas proposée depuis cet espace. Aucun paiement ne sera déclenché ici.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon accès</button></div>
+    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon accès</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">ACCÈS APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Chargement des informations de ton accès…</div><div id="apsBillingDetails" class="aps-billing-details" hidden></div><div class="aps-plan-actions"><p class="aps-muted">Les nouvelles souscriptions et changements d’offre seront disponibles lorsque les tarifs et les produits de paiement auront été configurés.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Ouvrir le portail de facturation</button></div>
     <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
     <div class="aps-account-footer"><button type="button" class="btn btn-secondary" id="apsSignOut">Se déconnecter</button><button type="button" class="btn" id="apsAccountDone">Fermer mon espace</button></div>
    </div>
@@ -2807,15 +2807,27 @@ async function apsRefreshContext() {
   apsEl("apsAdminBlock").hidden=!(ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role)));
   apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
   apsEl("apsWorkspaceTools").hidden=orgs.length>0;
-  apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Accès actif · ${current.subscription?.plan_code||"Accès confirmé"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:!current?"Choisis d'abord un type d'espace. Les modalités d’accès de ton compte seront précisées avant toute offre commerciale.":isCompany&&role==="student"?"L'accès à cet espace est géré par ton centre de formation.": "Aucun accès actif n’est associé à cet espace. Contacte ton établissement ou l’équipe Révise APS pour vérifier tes droits.";
+  const sub=current?.subscription||null;
+  const billingInfo=apsEl("apsSubscriptionInfo");
+  const billingDetails=apsEl("apsBillingDetails");
+  const statusLabels={active:"Abonnement actif",trialing:"Période d’essai",past_due:"Paiement à régulariser",canceled:"Abonnement résilié",unpaid:"Paiement impayé",paused:"Abonnement en pause",incomplete:"Inscription incomplète",incomplete_expired:"Souscription expirée"};
+  if(!current){billingInfo.textContent="Aucun espace sélectionné. Configure ton espace pour consulter ses accès.";billingDetails.hidden=true;}
+  else if(isStudent){billingInfo.textContent="Ton accès est géré par ton centre de formation.";billingDetails.hidden=true;}
+  else if(sub){
+   billingInfo.textContent=statusLabels[sub.status]||"Statut de l’abonnement";
+   const end=sub.current_period_end?new Date(sub.current_period_end).toLocaleDateString("fr-FR"):"Non communiqué";
+   const plan=apsEsc(sub.plan_code||"Offre non renseignée");
+   const seats=sub.seat_limit?'<div><span>Places incluses</span><strong>'+Number(sub.seat_limit)+'</strong></div>':"";
+   const cancellation=sub.cancel_at_period_end?'<p class="aps-billing-note">La résiliation est programmée à la fin de la période en cours.</p>':"";
+   billingDetails.innerHTML='<div><span>Formule</span><strong>'+plan+'</strong></div><div><span>Prochaine échéance / fin de période</span><strong>'+end+'</strong></div>'+seats+cancellation;
+   billingDetails.hidden=false;
+  }else{billingInfo.textContent="Aucun abonnement enregistré pour cet espace.";billingDetails.hidden=true;}
   const canPurchase=!!ctx.platform_admin||!!current&&(current.organization_type==="individual"||["owner","admin"].includes(role));
   const planActions=apsEl("apsSubscriptionBlock").querySelector(".aps-plan-actions");
   planActions.hidden=!canPurchase;
-  planActions.querySelectorAll("[data-aps-plan]").forEach(button=>{
-   const isCompanyPlan=button.dataset.apsPlan.startsWith("center_");
-   button.hidden=!current||(isCompanyPlan!==isCompany);
-  });
-  apsEl("apsManageBilling").hidden=!current?.subscription?.stripe_customer_id;
+  planActions.querySelectorAll("[data-aps-plan]").forEach(button=>{const isCompanyPlan=button.dataset.apsPlan.startsWith("center_");button.hidden=!current||(isCompanyPlan!==isCompany);});
+  const canManageBilling=!!ctx.platform_admin||["owner","admin"].includes(role);
+  apsEl("apsManageBilling").hidden=!(canManageBilling&&sub?.billing_portal_available);
   const canManage=!!ctx.platform_admin||["owner","admin"].includes(role);
   const isAdmin=!!ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role));
   apsEl("apsAdminBlock").hidden=!isAdmin;
