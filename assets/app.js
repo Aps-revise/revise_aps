@@ -760,9 +760,11 @@ document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.ad
 }));
 apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
 // Lien d'invitation école : parcours simplifié, sans choix de compte ni saisie du code.
+const apsInviteParams=new URLSearchParams(location.search);
+const apsIsSchoolInviteLink=apsInviteParams.get("inscription")==="eleve"&&!!apsInviteParams.get("code");
 (function apsHandleSchoolInviteLink(){
- const params=new URLSearchParams(location.search);
- if(params.get("inscription")!=="eleve"||!params.get("code"))return;
+ const params=apsInviteParams;
+ if(!apsIsSchoolInviteLink)return;
  const inviteCode=params.get("code").trim().toUpperCase();
  if(inviteCode.length<6||inviteCode.length>80)return;
  apsOpenAccount();
@@ -797,7 +799,7 @@ apsClient.auth.onAuthStateChange((_event,session)=>{
   setTimeout(()=>{apsOpenAccount();apsEl("apsAuthView").hidden=true;apsEl("apsAccountView").hidden=true;apsEl("apsRecoveryView").hidden=false;apsEl("apsAccountTitle").textContent="Nouveau mot de passe";apsEl("apsAuthSubtitle").textContent="Choisis un mot de passe sécurisé.";},0);
  }
  if(session?.user){setTimeout(async()=>{try{await apsRefreshContext();await apsEnsurePendingWorkspace();await apsRefreshRemoteStats();}catch(e){console.warn("Compte Révise APS",e);apsToast("Compte connecté, mais la configuration de l'espace n'a pas abouti : "+e.message);}},0);}
- else{apsUser=null;apsContext=null;apsHasAccess=false;apsSetSignedInUI(false);apsEl("apsPublicAppLink").hidden=true;apsEl("home").hidden=false;apsEl("apsAppShell").hidden=true;apsCloseAccount();apsResetPrivateContent();}
+ else{apsUser=null;apsContext=null;apsHasAccess=false;apsSetSignedInUI(false);apsEl("apsPublicAppLink").hidden=true;apsEl("home").hidden=false;apsEl("apsAppShell").hidden=true;if(!apsIsSchoolInviteLink){apsCloseAccount();apsResetPrivateContent();}}
 });
 // Supabase émet INITIAL_SESSION via onAuthStateChange : pas besoin d’un second getSession().
 // Cela évite de charger deux fois le contexte, les appareils et les statistiques au démarrage.
