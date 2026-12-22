@@ -2139,7 +2139,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
   <div class="pub-faq">
    <details><summary>À qui s’adresse Révise APS ?</summary><p>La plateforme s’adresse aux personnes qui préparent le TFP Agent de prévention et de sécurité, ainsi qu’aux centres de formation qui souhaitent proposer un support de révision à leurs apprenants.</p></details>
    <details><summary>Comment rejoindre l’espace de mon école ?</summary><p>Demande le lien d’invitation ou le code à ton établissement. Utilise ce lien ou renseigne le code lors de ton inscription pour être rattaché au bon espace.</p></details>
-   <details><summary>Est-ce que la création d’un compte déclenche un paiement ?</summary><p>Non. La création d’un compte ne déclenche aucun paiement sur la version actuelle. Les paiements en ligne ne sont pas encore activés.</p></details>
+   <details><summary>Est-ce que la création d’un compte déclenche un paiement ?</summary><p>Non. La création d’un compte ne déclenche aucun paiement. Aucun achat ni abonnement ne peut être souscrit depuis la plateforme.</p></details>
    <details><summary>Les fiches remplacent-elles les cours officiels ?</summary><p>Non. Révise APS est un outil pédagogique complémentaire. Il faut continuer à suivre les cours et vérifier les textes officiels à jour.</p></details>
    <details><summary>Comment retrouver ma progression ?</summary><p>Connecte-toi avec le même compte pour retrouver les données de progression associées à ton espace, selon les fonctionnalités disponibles.</p></details>
    <details><summary>Mon centre peut-il gérer plusieurs élèves ?</summary><p>Les comptes établissement disposent d’un espace dédié à la gestion des accès élèves et au suivi proposé par la plateforme.</p></details>
@@ -2413,7 +2413,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
       </form>
      </div>
     </div>
-    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon abonnement</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">OFFRES APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun abonnement actif sélectionné.</div><div class="aps-plan-actions"><p class="aps-muted">La gestion des formules et des paiements n’est pas proposée depuis cet espace. Aucun paiement ne sera déclenché ici.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon abonnement</button></div>
+    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon accès</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">ACCÈS APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun accès actif sélectionné.</div><div class="aps-plan-actions"><p class="aps-muted">La gestion des formules et des paiements n’est pas proposée depuis cet espace. Aucun paiement ne sera déclenché ici.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon accès</button></div>
     <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
     <div class="aps-account-footer"><button type="button" class="btn btn-secondary" id="apsSignOut">Se déconnecter</button><button type="button" class="btn" id="apsAccountDone">Fermer mon espace</button></div>
    </div>
@@ -2807,7 +2807,7 @@ async function apsRefreshContext() {
   apsEl("apsAdminBlock").hidden=!(ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role)));
   apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
   apsEl("apsWorkspaceTools").hidden=orgs.length>0;
-  apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Abonnement actif · ${current.subscription?.plan_code||"Offre active"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:!current?"Choisis d'abord un type d'espace. Les offres adaptées à ton compte seront ensuite affichées.":isCompany&&role==="student"?"L'accès à cet espace est géré par ton centre de formation.": "Aucun abonnement actif. Choisis l'offre correspondant à ton espace pour débloquer les entraînements.";
+  apsEl("apsSubscriptionInfo").textContent=current?.has_access?`Accès actif · ${current.subscription?.plan_code||"Accès confirmé"}${current.subscription?.current_period_end?" · jusqu'au "+new Date(current.subscription.current_period_end).toLocaleDateString("fr-FR"):""}`:!current?"Choisis d'abord un type d'espace. Les modalités d’accès de ton compte seront précisées avant toute offre commerciale.":isCompany&&role==="student"?"L'accès à cet espace est géré par ton centre de formation.": "Aucun accès actif n’est associé à cet espace. Contacte ton établissement ou l’équipe Révise APS pour vérifier tes droits.";
   const canPurchase=!!ctx.platform_admin||!!current&&(current.organization_type==="individual"||["owner","admin"].includes(role));
   const planActions=apsEl("apsSubscriptionBlock").querySelector(".aps-plan-actions");
   planActions.hidden=!canPurchase;
@@ -2875,7 +2875,7 @@ async function apsCreateWorkspace(type,name){
   const result=await apsInvoke("create-workspace",{organization_type:type,name});
   localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
   await apsRefreshContext();
-  if(!apsHasAccess)apsMessage("Espace créé. L'accès complet sera activé après souscription.");
+  if(!apsHasAccess)apsMessage("Espace créé. Les entraînements ne sont pas encore accessibles avec les droits actuels de cet espace.");
   return result;
  })();
  try{return await apsCreateWorkspacePromise;}
@@ -3143,14 +3143,6 @@ apsEl("apsForgotPassword").addEventListener("click",apsResetPassword);
 
 apsEl("apsRecoveryForm").addEventListener("submit",apsSaveNewPassword);
 apsEl("apsRecoveryBack").addEventListener("click",()=>apsSetAuthMode("login"));
-document.querySelectorAll("[data-pub-pricing]").forEach(button=>button.addEventListener("click",()=>{
- const school=button.dataset.pubPricing==="school";
- document.getElementById("pubPricingIndividual").hidden=school;
- document.getElementById("pubPricingSchool").hidden=!school;
- document.querySelectorAll("[data-pub-pricing]").forEach(tab=>{
-  const active=tab===button;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));
- });
-}));
 document.querySelectorAll("[data-aps-open-login]").forEach(btn=>btn.addEventListener("click",apsOpenLogin));
 document.querySelectorAll("[data-aps-open-signup]").forEach(btn=>btn.addEventListener("click",()=>apsOpenSignup(btn.dataset.apsOpenSignup)));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&apsEl("apsAccountOverlay").classList.contains("open"))apsCloseAccount();});
