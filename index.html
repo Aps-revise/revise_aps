@@ -1883,6 +1883,48 @@ h1{font-weight:850}
 .aps-priority-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.aps-priority-kpi{padding:13px;border:1px solid var(--line);border-radius:12px;background:#12263d;display:grid;gap:4px}.aps-priority-kpi strong{font-size:23px;color:#a8cbff}.aps-priority-kpi span{font-size:11px;color:var(--muted)}.aps-priority-chart{display:grid;gap:12px}.aps-priority-barrow>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}.aps-priority-barrow>div:first-child span{font-weight:850;color:#b9d5ff}.aps-priority-track{height:10px;background:#263a52;border-radius:20px;overflow:hidden}.aps-priority-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#367de0,#71b6ff)}.aps-priority-table th,.aps-priority-table td{padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px}.aps-priority-table th{color:var(--muted);font-weight:750}.aps-priority-tag{display:inline-block;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:800;white-space:nowrap}.aps-priority-tag.is-high{background:#4b2930;color:#ffb1b8}.aps-priority-tag.is-medium{background:#493b25;color:#f5d28c}.aps-priority-tag.is-low{background:#173d35;color:#9be2c5}@media(max-width:600px){.aps-priority-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.aps-priority-kpi{padding:10px 7px}.aps-priority-kpi strong{font-size:19px}.aps-priority-kpi span{font-size:9px}.aps-priority-table th,.aps-priority-table td{font-size:10px;padding:9px 5px}}
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
+
+<style id="aps-beta-invite-accessibility">
+/* Parcours invité FGF : même identité visuelle, inscription guidée et lisible. */
+body.aps-school-invite-mode{overflow:hidden}
+body.aps-school-invite-mode .aps-overlay.open{padding:12px;align-items:center}
+body.aps-school-invite-mode .aps-account-card{display:block;width:min(650px,100%);max-height:min(94vh,920px);padding:clamp(18px,4vw,34px);border-radius:22px}
+body.aps-school-invite-mode .aps-auth-visual{display:none!important}
+body.aps-school-invite-mode .aps-account-content{width:100%;max-width:100%;padding:0!important}
+body.aps-school-invite-mode #apsAccountClose{display:none!important}
+body.aps-school-invite-mode .aps-account-head{margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid #2a405a}
+body.aps-school-invite-mode .aps-account-head h2{font-size:clamp(23px,5vw,30px);line-height:1.2}
+body.aps-school-invite-mode .aps-account-head p{font-size:14px;line-height:1.5}
+body.aps-school-invite-mode .aps-signup-back,
+body.aps-school-invite-mode #apsShowLoginFromSignup,
+body.aps-school-invite-mode .aps-auth-switch{display:none!important}
+body.aps-school-invite-mode .aps-signup-form-heading{padding:0;margin:0 0 15px;border:0;background:transparent}
+body.aps-school-invite-mode .aps-signup-form-heading h3{font-size:clamp(24px,5vw,30px);line-height:1.2}
+body.aps-school-invite-mode .aps-signup-form-heading p{font-size:14px;line-height:1.55}
+body.aps-school-invite-mode #apsStudentClassCodeWrap,
+body.aps-school-invite-mode #apsSignupTypeHint{display:none!important}
+body.aps-school-invite-mode .aps-two-cols{grid-template-columns:1fr;gap:14px}
+body.aps-school-invite-mode .aps-two-cols>div{gap:7px}
+body.aps-school-invite-mode .aps-form{gap:14px}
+body.aps-school-invite-mode .aps-form label{font-size:15px;color:#e0eafa}
+body.aps-school-invite-mode .aps-form input{min-height:56px;padding:15px 16px;font-size:18px;border-radius:12px}
+body.aps-school-invite-mode .aps-auth-submit{min-height:58px;margin-top:8px;font-size:16px;border-radius:13px}
+body.aps-school-invite-mode .aps-invite-notice{display:block;margin:0 0 17px;padding:16px;border:1px solid #3b6389;border-radius:15px;background:linear-gradient(135deg,#173654,#10233a);color:#eaf3ff}
+body.aps-school-invite-mode .aps-invite-notice[hidden]{display:none!important}
+.aps-invite-badge{display:inline-flex;padding:6px 10px;border:1px solid #3b806e;border-radius:30px;background:#123d35;color:#a8efd8;font-size:10px;font-weight:900;letter-spacing:.8px}
+.aps-invite-notice h4{margin:11px 0 4px;font-size:19px;color:#fff}
+.aps-invite-notice p{margin:0 0 10px;color:#d5e5f7;font-size:14px;line-height:1.5}
+.aps-invite-notice ol{margin:8px 0 10px;padding-left:22px;color:#fff;font-size:14px;line-height:1.75}
+.aps-invite-notice small{display:block;padding-top:10px;border-top:1px solid #35516e;color:#b8cce3;font-size:12px;line-height:1.55}
+body.aps-school-invite-mode .aps-account-card,
+body.aps-school-invite-mode .aps-account-content{min-width:0}
+@media(max-width:480px){
+ body.aps-school-invite-mode .aps-overlay.open{padding:8px}
+ body.aps-school-invite-mode .aps-account-card{max-height:96vh;padding:18px 15px;border-radius:18px}
+ body.aps-school-invite-mode .aps-invite-notice{padding:14px}
+ body.aps-school-invite-mode .aps-form input{font-size:17px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -2221,6 +2263,13 @@ h1{font-weight:850}
      <select id="apsSignupType" class="aps-visually-hidden" tabindex="-1" aria-hidden="true">
       <option value="individual">Compte personnel</option><option value="training_center">Compte école</option><option value="student">Élève</option>
      </select>
+     <div id="apsInviteNotice" class="aps-invite-notice" hidden>
+      <div class="aps-invite-badge">ACCÈS GRATUIT · BÊTA FGF FORMATIONS</div>
+      <h4>Ton accès à la classe est offert.</h4>
+      <p>Tu n'as pas besoin d'adresse e-mail, de mot de passe ni de paiement.</p>
+      <ol><li>Écris ton prénom.</li><li>Écris ton nom de famille.</li><li>Appuie sur le bouton bleu.</li></ol>
+      <small>Le code de ton école est déjà ajouté. Si tu as déjà un compte, écris exactement le même prénom et le même nom.</small>
+     </div>
      <div class="aps-two-cols"><div><label for="apsFirstName">Prénom</label><input id="apsFirstName" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom"></div><div><label for="apsLastName">Nom</label><input id="apsLastName" required maxlength="60" autocomplete="family-name" placeholder="Ton nom"></div></div>
      <div id="apsSignupCredentials" class="aps-signup-credentials">
       <label for="apsSignupEmail">Adresse e-mail</label><input id="apsSignupEmail" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
@@ -2485,7 +2534,7 @@ function apsOpenAccount() {
 function apsCloseAccount() {
   apsEl("apsAccountOverlay").classList.remove("open");
   apsEl("apsAccountOverlay").setAttribute("aria-hidden","true");
-  document.body.classList.remove("aps-dashboard-mode","aps-signup-mode");
+  document.body.classList.remove("aps-dashboard-mode","aps-signup-mode","aps-school-invite-mode");
 }
 function apsShowSignupChoices(){
  apsEl("apsSignupChoiceView").hidden=false;
@@ -3026,7 +3075,7 @@ document.querySelectorAll("[data-aps-workspace-type]").forEach(button=>button.ad
  apsEl("apsWorkspaceType").value=button.dataset.apsWorkspaceType;apsUpdateWorkspaceTypeUI();
 }));
 apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
-// Lien d'invitation école : ouvre directement le formulaire élève avec le code prérempli.
+// Lien d'invitation école : parcours simplifié, sans choix de compte ni saisie du code.
 (function apsHandleSchoolInviteLink(){
  const params=new URLSearchParams(location.search);
  if(params.get("inscription")!=="eleve"||!params.get("code"))return;
@@ -3034,9 +3083,24 @@ apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
  if(inviteCode.length<6||inviteCode.length>80)return;
  apsOpenAccount();
  if(apsUser)return;
+ document.body.classList.add("aps-school-invite-mode");
  apsSetAuthMode("signup");
  apsShowSignupForm("student");
- apsEl("apsStudentClassCode").value=inviteCode;
+ const codeInput=apsEl("apsStudentClassCode");
+ codeInput.value=inviteCode;
+ codeInput.disabled=true;
+ codeInput.required=false;
+ apsEl("apsStudentClassCodeWrap").hidden=true;
+ apsEl("apsInviteNotice").hidden=false;
+ apsEl("apsSignupStepLabel").textContent="INSCRIPTION ÉLÈVE · GRATUITE";
+ apsEl("apsSignupFormTitle").textContent="Créer mon accès gratuit";
+ apsEl("apsSignupFormDescription").textContent="Bienvenue dans la classe FGF FORMATIONS. Remplis simplement les deux champs ci-dessous.";
+ apsEl("apsSignupButtonText").textContent="Créer mon accès gratuit";
+ apsEl("apsSignupTypeHint").hidden=true;
+ apsEl("apsAccountTitle").textContent="Bienvenue dans ta classe FGF FORMATIONS";
+ apsEl("apsAuthSubtitle").textContent="L'accès est offert aux élèves de ta classe pendant la bêta.";
+ const back=apsEl("apsSignupBack");
+ if(back)back.hidden=true;
  apsEl("apsFirstName").focus({preventScroll:true});
 })();
 apsEl("apsOrgSelect").addEventListener("change",async()=>{apsSelectedOrgId=apsEl("apsOrgSelect").value;localStorage.setItem("apsSelectedOrgId",apsSelectedOrgId);await apsRefreshContext();});
