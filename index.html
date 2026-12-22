@@ -2077,19 +2077,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
   </article>
  </div>
 </section>
-<script>
- window.apsSetPricingAudience = function(audience) {
-  const showCenters = audience === 'center';
-  document.querySelectorAll('#apsPricingCards .aps-individual-card').forEach(card => { card.hidden = showCenters; });
-  document.querySelectorAll('#apsPricingCards .aps-center-card').forEach(card => { card.hidden = !showCenters; });
-  const individual = document.getElementById('apsPricingIndividual');
-  const center = document.getElementById('apsPricingCenter');
-  individual.classList.toggle('is-active', !showCenters);
-  center.classList.toggle('is-active', showCenters);
-  individual.setAttribute('aria-pressed', String(!showCenters));
-  center.setAttribute('aria-pressed', String(showCenters));
- };
-</script>
+
 
  <section class="aps-public-cta">
  <div><span class="aps-eyebrow">PRÊT À COMMENCER ?</span><h2>Ouvre ton espace et fais ta première série.</h2><p>Pour les élèves de FGF FORMATIONS, l'accès est gratuit pendant la bêta. Le lien t'explique chaque étape.</p></div>
