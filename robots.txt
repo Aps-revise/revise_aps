@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /classe.html
+
+Sitemap: https://aps-revise.github.io/revise_aps/sitemap.xml
