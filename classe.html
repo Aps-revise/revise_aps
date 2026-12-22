@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Accès gratuit à l'espace de révision APS de la classe FGF FORMATIONS.">
+<title>Rejoindre ma classe — Révise APS</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--surface:#101e31;--line:#2b4562;--text:#f4f7fc;--muted:#a8b8cd;--blue:#8bbaff;--blue2:#397fe5;--green:#43d4a0}
+*{box-sizing:border-box}
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 16% 0%,#1d3c60 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#182b4a 0,transparent 28%),#08111f;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+button,input{font:inherit}
+.shell{width:min(100%,620px);margin:0 auto;padding:24px 0 42px}
+.brand{display:flex;align-items:center;gap:12px;margin:12px 0 30px;text-decoration:none;color:inherit}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand-name{font-weight:950;letter-spacing:1.1px;font-size:19px;line-height:1.15}
+.brand-name span{color:var(--blue)}
+.brand-sub{color:var(--muted);font-size:11px;margin-top:3px}
+.card{padding:clamp(20px,5vw,36px);border:1px solid #355273;border-radius:22px;background:linear-gradient(145deg,#13263d,#0e1a2a);box-shadow:0 24px 80px #0005}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a9cefb;font-size:11px;font-weight:900;letter-spacing:1.15px;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #43d4a01b}
+h1{font-size:clamp(27px,7vw,37px);line-height:1.13;letter-spacing:-.8px;margin:13px 0 9px}
+.lead{margin:0;color:#bdcce0;font-size:15px;line-height:1.65}
+.free{display:flex;align-items:center;gap:10px;margin:22px 0;padding:13px 14px;border:1px solid #3c806e;border-radius:13px;background:#12372f;color:#c5f3e5}
+.free-mark{width:34px;height:34px;flex:none;border-radius:10px;background:#1a705c;display:grid;place-items:center;font-size:18px;font-weight:900}
+.free strong{display:block;color:#e5fff5;font-size:14px}
+.free small{display:block;color:#a6ddcd;font-size:12px;line-height:1.4;margin-top:2px}
+.steps{display:grid;gap:9px;margin:20px 0 24px}
+.step{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#0d1b2c;border:1px solid #293f59;border-radius:12px;color:#dce8f7;font-size:14px}
+.num{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:9px;background:#244b78;color:#eaf4ff;font-size:13px;font-weight:900}
+form{display:grid;gap:13px}
+label{display:block;color:#e3edf9;font-size:15px;font-weight:800;margin-bottom:6px}
+input{display:block;width:100%;min-height:58px;padding:15px 16px;border:1px solid #45617e;border-radius:12px;background:#091729;color:#fff;font-size:18px;outline:none}
+input::placeholder{color:#71869f}
+input:focus{border-color:#8bbaff;box-shadow:0 0 0 4px #4f91df35}
+.submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:6px;padding:14px 18px;border:0;border-radius:13px;background:linear-gradient(120deg,#438ff0,#2d67c5);color:white;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 9px 24px #3279d733}
+.submit:disabled{opacity:.65;cursor:wait}
+#status{display:none;margin-top:14px;padding:13px 14px;border-radius:12px;font-size:14px;line-height:1.5}
+#status.show{display:block}
+#status.error{background:#40252b;border:1px solid #9a4c57;color:#ffd9df}
+#status.success{background:#12372f;border:1px solid #3c806e;color:#c5f3e5}
+.privacy{margin:17px 0 0;color:#8fa4bf;font-size:12px;line-height:1.55;text-align:center}
+.footer{text-align:center;color:#7187a2;font-size:11px;margin:19px 0 0}
+@media(max-width:420px){.shell{padding-top:12px}.brand{margin:8px 0 22px}.brand img{width:43px;height:43px}.card{padding:20px 16px;border-radius:18px}.lead{font-size:14px}.step{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <a class="brand" href="./" aria-label="Révise APS, accueil">
+  <img src="./favicon.svg" alt="">
+  <span><span class="brand-name">RÉVISE <span>APS</span></span><span class="brand-sub">La préparation APS, plus claire et plus efficace</span></span>
+ </a>
+ <section class="card" aria-labelledby="title">
+  <div class="eyebrow"><i class="dot"></i> Accès élève · FGF FORMATIONS</div>
+  <h1 id="title">Bienvenue dans ta classe !</h1>
+  <p class="lead">Crée ton accès à la plateforme de révision APS. C'est simple : indique ton prénom et ton nom, et tu pourras commencer à réviser.</p>
+  <div class="free">
+   <span class="free-mark" aria-hidden="true">✓</span>
+   <span><strong>100 % gratuit pour la classe</strong><small>Accès offert pendant la période bêta. Aucun paiement à effectuer.</small></span>
+  </div>
+  <div class="steps" aria-label="Les étapes">
+   <div class="step"><span class="num">1</span><span>Écris ton prénom.</span></div>
+   <div class="step"><span class="num">2</span><span>Écris ton nom de famille.</span></div>
+   <div class="step"><span class="num">3</span><span>Appuie sur le bouton bleu.</span></div>
+  </div>
+  <form id="joinForm" novalidate>
+   <div><label for="firstName">Ton prénom</label><input id="firstName" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Exemple : Marie" required></div>
+   <div><label for="lastName">Ton nom de famille</label><input id="lastName" name="family-name" type="text" autocomplete="family-name" autocapitalize="characters" maxlength="60" placeholder="Exemple : Dupont" required></div>
+   <button class="submit" id="submitButton" type="submit"><span id="buttonText">Créer mon accès gratuit</span><span aria-hidden="true">→</span></button>
+  </form>
+  <div id="status" role="status" aria-live="polite"></div>
+  <p class="privacy">Le code de FGF FORMATIONS est déjà intégré. Tu n'as pas besoin de créer d'adresse e-mail ni de mot de passe.</p>
+ </section>
+ <p class="footer">Révise APS · Accès réservé aux élèves de FGF FORMATIONS</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
+<script>
+(function(){
+ const SUPABASE_URL="https://sujzndjgpvpplilcuhfl.supabase.co";
+ const SUPABASE_KEY="sb_publishable_cSoJHISC5kUJaMJBQC26KA_9vyRwXqZ";
+ const CLASS_CODE="MWKTWN2H5J";
+ const form=document.getElementById("joinForm");
+ const first=document.getElementById("firstName");
+ const last=document.getElementById("lastName");
+ const submit=document.getElementById("submitButton");
+ const buttonText=document.getElementById("buttonText");
+ const status=document.getElementById("status");
+ function showStatus(message,type){
+  status.textContent=message;
+  status.className="show "+type;
+ }
+ function setBusy(busy){
+  submit.disabled=busy;
+  first.disabled=busy;
+  last.disabled=busy;
+  buttonText.textContent=busy?"Création de ton accès…":"Créer mon accès gratuit";
+ }
+ function errorMessage(error,data){
+  if(data&&(data.message||data.error))return data.message||data.error;
+  return error&&error.message?error.message:"Une erreur est survenue. Vérifie ta connexion et réessaie.";
+ }
+ if(!window.supabase){
+  showStatus("Le service d'inscription n'a pas pu se charger. Vérifie ta connexion Internet puis actualise la page.", "error");
+  return;
+ }
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ form.addEventListener("submit",async function(event){
+  event.preventDefault();
+  const firstName=first.value.trim().replace(/\s+/g," ");
+  const lastName=last.value.trim().replace(/\s+/g," ");
+  if(!firstName||!lastName){
+   showStatus("Renseigne ton prénom et ton nom pour continuer.", "error");
+   (!firstName?first:last).focus();
+   return;
+  }
+  setBusy(true);
+  status.className="";
+  try{
+   const {data,error}=await client.functions.invoke("create-student-account",{body:{first_name:firstName,last_name:lastName,code:CLASS_CODE}});
+   if(error){
+    let payload=null;
+    try{payload=await error.context?.json();}catch(_){}
+    throw new Error(errorMessage(error,payload||data));
+   }
+   if(data?.error)throw new Error(data.message||"Impossible de créer ton accès. Vérifie avec ton formateur.");
+   if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error("Ton accès n'a pas pu être ouvert. Réessaie.");
+   const {error:sessionError}=await client.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+   if(sessionError)throw sessionError;
+   showStatus(data.existing_account?"Ton compte a été retrouvé. Tu vas accéder à tes révisions.":"Ton accès gratuit est créé. Tu vas accéder à tes révisions.","success");
+   buttonText.textContent="Accès créé";
+   setTimeout(function(){window.location.replace("./");},1000);
+  }catch(error){
+   showStatus(error.message||"Impossible de créer ton compte. Vérifie les informations et réessaie.","error");
+   setBusy(false);
+  }
+ });
+ first.focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>
