@@ -1,4 +1,4 @@
-const CACHE = "revise-aps-release-20261222-v28";
+const CACHE = "revise-aps-release-20261222-v29";
 const FILES = [
   "./",
   "./index.html",
