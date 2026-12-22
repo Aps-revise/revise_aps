@@ -2132,14 +2132,14 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
 <div class="pub-pricing-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
 <article class="pub-plan"><span class="pub-plan-label">Pour les candidats</span><h3>Compte personnel</h3><p>Accédez à votre espace de révision, retrouvez vos résultats et organisez votre préparation au TFP APS.</p><ul><li>Fiches et supports de révision</li><li>Entraînements QCU</li><li>Corrections et suivi des résultats</li></ul><a class="pub-btn alt" href="index.html?open=signup&type=individual">Créer un compte personnel</a></article>
 <article class="pub-plan pub-plan-highlight"><span class="pub-plan-label">Pour les apprenants invités</span><h3>Accès par établissement</h3><p>Rejoignez l'espace de votre centre de formation grâce au lien ou au code transmis par votre établissement.</p><ul><li>Rattachement à votre centre</li><li>Accès aux outils de révision disponibles</li><li>Connexion à votre espace élève</li></ul><a class="pub-btn" href="index.html?open=signup&type=student">Rejoindre mon établissement</a></article>
-</div><p class="pub-pricing-note">La création d’un compte ne déclenche aucun paiement. L’accès aux entraînements nécessite toutefois qu’un droit actif soit associé à votre compte ou à votre établissement. Les achats ne sont pas proposés depuis le site.</p>
+</div><p class="pub-pricing-note">La plateforme est actuellement accessible sans paiement. Aucun achat, abonnement ou renseignement bancaire n’est demandé pour créer un compte et utiliser les outils de révision.</p>
 </section>
 <section class="pub-section" id="pubFaq">
   <div class="pub-section-head"><small>Questions fréquentes</small><h2>Les réponses avant de commencer.</h2><p>Les informations utiles pour les candidats individuels et les établissements.</p></div>
   <div class="pub-faq">
    <details><summary>À qui s’adresse Révise APS ?</summary><p>La plateforme s’adresse aux personnes qui préparent le TFP Agent de prévention et de sécurité, ainsi qu’aux centres de formation qui souhaitent proposer un support de révision à leurs apprenants.</p></details>
    <details><summary>Comment rejoindre l’espace de mon école ?</summary><p>Demande le lien d’invitation ou le code à ton établissement. Utilise ce lien ou renseigne le code lors de ton inscription pour être rattaché au bon espace.</p></details>
-   <details><summary>Est-ce que la création d’un compte déclenche un paiement ?</summary><p>Non. La création d’un compte ne déclenche aucun paiement. Aucun achat ni abonnement ne peut être souscrit depuis la plateforme.</p></details>
+   <details><summary>Faut-il payer pour créer un compte ?</summary><p>Non. Aucun paiement ni renseignement bancaire n’est demandé. La plateforme est actuellement accessible sans paiement.</p></details>
    <details><summary>Les fiches remplacent-elles les cours officiels ?</summary><p>Non. Révise APS est un outil pédagogique complémentaire. Il faut continuer à suivre les cours et vérifier les textes officiels à jour.</p></details>
    <details><summary>Comment retrouver ma progression ?</summary><p>Connecte-toi avec le même compte pour retrouver les données de progression associées à ton espace, selon les fonctionnalités disponibles.</p></details>
    <details><summary>Mon centre peut-il gérer plusieurs élèves ?</summary><p>Les comptes établissement disposent d’un espace dédié à la gestion des accès élèves et au suivi proposé par la plateforme.</p></details>
@@ -2214,7 +2214,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
     <div class="aps-school-grid">
      <article class="aps-school-card"><span class="aps-school-icon">01</span><h3>Élèves et résultats</h3><p>Consulte les résultats, les niveaux estimés et l'activité des apprenants.</p><button type="button" class="btn" id="apsSchoolDashboard">Ouvrir le tableau de bord</button></article>
      <article class="aps-school-card"><span class="aps-school-icon">02</span><h3>Codes et invitations</h3><p>Crée un code d'accès pour tes élèves et invite les membres de ton équipe.</p><button type="button" class="btn" id="apsSchoolManage">Gérer les accès</button></article>
-     <article class="aps-school-card"><span class="aps-school-icon">03</span><h3>Établissement</h3><p>Retrouve les informations de ton centre et son abonnement.</p><button type="button" class="btn secondary" id="apsSchoolBilling">Voir mon établissement</button></article>
+     <article class="aps-school-card"><span class="aps-school-icon">03</span><h3>Établissement</h3><p>Retrouve les informations de ton centre et les outils de gestion de ton établissement.</p><button type="button" class="btn secondary" id="apsSchoolBilling">Voir mon établissement</button></article>
     </div>
     <div id="apsSchoolAdminMount" class="aps-school-admin"></div>
    </div>
@@ -2413,7 +2413,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
       </form>
      </div>
     </div>
-    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon accès</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">ACCÈS APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Chargement des informations de ton accès…</div><div id="apsBillingDetails" class="aps-billing-details" hidden></div><div class="aps-plan-actions"><p class="aps-muted">Les nouvelles souscriptions et changements d’offre seront disponibles lorsque les tarifs et les produits de paiement auront été configurés.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Ouvrir le portail de facturation</button></div>
+    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon accès</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">ACCÈS APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Chargement des informations de ton accès…</div><div id="apsBillingDetails" class="aps-billing-details" hidden></div><div class="aps-plan-actions" hidden></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon accès</button></div>
     <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
     <div class="aps-account-footer"><button type="button" class="btn btn-secondary" id="apsSignOut">Se déconnecter</button><button type="button" class="btn" id="apsAccountDone">Fermer mon espace</button></div>
    </div>
@@ -2424,7 +2424,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
 <script>
-let BANK = []; // Chargée depuis Supabase après vérification de l’abonnement.
+let BANK = []; // Chargée depuis Supabase après vérification des droits d’accès.
 let STUDY = {}; // Le contenu complet est fourni par Supabase après vérification du compte.
 let REV_ORDER=Object.keys(STUDY);
 function openRevisionPage(){document.getElementById('correctionsPage').classList.add('hidden');document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.add('hidden');document.getElementById('revisionPage').classList.remove('hidden');renderRevision(REV_ORDER[0]);window.scrollTo(0,0)}
@@ -2774,7 +2774,7 @@ async function apsRefreshContext() {
   apsOpenAccount();
   const roleLabels={owner:"Responsable",admin:"Administrateur",instructor:"Formateur",student:"Élève"};
   const orgs=ctx.organizations||[];
-  apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Compte entreprise":"Compte personnel")} · ${apsEsc(roleLabels[o.member_role]||"Membre")} · ${apsEsc(o.has_access?"Accès actif":"Abonnement requis")}</span></div>`).join(""):'<p class="aps-empty-state">Aucun espace configuré pour le moment.<br><span>Choisis un compte personnel ou entreprise dans la section « Configuration de l’espace ».</span></p>';
+  apsEl("apsOrgList").innerHTML=orgs.length?orgs.map(o=>`<div class="aps-org-card"><strong>${apsEsc(o.name)}</strong><span>${apsEsc(o.organization_type==="training_center"?"Compte entreprise":"Compte personnel")} · ${apsEsc(roleLabels[o.member_role]||"Membre")} · ${apsEsc(o.has_access?"Accès actif":"Accès à vérifier")}</span></div>`).join(""):'<p class="aps-empty-state">Aucun espace configuré pour le moment.<br><span>Choisis un compte personnel ou entreprise dans la section « Configuration de l’espace ».</span></p>';
   apsEl("apsOrgSelect").innerHTML=orgs.map(o=>`<option value="${o.id}" ${o.id===apsSelectedOrgId?"selected":""}>${apsEsc(o.name)} — ${apsEsc(o.organization_type==="training_center"?"Entreprise":"Personnel")}</option>`).join("");
   apsEl("apsOrgSelectorWrap").hidden=orgs.length<2;
   const current=apsCurrentOrg();
@@ -2821,13 +2821,10 @@ async function apsRefreshContext() {
    const cancellation=sub.cancel_at_period_end?'<p class="aps-billing-note">La résiliation est programmée à la fin de la période en cours.</p>':"";
    billingDetails.innerHTML='<div><span>Formule</span><strong>'+plan+'</strong></div><div><span>Prochaine échéance / fin de période</span><strong>'+end+'</strong></div>'+seats+cancellation;
    billingDetails.hidden=false;
-  }else{billingInfo.textContent="Aucun abonnement enregistré pour cet espace.";billingDetails.hidden=true;}
-  const canPurchase=!!ctx.platform_admin||!!current&&(current.organization_type==="individual"||["owner","admin"].includes(role));
+  }else{billingInfo.textContent=current?.has_access?"Accès ouvert à la plateforme.":"Aucun accès actif pour cet espace.";billingDetails.hidden=true;}
   const planActions=apsEl("apsSubscriptionBlock").querySelector(".aps-plan-actions");
-  planActions.hidden=!canPurchase;
-  planActions.querySelectorAll("[data-aps-plan]").forEach(button=>{const isCompanyPlan=button.dataset.apsPlan.startsWith("center_");button.hidden=!current||(isCompanyPlan!==isCompany);});
-  const canManageBilling=!!ctx.platform_admin||["owner","admin"].includes(role);
-  apsEl("apsManageBilling").hidden=!(canManageBilling&&sub?.billing_portal_available);
+  planActions.hidden=true;
+  apsEl("apsManageBilling").hidden=true;
   const canManage=!!ctx.platform_admin||["owner","admin"].includes(role);
   const isAdmin=!!ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role));
   apsEl("apsAdminBlock").hidden=!isAdmin;
@@ -2842,7 +2839,7 @@ async function apsRefreshContext() {
   if(typeof updateStats==="function")updateStats();
   if(!current&&!ctx.platform_admin)apsMessage("Ton compte est bien connecté. Choisis maintenant un compte personnel ou entreprise pour configurer ton espace.");
   else if(apsHasAccess)apsMessage("Ton accès est actif. Tes résultats peuvent être enregistrés dans ton espace.");
-  else apsMessage("Ton compte est connecté. Un abonnement actif ou un code de classe valide est nécessaire pour accéder aux entraînements.");
+  else apsMessage("Ton compte est connecté. Un espace actif ou un code de classe valide est nécessaire pour accéder aux entraînements.");
   apsEl("apsPublicAppLink").hidden=false;
   apsCloseAccount();apsShowApp();
   return ctx;
@@ -2887,7 +2884,7 @@ async function apsCreateWorkspace(type,name){
   const result=await apsInvoke("create-workspace",{organization_type:type,name});
   localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
   await apsRefreshContext();
-  if(!apsHasAccess)apsMessage("Espace créé. Les entraînements ne sont pas encore accessibles avec les droits actuels de cet espace.");
+  if(!apsHasAccess)apsMessage("Espace créé. Tu peux maintenant accéder à tes outils de révision.");
   return result;
  })();
  try{return await apsCreateWorkspacePromise;}
@@ -2997,14 +2994,15 @@ async function apsCreateWorkspaceForm(ev){
  try{await apsCreateWorkspace(type,name);apsToast("Espace créé.");}catch(e){apsToast("Création impossible : "+e.message);}
 }
 async function apsStartCheckout(planCode){
+ apsToast("Les achats et abonnements ne sont pas ouverts sur la plateforme.");return;
  const org=apsCurrentOrg();if(!org){apsToast("Crée un espace ou rejoins une classe avant de choisir un abonnement.");return;}
  const center=org.organization_type==="training_center";
  if((planCode.startsWith("center_")&&!center)||(planCode.startsWith("individual_")&&center)){apsToast("Cette offre ne correspond pas au type de ton espace.");return;}
  const quantity=center?Number(apsEl("apsSeatCount")?.value||5):1;
  try{const data=await apsInvoke("create-checkout-session",{organization_id:org.id,plan_code:planCode,quantity});if(data.url)location.href=data.url;}
- catch(e){apsToast(e.message==="plan_not_available"?"Les tarifs de cette offre ne sont pas encore configurés. Aucun paiement n'a été activé.":"Impossible d'ouvrir le paiement : "+e.message);}
+ catch(e){apsToast(e.message==="plan_not_available"?"Les paiements ne sont pas disponibles sur la plateforme.":"Impossible d'ouvrir le paiement : "+e.message);}
 }
-async function apsManageBilling(){const org=apsCurrentOrg();if(!org)return;try{const r=await apsInvoke("create-portal-session",{organization_id:org.id});if(r.url)location.href=r.url;}catch(e){apsToast("Gestion de l'abonnement indisponible : "+e.message);}}
+async function apsManageBilling(){apsToast("La gestion des abonnements n’est pas ouverte sur la plateforme.");}
 async function apsInvitePlatformAdmin(ev){ev.preventDefault();try{const email=apsEl("apsPlatformInviteEmail").value.trim();await apsInvoke("invite-platform-admin",{email});apsEl("apsPlatformInviteEmail").value="";apsToast("Invitation administrateur envoyée.");}catch(e){apsToast("Invitation impossible : "+e.message);}}
 async function apsInviteCenterMember(ev){ev.preventDefault();try{const org=apsCurrentOrg();const email=apsEl("apsCenterInviteEmail").value.trim(),role=apsEl("apsCenterInviteRole").value;await apsInvoke("invite-member",{organization_id:org.id,email,role});apsEl("apsCenterInviteEmail").value="";apsToast("Invitation envoyée.");}catch(e){apsToast("Invitation impossible : "+e.message);}}
 async function apsCreateClassCode(){try{const org=apsCurrentOrg();const data=await apsInvoke("create-class-code",{organization_id:org.id});apsToast("Code de classe : "+data.code+" — copie-le maintenant, il ne sera affiché qu'une fois.");}
@@ -3133,7 +3131,7 @@ async function apsRefreshRemoteStats(){
   if(bestEl)bestEl.textContent=best.toFixed(1).replace(".",",")+"/20";
  }catch(e){console.warn("Statistiques serveur",e);}
 }
-function apsProtect(fn,loadStudy=false,keepAppShell=false,withAnswers=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(withAnswers);if(!keepAppShell){apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;}return fn.apply(this,args);}catch(e){console.error("Révision APS",e);apsToast("Impossible de charger les questions : "+e.message);}};}
+function apsProtect(fn,loadStudy=false,keepAppShell=false,withAnswers=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un espace actif ou un code de classe valide est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(withAnswers);if(!keepAppShell){apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;}return fn.apply(this,args);}catch(e){console.error("Révision APS",e);apsToast("Impossible de charger les questions : "+e.message);}};}
 startTheme=apsProtect(startTheme);startRandom=apsProtect(startRandom,false,false,true);startExam=apsProtect(startExam);startGuided=apsProtect(startGuided);openRevisionPage=apsProtect(openRevisionPage,true);showThemes=apsProtect(showThemes,false,true);
 const apsOriginalOpenCorrections=openCorrections;
 openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les corrigés sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
