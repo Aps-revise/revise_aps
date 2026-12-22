@@ -381,21 +381,11 @@ async function apsRefreshContext() {
   apsEl("apsAdminBlock").hidden=!(ctx.platform_admin||(isCompany&&["owner","admin","instructor"].includes(role)));
   apsEl("apsWorkspaceSetupBlock").hidden=orgs.length>0;
   apsEl("apsWorkspaceTools").hidden=orgs.length>0;
-  const sub=current?.subscription||null;
   const billingInfo=apsEl("apsSubscriptionInfo");
   const billingDetails=apsEl("apsBillingDetails");
-  const statusLabels={active:"Abonnement actif",trialing:"Période d’essai",past_due:"Paiement à régulariser",canceled:"Abonnement résilié",unpaid:"Paiement impayé",paused:"Abonnement en pause",incomplete:"Inscription incomplète",incomplete_expired:"Souscription expirée"};
-  if(!current){billingInfo.textContent="Aucun espace sélectionné. Configure ton espace pour consulter ses accès.";billingDetails.hidden=true;}
-  else if(isStudent){billingInfo.textContent="Ton accès est géré par ton centre de formation.";billingDetails.hidden=true;}
-  else if(sub){
-   billingInfo.textContent=statusLabels[sub.status]||"Statut de l’abonnement";
-   const end=sub.current_period_end?new Date(sub.current_period_end).toLocaleDateString("fr-FR"):"Non communiqué";
-   const plan=apsEsc(sub.plan_code||"Offre non renseignée");
-   const seats=sub.seat_limit?'<div><span>Places incluses</span><strong>'+Number(sub.seat_limit)+'</strong></div>':"";
-   const cancellation=sub.cancel_at_period_end?'<p class="aps-billing-note">La résiliation est programmée à la fin de la période en cours.</p>':"";
-   billingDetails.innerHTML='<div><span>Formule</span><strong>'+plan+'</strong></div><div><span>Prochaine échéance / fin de période</span><strong>'+end+'</strong></div>'+seats+cancellation;
-   billingDetails.hidden=false;
-  }else{billingInfo.textContent=current?.has_access?"Accès ouvert à la plateforme.":"Aucun accès actif pour cet espace.";billingDetails.hidden=true;}
+  if(!current){billingInfo.textContent="Aucun espace sélectionné. Configure ton espace pour accéder aux outils.";billingDetails.hidden=true;}
+  else if(isStudent){billingInfo.textContent="Accès fourni par ton centre de formation.";billingDetails.hidden=true;}
+  else{billingInfo.textContent=current.has_access?"Accès ouvert à la plateforme.":"Aucun espace actif pour le moment.";billingDetails.hidden=true;}
   const planActions=apsEl("apsSubscriptionBlock").querySelector(".aps-plan-actions");
   planActions.hidden=true;
   apsEl("apsManageBilling").hidden=true;
@@ -578,15 +568,7 @@ async function apsCreateWorkspaceForm(ev){
  ev.preventDefault();const type=apsEl("apsWorkspaceType").value;const name=type==="individual"?([apsContext?.profile?.first_name,apsContext?.profile?.last_name].filter(Boolean).join(" ")||"Mon compte individuel"):apsEl("apsWorkspaceName").value.trim();
  try{await apsCreateWorkspace(type,name);apsToast("Espace créé.");}catch(e){apsToast("Création impossible : "+e.message);}
 }
-async function apsStartCheckout(planCode){
- apsToast("Les achats et abonnements ne sont pas ouverts sur la plateforme.");return;
- const org=apsCurrentOrg();if(!org){apsToast("Crée un espace ou rejoins une classe avant de choisir un abonnement.");return;}
- const center=org.organization_type==="training_center";
- if((planCode.startsWith("center_")&&!center)||(planCode.startsWith("individual_")&&center)){apsToast("Cette offre ne correspond pas au type de ton espace.");return;}
- const quantity=center?Number(apsEl("apsSeatCount")?.value||5):1;
- try{const data=await apsInvoke("create-checkout-session",{organization_id:org.id,plan_code:planCode,quantity});if(data.url)location.href=data.url;}
- catch(e){apsToast(e.message==="plan_not_available"?"Les paiements ne sont pas disponibles sur la plateforme.":"Impossible d'ouvrir le paiement : "+e.message);}
-}
+function apsStartCheckout(){apsToast("Les achats ne sont pas ouverts sur la plateforme.");}
 async function apsManageBilling(){apsToast("La gestion des abonnements n’est pas ouverte sur la plateforme.");}
 async function apsInvitePlatformAdmin(ev){ev.preventDefault();try{const email=apsEl("apsPlatformInviteEmail").value.trim();await apsInvoke("invite-platform-admin",{email});apsEl("apsPlatformInviteEmail").value="";apsToast("Invitation administrateur envoyée.");}catch(e){apsToast("Invitation impossible : "+e.message);}}
 async function apsInviteCenterMember(ev){ev.preventDefault();try{const org=apsCurrentOrg();const email=apsEl("apsCenterInviteEmail").value.trim(),role=apsEl("apsCenterInviteRole").value;await apsInvoke("invite-member",{organization_id:org.id,email,role});apsEl("apsCenterInviteEmail").value="";apsToast("Invitation envoyée.");}catch(e){apsToast("Invitation impossible : "+e.message);}}
@@ -719,7 +701,7 @@ async function apsRefreshRemoteStats(){
 function apsProtect(fn,loadStudy=false,keepAppShell=false,withAnswers=false){return async function(...args){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour accéder aux entraînements.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les outils de révision sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un espace actif ou un code de classe valide est nécessaire.");return;}try{if(loadStudy)await apsLoadStudyContent();else await apsLoadQuestionBank(withAnswers);if(!keepAppShell){apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;}return fn.apply(this,args);}catch(e){console.error("Révision APS",e);apsToast("Impossible de charger les questions : "+e.message);}};}
 startTheme=apsProtect(startTheme);startRandom=apsProtect(startRandom,false,false,true);startExam=apsProtect(startExam);startGuided=apsProtect(startGuided);openRevisionPage=apsProtect(openRevisionPage,true);showThemes=apsProtect(showThemes,false,true);
 const apsOriginalOpenCorrections=openCorrections;
-openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les corrigés sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un abonnement actif ou un code de classe est nécessaire.");return;}try{await apsLoadQuestionBank(true);apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
+openCorrections=async function(mode="all"){if(!apsUser){apsOpenAccount();apsToast("Connecte-toi pour consulter les corrigés.");return;}if(!apsCanUseLearning()){apsShowApp();apsToast("Les corrigés sont réservés aux comptes apprenants.");return;}if(!apsHasAccess){apsOpenAccount();apsToast("Un espace actif ou un code de classe valide est nécessaire.");return;}try{await apsLoadQuestionBank(true);apsEl("apsAppShell").hidden=true;apsEl("home").hidden=false;return apsOriginalOpenCorrections(mode);}catch(e){apsOpenAccount();apsToast("Corrigés indisponibles : "+e.message);}};
 finish=function(){void apsFinishSecure();};
 
 apsEl("apsPublicAppLink").addEventListener("click",apsShowApp);
