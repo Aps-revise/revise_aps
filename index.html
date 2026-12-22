@@ -378,6 +378,39 @@
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
 <script src="assets/app.js"></script>
+<script>
+/* Force le parcours d'invitation après l'initialisation de l'application. */
+(function(){
+ const p=new URLSearchParams(location.search);
+ const code=(p.get("code")||"").trim().toUpperCase();
+ if(p.get("inscription")!=="eleve"||code.length<6||code.length>80)return;
+ function showInvite(){
+  const el=id=>document.getElementById(id);
+  const overlay=el("apsAccountOverlay"),auth=el("apsAuthView");
+  const signup=el("apsSignupView"),login=el("apsLoginView");
+  const choices=el("apsSignupChoiceView"),form=el("apsSignupForm");
+  if(!overlay||!auth||!signup||!login||!choices||!form)return;
+  document.body.classList.add("aps-school-invite-mode","aps-signup-mode");
+  overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");
+  auth.hidden=false;el("apsAccountView").hidden=true;
+  login.hidden=true;signup.hidden=false;choices.hidden=true;form.hidden=false;
+  el("apsSignupType").value="student";
+  const codeInput=el("apsStudentClassCode");
+  codeInput.value=code;codeInput.disabled=true;codeInput.required=false;
+  el("apsStudentClassCodeWrap").hidden=true;
+  el("apsInviteNotice").hidden=false;
+  el("apsSignupStepLabel").textContent="INSCRIPTION ÉLÈVE";
+  el("apsSignupFormTitle").textContent="Créer mon accès élève";
+  el("apsSignupFormDescription").textContent="Ton centre t’a transmis un accès élève à Révise APS. Complète les informations demandées pour rejoindre ton espace.";
+  el("apsSignupButtonText").textContent="Créer mon accès élève";
+  el("apsSignupTypeHint").hidden=true;
+  el("apsAccountTitle").textContent="Bienvenue dans ta classe FGF FORMATIONS";
+  el("apsAuthSubtitle").textContent="Ton accès est rattaché à l’établissement qui t’a invité.";
+  el("apsSignupBack").hidden=true;
+ }
+ setTimeout(showInvite,250);
+})();
+</script>
 
 
 
