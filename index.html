@@ -3156,14 +3156,6 @@ document.querySelectorAll("[data-pub-pricing]").forEach(button=>button.addEventL
   const active=tab===button;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));
  });
 }));
-document.querySelectorAll("[data-pub-pricing]").forEach(button=>button.addEventListener("click",()=>{
- const school=button.dataset.pubPricing==="school";
- document.getElementById("pubPricingIndividual").hidden=school;
- document.getElementById("pubPricingSchool").hidden=!school;
- document.querySelectorAll("[data-pub-pricing]").forEach(tab=>{
-  const active=tab===button;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));
- });
-}));
 document.querySelectorAll("[data-aps-open-login]").forEach(btn=>btn.addEventListener("click",apsOpenLogin));
 document.querySelectorAll("[data-aps-open-signup]").forEach(btn=>btn.addEventListener("click",()=>apsOpenSignup(btn.dataset.apsOpenSignup)));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&apsEl("apsAccountOverlay").classList.contains("open"))apsCloseAccount();});
