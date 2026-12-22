@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-site-year]").forEach(el=>el.textContent=new Date().getFullYear());
