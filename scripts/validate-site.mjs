@@ -60,6 +60,16 @@ if (!html.includes('data-aps-signup-type="individual"')
   pass("Personal, school and student signup paths are present");
 }
 
+if (!html.includes('id="apsInviteNotice"')
+ || !html.includes('document.body.classList.add("aps-school-invite-mode")')
+ || !html.includes('apsEl("apsStudentClassCode").value=inviteCode;')
+ || !html.includes('apsEl("apsStudentClassCodeWrap").hidden=true;')
+ || !html.includes('apsEl("apsSignupButtonText").textContent="Créer mon accès gratuit";')) {
+  fail("The simplified free class-invitation signup flow is incomplete");
+} else {
+  pass("Class invitation opens a guided free signup with the school code prefilled");
+}
+
 if (!html.includes('functions.invoke("create-student-account"')
  || !html.includes('mode:"login"')
  || !html.includes('apsInvoke("save-attempt"')) {
