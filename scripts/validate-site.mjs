@@ -62,7 +62,7 @@ if (!html.includes('data-aps-signup-type="individual"')
 
 if (!html.includes('id="apsInviteNotice"')
  || !html.includes('document.body.classList.add("aps-school-invite-mode")')
- || !html.includes('apsEl("apsStudentClassCode").value=inviteCode;')
+ || !html.includes('codeInput.value=inviteCode;')
  || !html.includes('apsEl("apsStudentClassCodeWrap").hidden=true;')
  || !html.includes('apsEl("apsSignupButtonText").textContent="Créer mon accès gratuit";')) {
   fail("The simplified free class-invitation signup flow is incomplete");
