@@ -20,6 +20,7 @@ for (const file of htmlFiles) {
   if (!/<html lang="fr"/i.test(html)) fail(file + " is missing lang=fr");
   if (!/<title>[^<]+<\/title>/i.test(html)) fail(file + " is missing a page title");
   if (!/<meta name="description" content="[^"]+"/i.test(html)) fail(file + " is missing its SEO description");
+  if (!/<meta http-equiv="Content-Security-Policy"/i.test(html)) fail(file + " is missing its browser Content Security Policy");
   if (/\b(beta|bêta|version de test|site de test|coming soon)\b/i.test(html.replace(/data:image\/[^;]+;base64,[A-Za-z0-9+/=]+/g, ""))) {
     fail(file + " still contains public beta/test wording");
   }
@@ -72,6 +73,12 @@ for (const file of htmlFiles) {
     }
   }
   pass(file + " structure and inline JavaScript checked");
+}
+
+for (const file of ["assets/app.js", "assets/public.js"]) {
+  const result = spawnSync(process.execPath, ["--check", resolve(file)], { encoding: "utf8" });
+  if (result.status !== 0) fail(file + " has a JavaScript syntax error: " + (result.stderr || result.stdout));
+  else pass(file + " JavaScript syntax checked");
 }
 
 const index = pages.get("index.html") || "";
