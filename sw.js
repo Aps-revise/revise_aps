@@ -14,8 +14,8 @@ const FILES = [
   "./404.html",
   "./assets/public.css",
   "./assets/public.js",
-  "./assets/home-refresh.css?v=20261222",
-  "./assets/workspace-refresh.css?v=20261222",
+  "./assets/home-refresh.css",
+  "./assets/workspace-refresh.css",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./assets/brand-mark.webp",
@@ -64,7 +64,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
       const network = fetch(request).then((response) => {
         if (response.ok) {
           const copy = response.clone();
