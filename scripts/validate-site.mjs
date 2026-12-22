@@ -83,7 +83,9 @@ for (const file of ["assets/app.js", "assets/public.js"]) {
 
 const index = pages.get("index.html") || "";
 if (!index.includes('data-aps-open-signup') || !index.includes('data-aps-open-login')) fail("Homepage is missing the signup/login actions");
-const appJs = existsSync(resolve("assets/app.js")) ? readFileSync(resolve("assets/app.js"), "utf8") : "";\nif (!appJs.includes('params.get("open")') || !appJs.includes("apsOpenSignup()") || !appJs.includes('apsShowSignupForm("student")')) fail("Direct signup routing for personal, school and student accounts is incomplete");\nelse pass("Direct signup routing for personal, school and student accounts checked");
+const appJs = existsSync(resolve("assets/app.js")) ? readFileSync(resolve("assets/app.js"), "utf8") : "";
+if (!appJs.includes('params.get("open")') || !appJs.includes("apsOpenSignup()") || !appJs.includes('apsShowSignupForm("student")')) fail("Direct signup routing for personal, school and student accounts is incomplete");
+else pass("Direct signup routing for personal, school and student accounts checked");
 if (!index.includes('href="mentions-legales.html"') || !index.includes('href="confidentialite.html"')) fail("Homepage is missing legal/privacy links");
 if (/3,99\s*€|7,99\s*€|50\s*€|100\s*€|Pass 7 jours|École Premium/.test(index)) fail("Unactivated subscription prices are displayed on the homepage");
 if (/SUPABASE_SERVICE_ROLE_KEY|sb_secret_[A-Za-z0-9_]+/.test(index)) fail("A server-side Supabase secret appears in public HTML");
