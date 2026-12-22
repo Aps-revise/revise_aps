@@ -419,6 +419,14 @@ async function apsRefreshContext() {
   return ctx;
 }
 
+function apsOpenLearnerTraining(){
+ if(!apsUser||!apsCurrentOrg()||apsCurrentOrg().member_role!=="student")return;
+ apsCloseAccount();
+ apsShowApp();
+ const target=apsEl("training");
+ if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:"smooth",block:"start"}));
+}
+
 function apsShowPublicHome(){
  apsEl("home").hidden=false;apsEl("apsAppShell").hidden=true;
  ["correctionsPage","revisionPage","quiz","results"].forEach(id=>apsEl(id).classList.add("hidden"));
@@ -499,7 +507,9 @@ async function apsStudentLogin(ev){
   if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error("La session de ton compte n'a pas pu être ouverte.");
   const {error:sessionError}=await apsClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
   if(sessionError)throw sessionError;
-  await apsRefreshContext();apsToast("Connexion réussie. Ta progression a été retrouvée.");
+  await apsRefreshContext();
+  apsOpenLearnerTraining();
+  apsToast("Connexion réussie. Ta progression a été retrouvée.");
  }catch(e){apsToast("Connexion école impossible : "+e.message);}
  finally{submit.disabled=false;submit.innerHTML='Retrouver mon espace <span>→</span>';}
 }
@@ -532,6 +542,7 @@ async function apsSignup(ev){
    if(sessionError)throw sessionError;
    localStorage.removeItem("apsPendingWorkspaceType");localStorage.removeItem("apsPendingWorkspaceName");
    await apsRefreshContext();
+   apsOpenLearnerTraining();
    apsToast(data.existing_account?"Ton compte élève a été retrouvé.":"Ton compte élève a été créé et rattaché à ton école.");
    return;
   }
