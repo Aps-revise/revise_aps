@@ -1884,8 +1884,8 @@ h1{font-weight:850}
 </style>
 <meta name="application-name" content="Révise APS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="apple-mobile-web-app-title" content="Révise APS">
 
-<style id="aps-beta-invite-accessibility">
-/* Parcours invité FGF : même identité visuelle, inscription guidée et lisible. */
+<style id="aps-invite-accessibility">
+/* Parcours élève invité : présentation adaptée et lisible. */
 body.aps-school-invite-mode{overflow:hidden}
 body.aps-school-invite-mode .aps-overlay.open{padding:12px;align-items:center}
 body.aps-school-invite-mode .aps-account-card{display:block;width:min(650px,100%);max-height:min(94vh,920px);padding:clamp(18px,4vw,34px);border-radius:22px}
@@ -1987,7 +1987,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
    <a class="nav-link" href="index.html#home">Accueil</a>
    <a class="nav-link" href="plateforme.html">La plateforme</a>
    <a class="nav-link" href="ecoles.html">Pour les écoles</a>
-   <a class="nav-link" href="tarifs.html">Tarifs</a>
+   <a class="nav-link" href="tarifs.html">Accès</a>
    <a class="nav-link" href="faq.html">FAQ</a>
    <button type="button" class="btn aps-nav-login" data-aps-open-login>Se connecter</button>
    <button type="button" class="btn aps-nav-account" id="apsAccountOpen" aria-label="Ouvrir mon espace" hidden>Mon espace</button><button type="button" class="btn aps-nav-account" id="apsPublicAppLink" hidden>Accéder à mon espace</button>
@@ -2126,21 +2126,14 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
    <article class="pub-step"><span>ÉTAPE 3</span><h4>Invitez vos apprenants</h4><p>Les élèves utilisent le lien ou le code fourni pour rejoindre le bon établissement.</p></article>
   </div>
  </section>
- <section class="pub-section" id="apsPublicPricing">
-  <div class="pub-section-head"><small>Offres et abonnements</small><h2>Une formule adaptée à chaque besoin.</h2><p>Choisissez un accès individuel pour préparer votre examen ou une formule établissement pour équiper votre centre de formation.</p></div>
-  <div class="pub-pricing-switch" role="tablist" aria-label="Type d'abonnement"><button class="pub-pricing-switch-btn is-active" type="button" role="tab" aria-selected="true" data-pub-pricing="individual">Particulier</button><button class="pub-pricing-switch-btn" type="button" role="tab" aria-selected="false" data-pub-pricing="school">École / Centre</button></div>
-  <div class="pub-pricing-grid" id="pubPricingIndividual">
-   <article class="pub-plan"><span class="pub-plan-label">Pour découvrir</span><h3>Découverte</h3><div class="pub-plan-price">Gratuit</div><p>Pour découvrir la plateforme et commencer à réviser avec un accès limité.</p><ul><li>Découverte des outils de révision</li><li>Accès limité aux contenus</li><li>Évolution possible vers une formule complète</li></ul><button class="pub-btn alt" type="button" data-aps-open-signup>Créer un compte</button></article>
-   <article class="pub-plan"><span class="pub-plan-label">Souplesse</span><h3>Pass 7 jours</h3><div class="pub-plan-price">3,99 € <small>/ 7 jours</small></div><p>Une formule courte pour intensifier tes révisions avant une échéance.</p><ul><li>Accès individuel pendant 7 jours</li><li>Fiches et entraînements</li><li>Corrections et suivi des résultats</li></ul><button class="pub-btn" type="button" data-aps-open-signup>Choisir cette formule</button></article>
-   <article class="pub-plan pub-plan-highlight"><span class="pub-plan-label">Pour réviser sur la durée</span><h3>Pass mensuel</h3><div class="pub-plan-price">7,99 € <small>/ mois</small></div><p>Pour organiser tes révisions et progresser sur la durée.</p><ul><li>Accès individuel pendant 1 mois</li><li>Fiches et entraînements</li><li>Corrections et suivi des résultats</li></ul><button class="pub-btn" type="button" data-aps-open-signup>Choisir cette formule</button></article>
-  </div>
-  <div class="pub-pricing-grid pub-school-pricing" id="pubPricingSchool" hidden>
-   <article class="pub-plan"><span class="pub-plan-label">Pour démarrer</span><h3>École Starter</h3><div class="pub-plan-price">50 €</div><p>Une formule pour un établissement qui souhaite proposer Révise APS à ses apprenants.</p><ul><li>Espace établissement</li><li>Gestion des accès élèves par code</li><li>Outils de révision APS</li></ul><button class="pub-btn alt" type="button" data-aps-open-signup>Créer un compte établissement</button></article>
-   <article class="pub-plan pub-plan-highlight"><span class="pub-plan-label">Pour un suivi renforcé</span><h3>École Premium</h3><div class="pub-plan-price">100 €</div><p>Une formule renforcée pour accompagner le suivi des apprenants.</p><ul><li>Espace établissement</li><li>Gestion des accès et des élèves</li><li>Suivi des niveaux et des résultats</li></ul><button class="pub-btn" type="button" data-aps-open-signup>Créer un compte établissement</button></article>
-  </div>
-  <p class="pub-pricing-note">Tarifs affichés selon les formules actuellement envisagées. Les abonnements et paiements en ligne ne sont pas encore activés sur cette version : aucun paiement n’est déclenché par la création d’un compte. Les conditions exactes, notamment la durée des offres établissement, devront être confirmées avant toute commercialisation.</p>
- </section>
- <section class="pub-section" id="pubFaq">
+ <section class="pub-section" id="apsPublicAccess">
+<div class="pub-section-head"><small>Accès à la plateforme</small><h2>Un parcours adapté à votre profil.</h2><p>Créez votre compte personnel ou rejoignez l'espace de votre centre de formation avec le lien qui vous a été transmis.</p></div>
+<div class="pub-pricing-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<article class="pub-plan"><span class="pub-plan-label">Pour les candidats</span><h3>Compte personnel</h3><p>Accédez à votre espace de révision, retrouvez vos résultats et organisez votre préparation au TFP APS.</p><ul><li>Fiches et supports de révision</li><li>Entraînements QCU</li><li>Corrections et suivi des résultats</li></ul><a class="pub-btn alt" href="index.html?open=signup&type=individual">Créer un compte personnel</a></article>
+<article class="pub-plan pub-plan-highlight"><span class="pub-plan-label">Pour les apprenants invités</span><h3>Accès par établissement</h3><p>Rejoignez l'espace de votre centre de formation grâce au lien ou au code transmis par votre établissement.</p><ul><li>Rattachement à votre centre</li><li>Accès aux outils de révision disponibles</li><li>Connexion à votre espace élève</li></ul><a class="pub-btn" href="index.html?open=signup&type=student">Rejoindre mon établissement</a></article>
+</div><p class="pub-pricing-note">Aucun paiement n'est demandé lors de la création d'un compte sur cette version du site. Les offres commerciales ne sont pas proposées depuis la plateforme.</p>
+</section>
+<section class="pub-section" id="pubFaq">
   <div class="pub-section-head"><small>Questions fréquentes</small><h2>Les réponses avant de commencer.</h2><p>Les informations utiles pour les candidats individuels et les établissements.</p></div>
   <div class="pub-faq">
    <details><summary>À qui s’adresse Révise APS ?</summary><p>La plateforme s’adresse aux personnes qui préparent le TFP Agent de prévention et de sécurité, ainsi qu’aux centres de formation qui souhaitent proposer un support de révision à leurs apprenants.</p></details>
@@ -2154,7 +2147,7 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
  <section class="pub-section">
   <div class="pub-callout"><div><h2>Prêt à préparer ton examen ?</h2><p>Crée ton compte personnel ou découvre les solutions prévues pour ton centre de formation.</p></div><div class="pub-actions" style="margin:0"><button class="pub-btn" type="button" data-aps-open-signup>Créer mon compte</button><button class="pub-btn alt" type="button" data-aps-open-login>Connexion</button></div></div>
  </section>
- <footer class="pub-footer">Révise APS est une plateforme pédagogique indépendante d’entraînement au TFP Agent de prévention et de sécurité. Les fiches et QCU sont des supports de révision et ne remplacent pas les cours de formation ni la consultation des textes officiels à jour. Les modalités d’accès dépendent du type de compte et de l’établissement. Les tarifs et services doivent être confirmés avant toute souscription.</footer>
+ <footer class="pub-footer">Révise APS est une plateforme pédagogique indépendante d’entraînement au TFP Agent de prévention et de sécurité. Les fiches et QCU sont des supports de révision et ne remplacent pas les cours de formation ni la consultation des textes officiels à jour. <nav aria-label="Informations légales" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions d’utilisation</a><a href="cookies.html">Cookies et stockage</a></nav></footer>
 </div>
 </section>
 <section id="apsAppShell" class="aps-app-shell" hidden>
@@ -2356,9 +2349,9 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
       <option value="individual">Compte personnel</option><option value="training_center">Compte école</option><option value="student">Élève</option>
      </select>
      <div id="apsInviteNotice" class="aps-invite-notice" hidden>
-      <div class="aps-invite-badge">ACCÈS GRATUIT · BÊTA FGF FORMATIONS</div>
-      <h4>Ton accès à la classe est offert.</h4>
-      <p>Tu n'as pas besoin d'adresse e-mail, de mot de passe ni de paiement.</p>
+      <div class="aps-invite-badge">ACCÈS ÉLÈVE · FGF FORMATIONS</div>
+      <h4>Ton établissement t’a transmis un accès à Révise APS.</h4>
+      <p>Utilise ce lien pour créer ou retrouver ton accès. Aucun paiement ne t’est demandé dans ce parcours élève.</p>
       <ol><li>Écris ton prénom.</li><li>Écris ton nom de famille.</li><li>Appuie sur le bouton bleu.</li></ol>
       <small>Le code de ton école est déjà ajouté. Si tu as déjà un compte, écris exactement le même prénom et le même nom.</small>
      </div>
@@ -2419,11 +2412,11 @@ body.aps-school-invite-mode .aps-account-content{min-width:0}
       </form>
      </div>
     </div>
-    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon abonnement</h3><p>Gère l'accès à ton espace et tes paiements.</p></div><span class="aps-section-tag">OFFRES APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun abonnement actif sélectionné.</div><div class="aps-plan-actions"><p class="aps-muted">Les paiements en ligne ne sont pas encore activés. Contacte l'équipe Révise APS pour les offres et abonnements.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon abonnement</button></div>
+    <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon abonnement</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">OFFRES APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Aucun abonnement actif sélectionné.</div><div class="aps-plan-actions"><p class="aps-muted">La gestion des formules et des paiements n’est pas proposée depuis cet espace. Aucun paiement ne sera déclenché ici.</p></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon abonnement</button></div>
     <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
     <div class="aps-account-footer"><button type="button" class="btn btn-secondary" id="apsSignOut">Se déconnecter</button><button type="button" class="btn" id="apsAccountDone">Fermer mon espace</button></div>
    </div>
-   <div class="aps-account-legal"><span>Connexion protégée par Supabase</span><span>Révise APS · Créé par Louka</span></div>
+   <div class="aps-account-legal"><span>Authentification assurée par Supabase</span><span>Révise APS</span></div>
    <div id="apsAccountToast" class="aps-toast" role="status" aria-live="polite"></div>
   </div>
  </section>
@@ -3192,13 +3185,13 @@ apsUpdateSignupTypeUI();apsUpdateWorkspaceTypeUI();
  codeInput.required=false;
  apsEl("apsStudentClassCodeWrap").hidden=true;
  apsEl("apsInviteNotice").hidden=false;
- apsEl("apsSignupStepLabel").textContent="INSCRIPTION ÉLÈVE · GRATUITE";
- apsEl("apsSignupFormTitle").textContent="Créer mon accès gratuit";
- apsEl("apsSignupFormDescription").textContent="Bienvenue dans la classe FGF FORMATIONS. Remplis simplement les deux champs ci-dessous.";
- apsEl("apsSignupButtonText").textContent="Créer mon accès gratuit";
+ apsEl("apsSignupStepLabel").textContent="INSCRIPTION ÉLÈVE";
+ apsEl("apsSignupFormTitle").textContent="Créer mon accès élève";
+ apsEl("apsSignupFormDescription").textContent="Ton centre t’a transmis un accès élève à Révise APS. Complète les informations demandées pour rejoindre ton espace.";
+ apsEl("apsSignupButtonText").textContent="Créer mon accès élève";
  apsEl("apsSignupTypeHint").hidden=true;
  apsEl("apsAccountTitle").textContent="Bienvenue dans ta classe FGF FORMATIONS";
- apsEl("apsAuthSubtitle").textContent="L'accès est offert aux élèves de ta classe pendant la bêta.";
+ apsEl("apsAuthSubtitle").textContent="Ton accès est rattaché à l’établissement qui t’a invité.";
  const back=apsEl("apsSignupBack");
  if(back)back.hidden=true;
  apsEl("apsFirstName").focus({preventScroll:true});
@@ -3221,6 +3214,6 @@ apsClient.auth.onAuthStateChange((_event,session)=>{
 </script>
 <script>if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 <script>
-(()=>{const params=new URLSearchParams(location.search);const action=params.get("open");if(!action)return;const type=params.get("type");setTimeout(()=>{if(action==="signup"&&typeof apsOpenSignup==="function"){apsOpenSignup();if(type==="school"&&typeof apsShowSignupForm==="function")apsShowSignupForm("training_center");else if(type==="individual"&&typeof apsShowSignupForm==="function")apsShowSignupForm("individual");}else if(action==="login"&&typeof apsOpenLogin==="function"){apsOpenLogin();}},180);})();
+(()=>{const params=new URLSearchParams(location.search);const action=params.get("open");if(!action)return;const type=params.get("type");setTimeout(()=>{if(action==="signup"&&typeof apsOpenSignup==="function"){apsOpenSignup();if(type==="school"&&typeof apsShowSignupForm==="function")apsShowSignupForm("training_center");else if(type==="individual"&&typeof apsShowSignupForm==="function")apsShowSignupForm("individual");else if(type==="student"&&typeof apsShowSignupForm==="function")apsShowSignupForm("student");}else if(action==="login"&&typeof apsOpenLogin==="function"){apsOpenLogin();}},180);})();
 </script>
 </body></html>
