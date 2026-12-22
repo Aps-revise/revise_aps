@@ -8,7 +8,7 @@ const fail = (message) => { failed = true; console.error("FAIL: " + message); };
 const pass = (message) => console.log("PASS: " + message);
 const htmlFiles = [
   "index.html", "classe.html", "plateforme.html", "ecoles.html", "tarifs.html",
-  "faq.html", "404.html", "mentions-legales.html", "confidentialite.html", "conditions.html", "cookies.html", "assistance.html", "donnees-personnelles.html"
+  "faq.html", "404.html", "mentions-legales.html", "confidentialite.html", "conditions.html", "cookies.html", "assistance.html", "donnees-personnelles.html", "assistance.html", "donnees-personnelles.html"
 ];
 
 const pages = new Map();
@@ -76,7 +76,7 @@ for (const file of htmlFiles) {
 
 const index = pages.get("index.html") || "";
 if (!index.includes('data-aps-open-signup') || !index.includes('data-aps-open-login')) fail("Homepage is missing the signup/login actions");
-if (!index.includes('params.get("open")') || !index.includes('apsShowSignupForm("student")')) fail("Direct signup routing for personal, school and student accounts is incomplete");
+const appJs = existsSync(resolve("assets/app.js")) ? readFileSync(resolve("assets/app.js"), "utf8") : "";\nif (!appJs.includes('params.get("open")') || !appJs.includes("apsOpenSignup()") || !appJs.includes('apsShowSignupForm("student")')) fail("Direct signup routing for personal, school and student accounts is incomplete");\nelse pass("Direct signup routing for personal, school and student accounts checked");
 if (!index.includes('href="mentions-legales.html"') || !index.includes('href="confidentialite.html"')) fail("Homepage is missing legal/privacy links");
 if (/3,99\s*€|7,99\s*€|50\s*€|100\s*€|Pass 7 jours|École Premium/.test(index)) fail("Unactivated subscription prices are displayed on the homepage");
 if (/SUPABASE_SERVICE_ROLE_KEY|sb_secret_[A-Za-z0-9_]+/.test(index)) fail("A server-side Supabase secret appears in public HTML");
@@ -95,6 +95,16 @@ try {
   for (const icon of manifest.icons ?? []) if (!existsSync(resolve(icon.src))) fail("Manifest icon is missing: " + icon.src);
   pass("Web app manifest and icons checked");
 } catch (error) { fail("Invalid web app manifest: " + error.message); }
+
+for (const file of ["assets/app.js", "assets/public.js"]) {
+  if (!existsSync(resolve(file))) continue;
+  const temp = join(tmpdir(), "revise-aps-external-" + process.pid + "-" + file.replace(/[^a-z0-9]/gi, "-") + ".cjs");
+  writeFileSync(temp, readFileSync(resolve(file), "utf8"), "utf8");
+  const check = spawnSync(process.execPath, ["--check", temp], { encoding: "utf8" });
+  try { unlinkSync(temp); } catch {}
+  if (check.status !== 0) fail(file + " has a syntax error: " + (check.stderr || check.stdout));
+  else pass(file + " syntax checked");
+}
 
 const sw = existsSync(resolve("sw.js")) ? readFileSync(resolve("sw.js"), "utf8") : "";
 const cachedFiles = [...(sw.match(/const FILES = \[([\s\S]*?)\];/) || [])[1]?.matchAll(/["']([^"']+)["']/g) || []].map((match) => match[1]);
