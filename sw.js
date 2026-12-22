@@ -15,6 +15,8 @@ const FILES = [
   "./donnees-personnelles.html",
   "./404.html",
   "./assets/public.css",
+  "./assets/app.css",
+  "./assets/app.js",
   "./assets/public.js",
   "./assets/home-refresh.css",
   "./assets/workspace-refresh.css",
