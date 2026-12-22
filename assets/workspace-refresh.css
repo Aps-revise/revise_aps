@@ -172,3 +172,14 @@ body.aps-dashboard-mode #apsSubscriptionBlock .aps-plan-actions{margin-top:13px;
 body.aps-dashboard-mode #apsSubscriptionBlock .aps-plan-actions p{margin:0;font-size:12px;line-height:1.6}
 body.aps-dashboard-mode #apsManageBilling{margin-top:14px}
 @media(max-width:680px){body.aps-dashboard-mode .aps-billing-details{grid-template-columns:1fr}body.aps-dashboard-mode .aps-billing-details>div{grid-template-columns:1fr 1fr;align-items:center}}
+
+/* Assistance et demandes RGPD dans le tableau de bord administrateur */
+body.aps-dashboard-mode .aps-admin-requests{margin-top:22px;padding-top:18px;border-top:1px solid #294766}
+body.aps-dashboard-mode .aps-admin-requests h3{margin:18px 0 10px;color:#eaf3ff;font-size:15px}
+body.aps-dashboard-mode .aps-support-row{display:grid;gap:8px;margin:9px 0;padding:13px;border:1px solid #2a4664;border-radius:12px;background:#0e1e30;overflow-wrap:anywhere}
+body.aps-dashboard-mode .aps-support-row summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+body.aps-dashboard-mode .aps-support-row summary::-webkit-details-marker{display:none}
+body.aps-dashboard-mode .aps-support-row summary strong{color:#eaf3ff;font-size:13px}
+body.aps-dashboard-mode .aps-support-row summary span,body.aps-dashboard-mode .aps-support-row small{color:#91a7c0;font-size:11px}
+body.aps-dashboard-mode .aps-support-row p{margin:0;color:#d4e0ef;font-size:12px;line-height:1.6;white-space:pre-wrap}
+body.aps-dashboard-mode .aps-support-row .btn{width:max-content;max-width:100%;font-size:11px}
