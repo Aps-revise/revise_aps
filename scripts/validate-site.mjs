@@ -42,6 +42,13 @@ for (const file of htmlFiles) {
     if (result.status !== 0) fail(file + " inline script " + (index + 1) + " has a syntax error: " + (result.stderr || result.stdout));
   }
 
+  const stylesheets = [...html.matchAll(/<link\\b[^>]*\\brel=["']stylesheet["'][^>]*\\bhref=["']([^"']+)["']/gi)].map((match) => match[1]);
+  for (const href of stylesheets) {
+    if (/^https?:\\/\\//i.test(href) || href.startsWith("//")) continue;
+    const target = resolve(dirname(resolve(file)), href.split("?")[0]);
+    if (!existsSync(target)) fail(file + " references missing stylesheet " + href);
+  }
+
   const externalScripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map((match) => match[1]);
   for (const src of externalScripts) {
     if (/^https?:\/\//i.test(src) || src.startsWith("//")) continue;
