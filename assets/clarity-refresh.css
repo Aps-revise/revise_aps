@@ -63,3 +63,48 @@
 @media(prefers-reduced-motion:reduce){
  .public-home .pub-journey-card{transition:none!important}
 }
+
+
+/* Correction critique : le formulaire d'invitation élève ne doit jamais couper son bouton */
+body.aps-school-invite-mode .aps-overlay.open{
+  align-items:center;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+body.aps-school-invite-mode .aps-account-card{
+  height:auto!important;
+  min-height:0;
+  max-height:calc(100dvh - 24px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#6484a8 #112035;
+}
+body.aps-school-invite-mode .aps-account-content{
+  height:auto;
+  min-height:0;
+  overflow:visible!important;
+  padding-bottom:22px!important;
+}
+body.aps-school-invite-mode #apsSignupForm{
+  padding-bottom:8px;
+}
+body.aps-school-invite-mode #apsSignupForm .aps-auth-submit{
+  display:flex;
+  width:100%;
+  min-height:58px;
+  margin:12px 0 4px;
+  position:relative;
+  z-index:1;
+}
+body.aps-school-invite-mode .aps-account-card::-webkit-scrollbar{width:9px}
+body.aps-school-invite-mode .aps-account-card::-webkit-scrollbar-track{background:#112035;border-radius:10px}
+body.aps-school-invite-mode .aps-account-card::-webkit-scrollbar-thumb{background:#6484a8;border:2px solid #112035;border-radius:10px}
+@media(max-height:700px){
+  body.aps-school-invite-mode .aps-account-card{
+    max-height:calc(100dvh - 12px)!important;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+}
