@@ -96,7 +96,7 @@ if (!classPage.includes('functions.invoke("create-student-account"') || !classPa
 if (!classPage.includes("client.auth.getSession()") || !classPage.includes('window.location.replace("./");')) fail("Existing student session is not resumed by the class invitation page");
 else pass("Student invitation and existing-session flow checked");
 
-for (const file of ["assets/public.css", "assets/public.js", "assets/app.css", "assets/app.js", "favicon.svg", "manifest.webmanifest", "sw.js"]) {
+for (const file of ["assets/public.css", "assets/public.js", "assets/app.css", "assets/app.js", "assets/clarity-refresh.css", "favicon.svg", "manifest.webmanifest", "sw.js"]) {
   if (!existsSync(resolve(file))) fail("Required public asset is missing: " + file);
 }
 try {
