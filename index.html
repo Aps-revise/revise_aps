@@ -11,7 +11,7 @@
 
 
 <link rel="stylesheet" href="assets/home-refresh.css?v=20261222">
-<link rel="stylesheet" href="assets/workspace-refresh.css?v=20261222"><link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/workspace-refresh.css?v=20261222"><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/clarity-refresh.css?v=20261223">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://sujzndjgpvpplilcuhfl.supabase.co wss://sujzndjgpvpplilcuhfl.supabase.co; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
@@ -37,8 +37,8 @@
  <section class="pub-hero">
   <div>
    <div class="pub-kicker">La plateforme de préparation au TFP APS</div>
-   <h1>Réussis ton examen APS avec une préparation <em>qui fait la différence.</em></h1>
-   <p class="pub-lead">Maîtrise les notions essentielles du métier, entraîne-toi avec des QCU ciblés et identifie précisément tes points à renforcer. De tes premières révisions à l’examen blanc, avance avec une méthode claire et un suivi concret.</p>
+   <h1>Prépare le TFP APS avec un parcours <em>simple et guidé.</em></h1>
+   <p class="pub-lead">Commence par les fiches pour apprendre les notions, entraîne-toi avec des QCU (une seule bonne réponse), puis passe un examen blanc. Tes résultats t’indiquent les thèmes à retravailler.</p>
    <div class="pub-actions"><button class="pub-btn" type="button" data-aps-open-signup>Commencer ma préparation <span aria-hidden="true">→</span></button><button class="pub-btn alt" type="button" data-aps-open-login>Se connecter</button></div>
    <div class="pub-trust"><span>Parcours individuel ou école</span><span>Fiches et QCU</span><span>Suivi des résultats</span></div>
   </div>
@@ -47,6 +47,14 @@
    <div class="pub-preview-title"><small>APPRENDRE · S'ENTRAÎNER · PROGRESSER</small><h2>Un parcours à ton rythme.</h2><p>Des outils pour réviser les notions, vérifier tes acquis et identifier ce qu’il te reste à travailler.</p></div>
    <div class="pub-preview-grid"><div class="pub-preview-tile"><b>10</b><span>Questions par thème</span></div><div class="pub-preview-tile"><b>20</b><span>Questions mélangées</span></div><div class="pub-preview-tile"><b>40</b><span>Questions d’examen</span></div></div>
    <div class="pub-preview-foot">✓ Les résultats et les corrections t’aident à cibler les notions à retravailler.</div>
+  </div>
+ </section>
+ <section class="pub-section pub-journey" aria-labelledby="pubJourneyTitle">
+  <div class="pub-journey-head"><small>PAR OÙ COMMENCER ?</small><h2 id="pubJourneyTitle">Trois étapes pour organiser tes révisions.</h2><p>Tu peux avancer à ton rythme et revenir sur une matière autant de fois que nécessaire.</p></div>
+  <div class="pub-journey-grid">
+   <article class="pub-journey-card"><span>01</span><h3>Apprendre</h3><p>Lis les fiches de révision et retiens les notions essentielles, les articles et les chiffres importants.</p><strong>Fiches classées par thème</strong></article>
+   <article class="pub-journey-card"><span>02</span><h3>S’entraîner</h3><p>Réponds à des questions à choix unique. Commence par une matière ou mélange les quatre thèmes.</p><strong>10 ou 20 questions</strong></article>
+   <article class="pub-journey-card"><span>03</span><h3>Se tester</h3><p>Fais un examen blanc chronométré, puis consulte tes erreurs pour savoir quoi revoir.</p><strong>40 questions · objectif 12/20</strong></article>
   </div>
  </section>
  <section class="pub-section" id="pubPlatform">
@@ -120,7 +128,15 @@
   </aside>
   <div class="aps-app-main">
    <div id="apsLearnerApp">
-    <div class="aps-app-welcome"><span class="aps-eyebrow">TON PARCOURS APS</span><h2>Apprends, entraîne-toi, progresse.</h2><p>Choisis une méthode de révision et retrouve tes résultats au même endroit.</p></div>
+    <div class="aps-app-welcome"><span class="aps-eyebrow">TON PARCOURS APS</span><h2>Bienvenue dans ton espace de révision.</h2><p>Tout est au même endroit. Suis le parcours conseillé ci-dessous ou ouvre directement l’outil dont tu as besoin.</p></div>
+    <section class="aps-start-guide" aria-labelledby="apsStartGuideTitle">
+     <div class="aps-start-guide-head"><div><small>TON PARCOURS CONSEILLÉ</small><h3 id="apsStartGuideTitle">Tu débutes ? Suis ces trois étapes.</h3><p>Apprends d’abord, entraîne-toi ensuite, puis vérifie ton niveau avec l’examen blanc.</p></div></div>
+     <div class="aps-start-guide-grid">
+      <article class="aps-start-guide-step"><span>01 · APPRENDRE</span><h4>Lire les fiches</h4><p>Découvre les notions importantes, les textes et les repères à mémoriser.</p><button type="button" class="btn" onclick="openRevisionPage()">Ouvrir les fiches</button></article>
+      <article class="aps-start-guide-step"><span>02 · S’ENTRAÎNER</span><h4>Choisir une matière</h4><p>Réponds à 10 questions sur un thème pour vérifier ce que tu as retenu.</p><button type="button" class="btn secondary" onclick="showThemes()">Choisir un thème</button></article>
+      <article class="aps-start-guide-step"><span>03 · SE TESTER</span><h4>Faire un examen blanc</h4><p>Réponds à 40 questions, avec 40 secondes par question. L’objectif est de 12/20.</p><button type="button" class="btn secondary" onclick="startExam()">Démarrer l’examen</button></article>
+     </div>
+    </section>
     <div class="stats" aria-label="Ta progression">
   <div class="stat"><strong id="statDone">0</strong><span>Questions répondues</span></div>
   <div class="stat"><strong id="statBest">—</strong><span>Meilleur résultat sur 20</span></div>
@@ -128,21 +144,21 @@
  </div>
 
  
-<div id="training" class="section-head"><div><div class="eyebrow">Étape 1</div><h2>Entraînements et examens</h2><p>Ces trois modes servent à répondre aux QCU et à mesurer tes connaissances.</p></div></div>
+<div id="training" class="section-head"><div><div class="eyebrow">S’ENTRAÎNER · QCU</div><h2>Choisis le format de tes questions.</h2><p>QCU signifie « question à choix unique » : une seule réponse est attendue à chaque question.</p></div></div>
  <div class="modes">
-  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div><h3>Réviser par thème</h3><p>Concentre-toi sur une seule matière pour mieux comprendre les notions et progresser régulièrement.</p><div class="mode-meta">10 questions · Thème au choix</div><button class="btn" onclick="showThemes()">Voir les 4 thèmes</button></article>
-  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M4 6h5l3 6 3-6h5M4 18h5l3-6 3 6h5"/><path d="m17 3 3 3-3 3M17 15l3 3-3 3"/></svg></div><h3>Entraînement aléatoire</h3><p>Mélange les sujets pour vérifier ce que tu as retenu sur l’ensemble de la banque.</p><div class="mode-meta">20 questions · Ordre aléatoire</div><button class="btn" onclick="startRandom()">Lancer l’entraînement</button></article>
-  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M7 3.5h8l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M15 3.5v5h4M8.5 13h7M8.5 16.5h7M8.5 9.5h2"/></svg></div><h3>Examen blanc</h3><p>Entraîne-toi avec une série plus longue. Le résultat est calculé sur 20 comme repère.</p><div class="mode-meta">40 questions · Réussite à partir de 12/20</div><button class="btn" onclick="startExam()">Démarrer l’examen blanc</button></article>
+  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div><h3>S’entraîner sur un thème</h3><p>Travaille une matière à la fois et repère les notions que tu dois encore apprendre.</p><div class="mode-meta">10 questions · 1 thème au choix</div><button class="btn" onclick="showThemes()">Choisir un thème</button></article>
+  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M4 6h5l3 6 3-6h5M4 18h5l3-6 3 6h5"/><path d="m17 3 3 3-3 3M17 15l3 3-3 3"/></svg></div><h3>S’entraîner sur plusieurs thèmes</h3><p>Mélange les quatre matières pour vérifier tes connaissances sur l’ensemble du programme.</p><div class="mode-meta">20 questions · Thèmes mélangés</div><button class="btn" onclick="startRandom()">Lancer 20 questions</button></article>
+  <article class="card mode-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M7 3.5h8l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M15 3.5v5h4M8.5 13h7M8.5 16.5h7M8.5 9.5h2"/></svg></div><h3>Passer un examen blanc</h3><p>Place-toi en conditions d’évaluation. Chaque question est chronométrée et ton résultat est calculé sur 20.</p><div class="mode-meta">40 questions · 40 s par question · objectif 12/20</div><button class="btn" onclick="startExam()">Démarrer l’examen blanc</button></article>
  </div>
 
- <div class="section-head" style="margin-top:34px"><div><div class="eyebrow">Révision · cours</div><h2>Apprendre les connaissances</h2><p>Cette partie est différente des QCU : lis les fiches, mémorise les notions et les liens entre les questions récurrentes.</p></div></div>
+ <div class="section-head" style="margin-top:34px"><div><div class="eyebrow">APPRENDRE · FICHES DE COURS</div><h2>Commence par les connaissances essentielles.</h2><p>Les fiches servent à apprendre. Les QCU servent ensuite à vérifier ce que tu as retenu. Choisis une matière et avance à ton rythme.</p></div></div>
  <article class="card revision-feature-card">
   <div class="revision-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 10.5h8M8 14h5"/></svg></div>
-  <div class="revision-feature-copy"><div class="eyebrow">Espace de connaissances</div><h3>Fiches de révision APS</h3><p>Cours synthétique, articles importants, chiffres à retenir, notions expliquées et rapprochements entre les questions qui se répètent.</p></div>
+  <div class="revision-feature-copy"><div class="eyebrow">ÉTAPE APPRENTISSAGE</div><h3>Fiches de révision APS</h3><p>Lis les résumés par thème, retiens les articles et les chiffres clés, puis passe aux QCU pour vérifier tes acquis.</p></div>
   <button class="btn revision-feature-action" onclick="openRevisionPage()">Ouvrir les fiches</button>
  </article>
  <div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-  <div><div class="eyebrow">Pour apprendre de tes erreurs</div><h3 style="margin:5px 0">Corrigé complet des 130 questions</h3><p style="margin:0;color:var(--muted);font-size:13px">Recherche une question, choisis une matière et consulte la réponse attendue avec une explication.</p></div>
+  <div><div class="eyebrow">Pour apprendre de tes erreurs</div><h3 style="margin:5px 0">Comprendre les réponses et mes erreurs</h3><p style="margin:0;color:var(--muted);font-size:13px">Recherche une question, filtre par matière et lis l’explication de la réponse affichée dans le document source.</p></div>
   <button class="btn" onclick="openCorrections('all')">Consulter les corrigés</button>
  </div>
 
@@ -164,11 +180,12 @@
  
    </div>
    <div id="apsSchoolApp" hidden>
-    <div class="aps-app-welcome"><span class="aps-eyebrow">ESPACE ÉTABLISSEMENT</span><h2 id="apsSchoolHeading">Pilotage de ton centre</h2><p>Gère les accès, les élèves, les formateurs et le suivi pédagogique depuis cet espace.</p></div>
+    <div class="aps-app-welcome"><span class="aps-eyebrow">ESPACE ÉTABLISSEMENT</span><h2 id="apsSchoolHeading">Pilotage de ton centre</h2><p>Gère les accès des élèves, invite tes formateurs et consulte la progression des apprenants.</p></div>
+    <div class="aps-school-start-guide"><h3>Pour commencer avec ton établissement</h3><p><strong>1.</strong> Génère un code de classe dans « Gérer les accès ». <strong>2.</strong> Copie le lien d’invitation et transmets-le à tes élèves. <strong>3.</strong> Consulte leurs résultats dans le tableau de bord lorsqu’ils auront réalisé des entraînements.</p></div>
     <div class="aps-school-grid">
-     <article class="aps-school-card"><span class="aps-school-icon">01</span><h3>Élèves et résultats</h3><p>Consulte les résultats, les niveaux estimés et l'activité des apprenants.</p><button type="button" class="btn" id="apsSchoolDashboard">Ouvrir le tableau de bord</button></article>
-     <article class="aps-school-card"><span class="aps-school-icon">02</span><h3>Codes et invitations</h3><p>Crée un code d'accès pour tes élèves et invite les membres de ton équipe.</p><button type="button" class="btn" id="apsSchoolManage">Gérer les accès</button></article>
-     <article class="aps-school-card"><span class="aps-school-icon">03</span><h3>Établissement</h3><p>Retrouve les informations de ton centre et les outils de gestion de ton établissement.</p><button type="button" class="btn secondary" id="apsSchoolBilling">Voir mon établissement</button></article>
+     <article class="aps-school-card"><span class="aps-school-icon">01</span><h3>Suivre les résultats</h3><p>Consulte les résultats des examens blancs et l’activité des élèves rattachés à ton centre.</p><button type="button" class="btn" id="apsSchoolDashboard">Consulter les résultats</button></article>
+     <article class="aps-school-card"><span class="aps-school-icon">02</span><h3>Inviter les élèves et formateurs</h3><p>Crée un lien de classe à transmettre aux élèves ou invite un formateur par e-mail.</p><button type="button" class="btn" id="apsSchoolManage">Gérer les invitations</button></article>
+     <article class="aps-school-card"><span class="aps-school-icon">03</span><h3>Mon compte école</h3><p>Vérifie les informations du compte et les espaces associés à ton établissement.</p><button type="button" class="btn secondary" id="apsSchoolBilling">Voir mon compte</button></article>
     </div>
     <div id="apsSchoolAdminMount" class="aps-school-admin"></div>
    </div>
@@ -214,6 +231,7 @@
    <div><div class="visual-kicker">Repère visuel de la formation</div><strong id="topicTitle">Cadre juridique et réglementation</strong><p id="topicHint">Observe les notions et le contexte de la question. L’image sert de repère visuel, pas de consigne opérationnelle.</p></div>
   </div>
   <div class="quiztop"><span id="modeLabel">Entraînement</span><span id="counter">Question 1/10</span></div>
+  <div class="aps-quiz-help"><b>Comment répondre ?</b> Sélectionne une seule proposition, puis valide pour continuer. En examen blanc, tu disposes de 40 secondes par question.</div>
   <div id="examTimer" class="exam-timer hidden" aria-live="off"><div class="exam-timer-label"><span>Temps restant</span><strong id="examTimerText">40 s</strong></div><div class="exam-timer-track"><div id="examTimerFill" class="exam-timer-fill"></div></div></div>
   <div class="progress"><div id="bar"></div></div>
   <p class="eyebrow" id="themeLabel"></p><h2 class="qtitle" id="question"></h2>
@@ -275,7 +293,7 @@
      </form>
      <div class="aps-student-login-cta"><p>Élève d'un centre de formation ?</p><button type="button" id="apsStudentAccessFromLogin">Accéder à mon espace élève <span>→</span></button></div>
      <form id="apsStudentLoginForm" class="aps-form" hidden>
-      <div class="aps-auth-page-heading"><span class="aps-auth-page-step">ACCÈS ÉLÈVE</span><h3>Retrouver mon compte école</h3><p>Renseigne ton prénom, ton nom et le code fourni par ton école pour retrouver ton compte et ta progression.</p></div>
+      <div class="aps-auth-page-heading"><span class="aps-auth-page-step">ACCÈS ÉLÈVE</span><h3>Retrouver mon compte école</h3><p>Tu as reçu un code de ton centre ? Renseigne ton prénom, ton nom et ce code pour retrouver ton espace élève et ta progression.</p></div>
       <label for="apsStudentLoginFirst">Prénom</label><input id="apsStudentLoginFirst" required maxlength="60" autocomplete="given-name" placeholder="Ton prénom">
       <label for="apsStudentLoginLast">Nom</label><input id="apsStudentLoginLast" required maxlength="60" autocomplete="family-name" placeholder="Ton nom">
       <label for="apsStudentLoginCode">Code de ton école</label><input id="apsStudentLoginCode" required minlength="6" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code fourni par ton école">
@@ -287,9 +305,9 @@
      <div id="apsSignupChoiceView" class="aps-auth-page">
      <div class="aps-auth-page-heading"><span class="aps-auth-page-step">ÉTAPE 1 · CHOISIR UN PARCOURS</span><h3>Comment souhaites-tu utiliser Révise APS ?</h3><p>Choisis l'option qui te correspond. Nous t'ouvrirons ensuite le formulaire adapté.</p></div>
      <div class="aps-account-choice-grid aps-signup-choice-grid" id="apsSignupAccountChoices" role="group" aria-label="Choisir le type de compte">
-      <button type="button" class="aps-account-choice" data-aps-signup-type="individual"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Créer un compte perso</strong><small>Un espace personnel pour réviser en autonomie. Aucun code d'école nécessaire.</small></span><span class="aps-choice-check">→</span></button>
-      <button type="button" class="aps-account-choice" data-aps-signup-type="training_center"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Créer un compte pour une école</strong><small>Un espace entreprise pour gérer l'établissement, les formateurs et les élèves.</small></span><span class="aps-choice-check">→</span></button>
-      <button type="button" class="aps-account-choice" data-aps-signup-type="student"><span class="aps-choice-number">03</span><span class="aps-choice-copy"><strong>Rejoindre une école</strong><small>Tu as reçu un code de ton école ? Saisis-le pour rejoindre sa classe.</small></span><span class="aps-choice-check">→</span></button>
+      <button type="button" class="aps-account-choice" data-aps-signup-type="individual"><span class="aps-choice-number">01</span><span class="aps-choice-copy"><strong>Je prépare l’APS seul</strong><small>Crée ton espace personnel pour lire les fiches, faire les QCU et suivre tes résultats. Aucun code d’école nécessaire.</small></span><span class="aps-choice-check">→</span></button>
+      <button type="button" class="aps-account-choice" data-aps-signup-type="training_center"><span class="aps-choice-number">02</span><span class="aps-choice-copy"><strong>Je représente un centre de formation</strong><small>Crée un espace établissement pour inviter les élèves et les formateurs et consulter les résultats.</small></span><span class="aps-choice-check">→</span></button>
+      <button type="button" class="aps-account-choice" data-aps-signup-type="student"><span class="aps-choice-number">03</span><span class="aps-choice-copy"><strong>Je suis élève et j’ai reçu un code</strong><small>Utilise le lien ou le code transmis par ton formateur pour créer ou retrouver ton espace élève.</small></span><span class="aps-choice-check">→</span></button>
      </div>
      <div class="aps-auth-switch">Tu as déjà un compte ? <button type="button" id="apsShowLoginInline">Se connecter</button></div>
     </div>
@@ -304,7 +322,7 @@
       <option value="individual">Compte personnel</option><option value="training_center">Compte école</option><option value="student">Élève</option>
      </select>
      <div id="apsInviteNotice" class="aps-invite-notice" hidden>
-      <div class="aps-invite-badge">ACCÈS ÉLÈVE · FGF FORMATIONS</div>
+      <div class="aps-invite-badge">ACCÈS ÉLÈVE · INVITATION ÉTABLISSEMENT</div>
       <h4>Ton établissement t’a transmis un accès à Révise APS.</h4>
       <p>Utilise ce lien pour créer ou retrouver ton accès. Aucun paiement ne t’est demandé dans ce parcours élève.</p>
       <ol><li>Écris ton prénom.</li><li>Écris ton nom de famille.</li><li>Appuie sur le bouton bleu.</li></ol>
@@ -368,7 +386,7 @@
      </div>
     </div>
     <div class="aps-block" id="apsSubscriptionBlock"><div class="aps-account-section-head"><div><h3>Mon accès</h3><p>Consulte les informations relatives à l’accès de ton espace.</p></div><span class="aps-section-tag">ACCÈS APS</span></div><div id="apsSubscriptionInfo" class="aps-muted">Chargement des informations de ton accès…</div><div id="apsBillingDetails" class="aps-billing-details" hidden></div><div class="aps-plan-actions" hidden></div><button type="button" class="btn btn-secondary" id="apsManageBilling" hidden>Gérer mon accès</button></div>
-    <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
+    <div class="aps-block" id="apsAdminBlock" hidden><div class="aps-account-section-head"><div><h3>Administration</h3><p>Gestion des élèves et des accès.</p></div><span class="aps-section-tag">ADMIN</span></div><div id="apsAdminTools"></div><div id="apsClassInviteResult" class="aps-class-invite-result" hidden></div><button type="button" class="btn" id="apsOpenDashboard">Ouvrir le tableau de bord</button><div id="apsAdminDashboard" hidden></div></div>
     <div class="aps-account-footer"><button type="button" class="btn btn-secondary" id="apsSignOut">Se déconnecter</button><button type="button" class="btn" id="apsAccountDone">Fermer mon espace</button></div>
    </div>
    <div class="aps-account-legal"><span>Authentification assurée par Supabase</span><span><a href="mentions-legales.html" target="_blank" rel="noopener noreferrer">Mentions légales</a> · <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">Confidentialité</a></span></div>
@@ -404,7 +422,7 @@
   el("apsSignupFormDescription").textContent="Ton centre t’a transmis un accès élève à Révise APS. Complète les informations demandées pour rejoindre ton espace.";
   el("apsSignupButtonText").textContent="Créer mon accès élève";
   el("apsSignupTypeHint").hidden=true;
-  el("apsAccountTitle").textContent="Bienvenue dans ta classe FGF FORMATIONS";
+  el("apsAccountTitle").textContent="Bienvenue dans ton espace élève";
   el("apsAuthSubtitle").textContent="Ton accès est rattaché à l’établissement qui t’a invité.";
   el("apsSignupBack").hidden=true;
  }
