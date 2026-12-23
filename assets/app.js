@@ -96,7 +96,7 @@ function renderQuestion(resetTimer=true){
   $("explainBox").classList.toggle("instant-wrong",!ok);
   $("explainText").textContent=(ok?"Bonne réponse ! ":"Ce n’est pas la bonne réponse. La bonne réponse est : "+q.opts[q.correct]+". ")+(explanationFor(q)||"");
   $("quizNote").textContent=ok?"Bien joué. Passe à la question suivante.":"Regarde la correction, puis passe à la question suivante.";
- }else{$("quizNote").textContent="Choisis une seule réponse. La correction complète s’affichera à la fin de la série.";}
+ }else{$("quizNote").textContent=lastConfig?.type==="exam"?"Examen blanc : tu disposes de 40 secondes par question. Si le temps s’écoule, la question est automatiquement passée. La correction détaillée apparaît à la fin.":"Une seule réponse est attendue. Valide ton choix pour continuer ; la correction détaillée apparaît à la fin de la série.";}
  if(resetTimer)startExamTimer();
 }
 function choose(i){
@@ -572,8 +572,27 @@ function apsStartCheckout(){apsToast("Les achats ne sont pas ouverts sur la plat
 async function apsManageBilling(){apsToast("La gestion des abonnements n’est pas ouverte sur la plateforme.");}
 async function apsInvitePlatformAdmin(ev){ev.preventDefault();try{const email=apsEl("apsPlatformInviteEmail").value.trim();await apsInvoke("invite-platform-admin",{email});apsEl("apsPlatformInviteEmail").value="";apsToast("Invitation administrateur envoyée.");}catch(e){apsToast("Invitation impossible : "+e.message);}}
 async function apsInviteCenterMember(ev){ev.preventDefault();try{const org=apsCurrentOrg();const email=apsEl("apsCenterInviteEmail").value.trim(),role=apsEl("apsCenterInviteRole").value;await apsInvoke("invite-member",{organization_id:org.id,email,role});apsEl("apsCenterInviteEmail").value="";apsToast("Invitation envoyée.");}catch(e){apsToast("Invitation impossible : "+e.message);}}
-async function apsCreateClassCode(){try{const org=apsCurrentOrg();const data=await apsInvoke("create-class-code",{organization_id:org.id});apsToast("Code de classe : "+data.code+" — copie-le maintenant, il ne sera affiché qu'une fois.");}
- catch(e){apsToast("Impossible de créer le code : "+e.message);}}
+async function apsCreateClassCode(){
+ try{
+  const org=apsCurrentOrg();
+  const data=await apsInvoke("create-class-code",{organization_id:org.id});
+  const code=String(data?.code||"").trim().toUpperCase();
+  if(!code)throw new Error("Le serveur n’a pas renvoyé de code.");
+  const inviteLink=new URL("./?inscription=eleve&code="+encodeURIComponent(code),location.href).href;
+  const result=apsEl("apsClassInviteResult");
+  if(!result)throw new Error("La zone d’invitation est introuvable.");
+  result.hidden=false;
+  result.innerHTML=`<h4>Le lien d’invitation de ta classe est prêt</h4>
+   <p>Envoie ce lien à tes élèves. Il ouvre directement le formulaire d’accès élève : ils n’auront qu’à renseigner leur prénom et leur nom.</p>
+   <div class="aps-class-invite-link-row"><input id="apsClassInviteLink" type="text" readonly aria-label="Lien d’invitation à partager" value="${apsEsc(inviteLink)}"><button type="button" class="btn" id="apsCopyClassInviteLink">Copier le lien</button></div>
+   <small>Garde ce lien pour les élèves de cette classe. Le code est intégré au lien.</small>`;
+  apsEl("apsCopyClassInviteLink").addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(inviteLink);apsToast("Lien d’invitation copié. Tu peux le coller dans WhatsApp ou ton groupe de classe.");}
+   catch(e){const input=apsEl("apsClassInviteLink");input.focus();input.select();const copied=document.execCommand("copy");apsToast(copied?"Lien copié.":"Le lien est sélectionné : copie-le manuellement.");}
+  });
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }catch(e){apsToast("Impossible de créer le lien d’invitation : "+e.message);}
+}
 async function apsOpenAdminDashboard(){
  const box=apsEl("apsAdminDashboard");box.hidden=false;box.innerHTML='<p class="aps-muted">Chargement du tableau de bord…</p>';
  try{
@@ -765,7 +784,7 @@ const apsIsSchoolInviteLink=apsInviteParams.get("inscription")==="eleve"&&!!apsI
  apsEl("apsSignupFormDescription").textContent="Ton centre t’a transmis un accès élève à Révise APS. Complète les informations demandées pour rejoindre ton espace.";
  apsEl("apsSignupButtonText").textContent="Créer mon accès élève";
  apsEl("apsSignupTypeHint").hidden=true;
- apsEl("apsAccountTitle").textContent="Bienvenue dans ta classe FGF FORMATIONS";
+ apsEl("apsAccountTitle").textContent="Bienvenue dans ton espace élève";
  apsEl("apsAuthSubtitle").textContent="Ton accès est rattaché à l’établissement qui t’a invité.";
  const back=apsEl("apsSignupBack");
  if(back)back.hidden=true;
