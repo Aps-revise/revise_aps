@@ -512,7 +512,7 @@ body.aps-school-invite-mode .aps-account-card::-webkit-scrollbar-thumb{backgroun
   #home .pub-journey-card,#home .pub-card,#home .pub-method{min-height:0}
   #home .pub-section{padding:48px 0}
   #home .pub-school-panel{padding:22px}
-  #apsAppShell .aps-app-shell{padding-inline:14px}
+  #apsAppShell.aps-app-shell{padding-inline:14px}
   #apsAppShell .aps-app-top{padding:23px;min-height:0}
   #apsAppShell .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   #apsAppShell .stat{padding:13px 10px}
