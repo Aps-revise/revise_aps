@@ -414,3 +414,51 @@ body:not([data-theme="dark"]) .aps-account-head :is(h1,h2,p),
 body:not([data-theme="dark"]) .aps-account-content :is(label,.aps-form label){
   opacity:1!important;
 }
+
+
+/* Contrast fix v2 — login and offer cards on light-only mobile UI */
+body:not([data-theme="dark"]) #apsAccountOverlay .aps-auth-page-heading{
+ background:linear-gradient(145deg,#123456,#1b4770)!important;color:#fff!important;
+ border:1px solid rgba(112,164,220,.35)!important;border-radius:20px!important;
+ box-shadow:0 12px 30px rgba(16,43,73,.16),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+body:not([data-theme="dark"]) #apsAccountOverlay .aps-auth-page-heading :is(h1,h2,h3,h4){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;text-shadow:none!important;
+}
+body:not([data-theme="dark"]) #apsAccountOverlay .aps-auth-page-heading p{
+ color:#e0ebf8!important;-webkit-text-fill-color:#e0ebf8!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) #apsAccountOverlay .aps-auth-page-heading :is(span,.aps-auth-page-step){
+ color:#b8d7ff!important;-webkit-text-fill-color:#b8d7ff!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) #apsAccountOverlay .aps-account-content :is(a,.aps-auth-link){
+ color:#075fc4!important;-webkit-text-fill-color:#075fc4!important;opacity:1!important;font-weight:700!important;
+}
+@media(max-width:700px){
+ body:not([data-theme="dark"]) #home .pub-offer-card,
+ body:not([data-theme="dark"]) #home .pub-offer-featured{
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,246,255,.94))!important;
+  color:#1d2939!important;border:1px solid rgba(120,151,190,.25)!important;
+  box-shadow:0 12px 30px rgba(31,65,112,.09),inset 0 1px 0 #fff!important;
+ }
+ body:not([data-theme="dark"]) #home .pub-offer-card :is(h1,h2,h3,h4,strong,b,.pub-offer-price){
+  color:#17263a!important;-webkit-text-fill-color:#17263a!important;opacity:1!important;
+ }
+ body:not([data-theme="dark"]) #home .pub-offer-card :is(p,li,.pub-offer-price span,.pub-offer-description){
+  color:#566477!important;-webkit-text-fill-color:#566477!important;opacity:1!important;
+ }
+ body:not([data-theme="dark"]) #home .pub-offer-card .pub-offer-audience{
+  color:#1764b0!important;-webkit-text-fill-color:#1764b0!important;
+ }
+ body:not([data-theme="dark"]) #home .pub-offer-card .pub-offer-tag{
+  color:#245b91!important;background:#eaf3ff!important;border-color:#d6e7fb!important;
+ }
+ body:not([data-theme="dark"]) #home .pub-offer-card .pub-btn,
+ body:not([data-theme="dark"]) #home .pub-offer-card a.pub-btn{
+  background:#0878ed!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#0878ed!important;
+ }
+ body:not([data-theme="dark"]) #home .pub-offer-card .pub-btn.alt,
+ body:not([data-theme="dark"]) #home .pub-offer-card a.pub-btn.alt{
+  background:#eaf3ff!important;color:#075fc4!important;-webkit-text-fill-color:#075fc4!important;border-color:#cbdcf8!important;
+ }
+}
