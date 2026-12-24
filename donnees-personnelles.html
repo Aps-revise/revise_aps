@@ -10,5 +10,5 @@ document.getElementById("exportBtn").addEventListener("click",async e=>{const b=
 document.getElementById("accessBtn").addEventListener("click",async()=>{const details=prompt("Précise les données concernées et ta demande :");if(details===null)return;try{const r=await invoke({action:"privacy_request",request_type:"access",details});show("Demande enregistrée. Référence : "+r.request.id,true);}catch(err){show(err.message||"Impossible d’enregistrer la demande.",false);}});
 document.getElementById("deleteBtn").addEventListener("click",async()=>{const confirmText=prompt("Pour confirmer ta demande, écris SUPPRIMER. Aucun compte ne sera effacé automatiquement à cette étape.");if(confirmText!=="SUPPRIMER")return;const details=prompt("Si tu le souhaites, précise les informations utiles à ta demande :")??"";try{const r=await invoke({action:"privacy_request",request_type:"deletion",details});show("Demande de suppression enregistrée. Référence : "+r.request.id+". Le compte reste actif jusqu’au traitement et à la confirmation de la demande.",true);}catch(err){show(err.message||"Impossible d’enregistrer la demande.",false);}});
 });})();
-</script><script src="assets/theme.js?v=20261224b" defer></script>
+</script><script src="assets/theme.js?v=20261224c" defer></script>
 </body></html>
