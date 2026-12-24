@@ -200,3 +200,60 @@ body[data-theme=dark] .site-footer{background:#191d24!important;color:#b1bac9!im
 body[data-theme=dark] .site-footer p,body[data-theme=dark] .site-footer a{color:#b1bac9!important}
 body[data-theme=dark] .footer-bottom{color:#8994a5!important;border-color:#414957!important}
 body[data-theme=dark] .aps-theme-toggle{background:#343b47!important;color:#f2f4f8!important;border-color:#4b5668!important}
+
+
+/* ACCESSIBILITE / CONTRASTE — correctifs transversaux clair + nuit */
+:root{
+  --p-hover-shadow:0 10px 26px rgba(24,42,72,.10);
+}
+body:not([data-theme="dark"]) :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile,.answer,.attempt-option){
+  color:var(--p-text)!important;
+}
+body:not([data-theme="dark"]) :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile){
+  background:#fff!important;border-color:var(--p-line)!important;
+}
+body:not([data-theme="dark"]) :is(.aps-start-guide,.aps-school-start-guide,.aps-school-card,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-auth-visual,.aps-app-top){
+  background:#f7f9fd!important;
+}
+body:not([data-theme="dark"]) :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile) :is(h1,h2,h3,h4,h5,h6,strong,b,summary){
+  color:var(--p-text)!important;
+}
+body:not([data-theme="dark"]) :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile) :is(p,li,small,.muted,.sub,.description,.help-text,.hint,.meta){
+  color:var(--p-muted)!important;
+}
+
+/* Mode nuit : textes lisibles même dans les composants hérités des anciennes feuilles */
+body[data-theme="dark"] :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile){
+  background:var(--p-card)!important;color:var(--p-text)!important;border-color:var(--p-line)!important;
+}
+body[data-theme="dark"] :is(.aps-start-guide,.aps-school-start-guide,.aps-school-card,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-auth-visual,.aps-app-top){
+  background:#303846!important;
+}
+body[data-theme="dark"] :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile) :is(h1,h2,h3,h4,h5,h6,strong,b,summary,label){
+  color:var(--p-text)!important;
+}
+body[data-theme="dark"] :is(.aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,.aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,.aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,.aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,.aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,.revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,.feature-card,.step-card,.feature,.section-card,.panel,.card,.stat,.plan,.tile) :is(p,li,small,.muted,.sub,.description,.help-text,.hint,.meta){
+  color:var(--p-muted)!important;
+}
+
+/* Hover : ne jamais transformer les cartes en aplats noirs, dans aucun thème */
+body :is(.card,.stat,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,.mode-card,.theme-choice-card,.revision-card,.aps-block,.aps-org-card,.aps-school-card,.aps-start-guide-step,.pub-card,.pub-method,.pub-plan,.pub-journey-card,.pub-step,.pub-preview,.pub-faq details):hover{
+  color:inherit!important;
+  box-shadow:var(--p-hover-shadow)!important;
+}
+body:not([data-theme="dark"]) :is(.card,.stat,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,.mode-card,.theme-choice-card,.revision-card,.aps-block,.aps-org-card,.aps-school-card,.aps-start-guide-step,.pub-card,.pub-method,.pub-plan,.pub-journey-card,.pub-step,.pub-preview,.pub-faq details):hover{
+  background:#fff!important;color:var(--p-text)!important;border-color:#b9cbed!important;
+}
+body[data-theme="dark"] :is(.card,.stat,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,.mode-card,.theme-choice-card,.revision-card,.aps-block,.aps-org-card,.aps-school-card,.aps-start-guide-step,.pub-card,.pub-method,.pub-plan,.pub-journey-card,.pub-step,.pub-preview,.pub-faq details):hover{
+  background:var(--p-card)!important;color:var(--p-text)!important;border-color:#60718b!important;
+}
+body :is(.card,.stat,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,.mode-card,.theme-choice-card,.revision-card,.aps-block,.aps-org-card,.aps-school-card,.aps-start-guide-step,.pub-card,.pub-method,.pub-plan,.pub-journey-card,.pub-step,.pub-preview,.pub-faq details):hover :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,li){
+  color:inherit;
+}
+body :is(button,a,.btn,.pub-btn,.site-btn,.aps-app-nav,.revision-tab,.answer,.attempt-option):focus-visible{
+  outline:3px solid rgba(59,130,246,.48)!important;outline-offset:2px!important;
+}
+body[data-theme="dark"] .aps-app-nav:hover{background:#37465f!important;color:#dce7ff!important}
+body[data-theme="dark"] .nav-link:hover,body[data-theme="dark"] .site-links a:hover{background:#343e4d!important;color:#fff!important}
+body[data-theme="dark"] .site-footer a{color:#b9d0ff!important}
+body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#9ba8ba!important}
