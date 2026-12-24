@@ -697,3 +697,51 @@ body:not([data-theme="dark"]) .attempt-explanation p{color:#334a66!important}
 .aps-theme-dialog .aps-theme-modal-panel,.aps-theme-dialog .aps-theme-modal-card{background:linear-gradient(145deg,#142a43,#0c1929)!important}
 .aps-theme-dialog .aps-theme-modal-card :is(h1,h2,h3,h4,strong,b,span){color:#f5f8ff!important;-webkit-text-fill-color:#f5f8ff!important;opacity:1!important}
 .aps-theme-dialog .aps-theme-modal-card :is(p,small,.aps-theme-card-description){color:#c1d0e2!important;-webkit-text-fill-color:#c1d0e2!important;opacity:1!important}
+
+
+/* Politique visuelle globale : thème clair uniquement, sans changement de teinte au survol */
+html,html body,body[data-theme="dark"]{
+ background:#f4f6fa!important;color:#1d2939!important;
+}
+body[data-theme="dark"]{
+ --apple-bg:#f4f6fa!important;--apple-surface:rgba(255,255,255,.92)!important;
+ --apple-text:#1d2939!important;--apple-muted:#58677a!important;
+ --apple-line:rgba(60,80,110,.16)!important;
+}
+body[data-theme="dark"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span,a){
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}
+body :is(.feature-card,.step-card,.plan,.faq-item,.pub-journey-card,.pub-card,.pub-method,.pub-step,.pub-plan,.pub-preview,.pub-preview-tile,.pub-offer-card,.pub-faq details,.aps-start-guide-step,.aps-app-welcome,.aps-school-card,.aps-org-card,.aps-block,.aps-account-action,.aps-plan-card,.card,.panel,.stat,.tile,.mode-card,.revision-card,.history-card,.guide-step,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item),
+body :is(.feature-card,.step-card,.plan,.faq-item,.pub-journey-card,.pub-card,.pub-method,.pub-step,.pub-plan,.pub-preview,.pub-preview-tile,.pub-offer-card,.pub-faq details,.aps-start-guide-step,.aps-app-welcome,.aps-school-card,.aps-org-card,.aps-block,.aps-account-action,.aps-plan-card,.card,.panel,.stat,.tile,.mode-card,.revision-card,.history-card,.guide-step,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item):hover{
+ background:#fff!important;color:#1d2939!important;
+ border-color:#dce5f0!important;
+ box-shadow:0 8px 26px rgba(31,65,112,.06)!important;
+ transform:none!important;filter:none!important;
+}
+body :is(.feature-card,.step-card,.plan,.faq-item,.pub-journey-card,.pub-card,.pub-method,.pub-step,.pub-plan,.pub-preview,.pub-preview-tile,.pub-offer-card,.pub-faq details,.aps-start-guide-step,.aps-app-welcome,.aps-school-card,.aps-org-card,.aps-block,.aps-account-action,.aps-plan-card,.card,.panel,.stat,.tile,.mode-card,.revision-card,.history-card,.guide-step,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item):hover :is(h1,h2,h3,h4,h5,h6,strong,b,summary,th,p,li,small,span,label){
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}
+body :is(.feature-card,.step-card,.plan,.faq-item,.pub-journey-card,.pub-card,.pub-method,.pub-step,.pub-plan,.pub-preview,.pub-preview-tile,.pub-offer-card,.pub-faq details,.aps-start-guide-step,.aps-app-welcome,.aps-school-card,.aps-org-card,.aps-block,.aps-account-action,.aps-plan-card,.card,.panel,.stat,.tile,.mode-card,.revision-card,.history-card,.guide-step,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item) :is(h1,h2,h3,h4,h5,h6,strong,b,summary,th){color:#17263a!important;-webkit-text-fill-color:#17263a!important}
+body :is(.feature-card,.step-card,.plan,.faq-item,.pub-journey-card,.pub-card,.pub-method,.pub-step,.pub-plan,.pub-preview,.pub-preview-tile,.pub-offer-card,.pub-faq details,.aps-start-guide-step,.aps-app-welcome,.aps-school-card,.aps-org-card,.aps-block,.aps-account-action,.aps-plan-card,.card,.panel,.stat,.tile,.mode-card,.revision-card,.history-card,.guide-step,.quizbox,.resultbox,.question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,.correction-item) :is(p,li,small,span,label){color:#58677a!important;-webkit-text-fill-color:#58677a!important}
+
+/* Les repères d'étape restent sur une seule ligne et bien lisibles */
+.step-card>small,.step-card small,.aps-start-guide-step>span{
+ display:inline-flex!important;align-items:center!important;width:max-content!important;
+ max-width:100%!important;white-space:nowrap!important;word-break:normal!important;
+ padding:6px 10px!important;border-radius:999px!important;
+ background:#eaf2ff!important;color:#245b91!important;
+}
+
+/* Contraste des actions principales et secondaires sur l'accueil */
+#home .hero-actions .site-btn.light,#home .hero-actions .site-btn.light:hover{
+ background:#e9edf4!important;color:#26364b!important;-webkit-text-fill-color:#26364b!important;
+ border:1px solid #d6deea!important;box-shadow:none!important;transform:none!important;
+}
+#home .trust-line,#home .trust-line span{color:#58677a!important;-webkit-text-fill-color:#58677a!important}
+#home .trust-line span:before{color:#20a47c!important;-webkit-text-fill-color:#20a47c!important}
+
+/* Aucun assombrissement des cartes au survol, même via les anciennes feuilles de style */
+#home .pub-journey-card:hover,#home .pub-card:hover,#home .pub-method:hover,#home .pub-step:hover,#home .pub-plan:hover,#home .pub-preview-tile:hover,#home .pub-offer-card:hover{
+ background:#fff!important;color:#1d2939!important;border-color:#dce5f0!important;
+ box-shadow:0 8px 26px rgba(31,65,112,.06)!important;transform:none!important;
+}
