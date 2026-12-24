@@ -1449,3 +1449,45 @@ input:focus,select:focus,textarea:focus{border-color:#6395ff!important;box-shado
 #home .pub-offer-note strong{color:#e6fff4!important}
 @media(max-width:900px){#home .pub-offer-grid{grid-template-columns:1fr 1fr!important}#home .pub-offer-card:last-child{grid-column:1/-1}}
 @media(max-width:650px){#home .pub-offer-grid{grid-template-columns:1fr!important}#home .pub-offer-card:last-child{grid-column:auto}#home .pub-offer-card{padding:21px!important}#home .pub-offer-description{min-height:0!important}#home .pub-offer-price{font-size:25px!important}}
+
+
+/* Animations légères — accueil Révise APS */
+@keyframes apsHeroEnter{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes apsSoftFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@keyframes apsGlowPulse{
+  0%,100%{box-shadow:0 16px 38px rgba(0,0,0,.18)}
+  50%{box-shadow:0 20px 46px rgba(57,120,246,.17)}
+}
+#home .pub-hero>div:first-child{animation:apsHeroEnter .75s cubic-bezier(.2,.7,.2,1) both}
+#home .pub-preview{animation:apsHeroEnter .85s .12s cubic-bezier(.2,.7,.2,1) both}
+#home .pub-kicker{animation:apsHeroEnter .6s .08s both}
+#home .pub-preview-tile{transition:transform .22s ease,border-color .22s ease,background .22s ease}
+#home .pub-preview-tile:hover{transform:translateY(-4px);border-color:rgba(139,187,255,.5)!important;background:#3a4657!important}
+#home .pub-offer-icon{transition:transform .25s ease,box-shadow .25s ease}
+#home .pub-offer-card:hover .pub-offer-icon{transform:rotate(-7deg) scale(1.08);box-shadow:0 7px 20px rgba(57,120,246,.2)}
+#home .pub-offer-featured{animation:apsGlowPulse 4.5s ease-in-out infinite}
+#home .pub-btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important}
+#home .pub-btn:hover{transform:translateY(-2px)!important;box-shadow:0 9px 24px rgba(57,120,246,.22)!important}
+#home .pub-journey-card,#home .pub-card,#home .pub-method,#home .pub-step,#home .pub-plan,#home .pub-faq details{
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease!important;
+}
+#home .pub-journey-card:hover,#home .pub-card:hover,#home .pub-method:hover,#home .pub-step:hover,#home .pub-plan:hover{
+  transform:translateY(-4px)!important;
+}
+#home.motion-ready .aps-reveal{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--aps-delay,0ms);
+}
+#home.motion-ready .aps-reveal.aps-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  #home .pub-hero>div:first-child,#home .pub-preview,#home .pub-kicker,#home .pub-offer-featured{animation:none!important}
+  #home .pub-preview-tile,#home .pub-offer-icon,#home .pub-btn,#home .pub-journey-card,#home .pub-card,#home .pub-method,#home .pub-step,#home .pub-plan,#home .pub-faq details{transition:none!important}
+  #home.motion-ready .aps-reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
