@@ -847,3 +847,97 @@ hr{border-color:var(--ra-line)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Révise APS — palette finale : anthracite, bleu électrique et blanc doux */
+:root{
+  color-scheme:dark;
+  --ra-bg:#111214;
+  --ra-panel:#1c1d20;
+  --ra-card:#24262a;
+  --ra-card-hover:#2b2e33;
+  --ra-blue:#3978f6;
+  --ra-blue-bright:#4b88ff;
+  --ra-mint:#3978f6;
+  --ra-text:#f1f2f4;
+  --ra-muted:#a6a9b0;
+  --ra-line:rgba(241,242,244,.10);
+  --ra-shadow:0 22px 60px rgba(0,0,0,.32);
+  --design-ink:#f1f2f4;
+  --design-muted:#a6a9b0;
+  --design-blue:#8eafff;
+  --design-blue-strong:#3978f6;
+  --design-cyan:#8eafff;
+  --design-green:#3978f6;
+  --design-border:rgba(241,242,244,.10);
+  --design-shadow:0 22px 60px rgba(0,0,0,.32);
+}
+html,body{background:#111214!important;color:#f1f2f4}
+body{background-image:radial-gradient(ellipse at 50% -18%,rgba(57,120,246,.10),transparent 42rem)!important}
+body>header{
+  background:rgba(17,18,20,.91)!important;
+  border-bottom:1px solid rgba(241,242,244,.09)!important;
+}
+.brand-logo{background:#24262a!important;border-color:rgba(57,120,246,.32)!important}
+.brand span,.nav-link[aria-current="page"],.nav-link:hover{color:#8eafff!important}
+.nav-link:hover{background:rgba(57,120,246,.12)!important}
+.nav-right .btn,.btn:not(.secondary),.pub-btn:not(.secondary){
+  background:linear-gradient(110deg,#4b88ff,#2864df)!important;
+  border-color:rgba(115,158,255,.38)!important;
+  color:#fff!important;
+  box-shadow:0 8px 24px rgba(57,120,246,.22)!important;
+}
+.nav-right .btn.secondary,.btn.secondary{
+  background:#292b30!important;border-color:rgba(241,242,244,.12)!important;color:#f1f2f4!important;
+}
+#home.public-home{
+  background:
+    radial-gradient(ellipse at 82% 9%,rgba(57,120,246,.16),transparent 36rem),
+    linear-gradient(180deg,#111214 0%,#151619 100%)!important;
+}
+#home .pub-kicker{background:rgba(57,120,246,.12)!important;border-color:rgba(57,120,246,.3)!important;color:#c9d8ff!important}
+#home .pub-kicker:before{background:#3978f6!important;box-shadow:0 0 0 5px rgba(57,120,246,.14),0 0 16px rgba(57,120,246,.42)!important}
+#home h1 em{background:linear-gradient(100deg,#a9c2ff,#3978f6)!important;-webkit-background-clip:text!important;background-clip:text!important}
+#home .pub-lead{color:#c0c2c8!important}
+#home :is(.pub-card,.pub-journey-card,.pub-method),
+#home .pub-visual,.site-card,.feature-card,.pricing-card,
+#apsAppShell .aps-app-sidebar,
+#apsAppShell .aps-app-welcome,.aps-start-guide,
+#apsAppShell .aps-app-main .card,#apsAppShell .aps-app-main .stat,
+#apsAppShell .mode-card,#apsAppShell .aps-app-main .panel,
+#apsAppShell .aps-app-main .section-card,
+#apsAppShell .aps-start-guide-step,
+#quiz .question,.question-card,.quiz-question,
+#revisionPage .revision-banner{
+  background:#1c1d20!important;
+  border-color:rgba(241,242,244,.10)!important;
+  color:#f1f2f4!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.22)!important;
+}
+#apsAppShell .aps-app-top{
+  background:radial-gradient(ellipse at 92% 0%,rgba(57,120,246,.22),transparent 30rem),linear-gradient(115deg,#242a36,#1c1d20 72%)!important;
+  border-color:rgba(57,120,246,.26)!important;
+}
+#apsAppShell .aps-app-nav.is-active,
+#revisionPage .revision-tab[aria-selected="true"],
+#revisionPage .revision-tab.active{
+  background:rgba(57,120,246,.18)!important;
+  border-color:rgba(57,120,246,.35)!important;color:#a9c2ff!important;
+}
+#apsAppShell .aps-app-nav:hover{background:rgba(57,120,246,.12)!important;color:#fff!important}
+#apsAppShell .stats .stat strong{color:#a9c2ff!important}
+#apsAppShell .mode-card:hover{border-color:rgba(57,120,246,.48)!important}
+input,select,textarea{
+  background:#17181b!important;color:#f1f2f4!important;
+  border-color:rgba(241,242,244,.15)!important;
+}
+input::placeholder,textarea::placeholder{color:#858992!important}
+input:focus,select:focus,textarea:focus{
+  border-color:#3978f6!important;box-shadow:0 0 0 3px rgba(57,120,246,.18)!important;
+}
+a{ text-decoration-color:rgba(142,175,255,.45)}
+:where(.site-footer,footer){background:#111214!important;border-color:rgba(241,242,244,.09)!important}
+::selection{background:rgba(57,120,246,.35);color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  #apsAppShell .mode-card,.nav-right .btn,.nav-link{transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+}
