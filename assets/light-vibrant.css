@@ -97,3 +97,29 @@ body :is(.modal-backdrop,.dialog-backdrop){background:rgba(30,48,75,.38)!importa
 body :is(a,button,summary):focus-visible{outline:3px solid rgba(36,104,242,.45)!important;outline-offset:3px!important}
 ::selection{background:#b9d5ff!important;color:#12325c!important}
 @media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Contrast pass: secondary and inactive controls must remain clearly legible. */
+body :is(.pub-btn.alt,.site-btn.light,.btn.secondary,.btn-secondary,.aps-account-choice,.aps-app-sidebar,.aps-nav-login){
+ background:linear-gradient(180deg,#e4edfc 0%,#d7e4f7 100%)!important;
+ border:1px solid #a9c1e3!important;
+ color:#18385f!important;-webkit-text-fill-color:#18385f!important;
+ font-weight:750!important;opacity:1!important;
+ box-shadow:0 3px 10px rgba(32,75,135,.08)!important;
+}
+body :is(.pub-btn.alt,.site-btn.light,.btn.secondary,.btn-secondary,.aps-account-choice,.aps-nav-login):hover{
+ background:linear-gradient(180deg,#d9e7fb 0%,#cbdcf4 100%)!important;
+ border-color:#8eadd9!important;color:#12345d!important;
+ -webkit-text-fill-color:#12345d!important;transform:none!important;filter:none!important;
+}
+body :is(button,a,.btn,.pub-btn,.site-btn):disabled,
+body :is(button,.btn,.pub-btn,.site-btn)[aria-disabled="true"]{
+ background:#e1e7f0!important;border:1px solid #c1ccdc!important;
+ color:#52647c!important;-webkit-text-fill-color:#52647c!important;
+ opacity:1!important;filter:none!important;box-shadow:none!important;cursor:not-allowed!important;
+}
+body :is(.aps-auth-switch button,.text-button,.link-button){
+ color:#155fc4!important;-webkit-text-fill-color:#155fc4!important;
+ background:transparent!important;border-color:transparent!important;
+}
+body .aps-nav-login{background:#e4edfc!important;color:#18385f!important;-webkit-text-fill-color:#18385f!important}
