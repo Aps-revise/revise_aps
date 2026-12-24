@@ -257,3 +257,64 @@ body[data-theme="dark"] .aps-app-nav:hover{background:#37465f!important;color:#d
 body[data-theme="dark"] .nav-link:hover,body[data-theme="dark"] .site-links a:hover{background:#343e4d!important;color:#fff!important}
 body[data-theme="dark"] .site-footer a{color:#b9d0ff!important}
 body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#9ba8ba!important}
+
+
+/* FIX CIBLE — page Écoles : neutraliser les couleurs claires héritées du thème sombre */
+body:not([data-theme="dark"]) .split-panel{
+  background:#fff!important;color:#172033!important;border:1px solid #dce5f1!important;
+  box-shadow:0 12px 32px rgba(24,42,72,.07)!important;
+}
+body:not([data-theme="dark"]) .split-panel :is(h1,h2,h3,h4,strong,b){
+  color:#172033!important;
+}
+body:not([data-theme="dark"]) .split-panel :is(p,.check-row,.check-row span){
+  color:#526078!important;
+}
+body:not([data-theme="dark"]) .split-panel .check-row b{
+  background:#eaf1ff!important;color:#245bd5!important;
+}
+body:not([data-theme="dark"]) .step-card{
+  background:#fff!important;color:#172033!important;border-color:#dce5f1!important;
+}
+body:not([data-theme="dark"]) .step-card :is(h1,h2,h3,h4,strong,b){
+  color:#172033!important;
+}
+body:not([data-theme="dark"]) .step-card :is(p,small){
+  color:#526078!important;
+}
+body:not([data-theme="dark"]) .step-card small{
+  color:#245bd5!important;
+}
+body[data-theme="dark"] .split-panel{
+  background:#292e38!important;color:#f2f4f8!important;border-color:#414957!important;
+}
+body[data-theme="dark"] .split-panel :is(h1,h2,h3,h4,strong,b){
+  color:#f2f4f8!important;
+}
+body[data-theme="dark"] .split-panel :is(p,.check-row,.check-row span){
+  color:#b1bac9!important;
+}
+body[data-theme="dark"] .split-panel .check-row b{
+  background:#34496d!important;color:#dce7ff!important;
+}
+body[data-theme="dark"] .step-card{
+  background:#292e38!important;color:#f2f4f8!important;border-color:#414957!important;
+}
+body[data-theme="dark"] .step-card :is(h1,h2,h3,h4,strong,b){
+  color:#f2f4f8!important;
+}
+body[data-theme="dark"] .step-card :is(p,small){
+  color:#b1bac9!important;
+}
+body[data-theme="dark"] .step-card small{
+  color:#9bbaff!important;
+}
+body :is(.split-panel,.step-card):hover{
+  filter:none!important;
+}
+body:not([data-theme="dark"]) :is(.split-panel,.step-card):hover{
+  background:#fff!important;color:#172033!important;
+}
+body[data-theme="dark"] :is(.split-panel,.step-card):hover{
+  background:#292e38!important;color:#f2f4f8!important;
+}
