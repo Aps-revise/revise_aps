@@ -560,3 +560,290 @@ body.aps-school-invite-mode .aps-account-card::-webkit-scrollbar-thumb{backgroun
   #home .pub-preview,#home .pub-journey-card:hover,#home .pub-card:hover,#home .pub-method:hover,
   #apsAppShell .stat:hover,#apsAppShell .mode-card:hover{transform:none!important}
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   RÉVISE APS / SIGNATURE 2026
+   Identité : campus numérique, repères éditoriaux et accents cobalt.
+   Couche visuelle uniquement : aucun comportement applicatif modifié.
+───────────────────────────────────────────────────────────── */
+:root{
+  --ra-bg:#071321;
+  --ra-panel:#0d1d30;
+  --ra-panel-2:#112740;
+  --ra-line:rgba(151,190,235,.16);
+  --ra-text:#f4f8ff;
+  --ra-muted:#a8bbd2;
+  --ra-blue:#4c9cff;
+  --ra-blue-2:#2e6fe0;
+  --ra-mint:#73e0c0;
+  --ra-radius:18px;
+  --ra-shadow:0 22px 65px rgba(0,0,0,.26);
+}
+html{background:var(--ra-bg);scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(47,112,185,.12),transparent 34rem),
+    var(--ra-bg);
+  color:var(--ra-text);
+  letter-spacing:-.012em;
+}
+::selection{background:rgba(76,156,255,.35);color:#fff}
+
+/* En-tête : barre de navigation compacte et signature de marque */
+body>header,.site-header{
+  background:rgba(5,15,27,.91)!important;
+  border-bottom:1px solid rgba(126,177,232,.16)!important;
+  box-shadow:0 8px 32px rgba(0,0,0,.22)!important;
+}
+body>header .aps-nav,.site-nav{max-width:1480px;min-height:76px}
+.brand-lockup,.site-brand{gap:12px}
+.brand-logo,.brand-mark{
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#244f83,#102b49)!important;
+  border:1px solid rgba(132,190,255,.28)!important;
+  box-shadow:0 7px 22px rgba(44,125,218,.2),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.brand,.site-brand>span:last-child{letter-spacing:.075em}
+.brand span,.site-brand small{color:#8fc2ff!important}
+.nav-link,.site-links a{
+  border-radius:9px;
+  transition:background .18s ease,color .18s ease;
+}
+.nav-link:hover,.site-links a:hover{background:rgba(76,156,255,.11);color:#fff}
+.nav-right .btn,.site-actions .site-btn,.site-btn{
+  border-radius:11px!important;
+  font-weight:800!important;
+  letter-spacing:.005em;
+}
+button,.btn,.pub-btn,.site-btn{cursor:pointer}
+button:active,.btn:active,.pub-btn:active,.site-btn:active{transform:translateY(1px)}
+
+/* Surface éditoriale des pages publiques */
+.site-hero,.page-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(58,135,222,.2),transparent 32rem),
+    linear-gradient(125deg,#0b1c30 0%,#102b49 58%,#0b1b2d 100%)!important;
+  border-bottom:1px solid var(--ra-line);
+}
+.site-hero:after,.page-hero:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:470px;height:470px;right:-175px;top:-245px;border-radius:50%;
+  border:1px solid rgba(139,194,255,.22);
+  box-shadow:0 0 0 24px rgba(139,194,255,.035),0 0 0 58px rgba(139,194,255,.025),0 0 0 96px rgba(139,194,255,.018);
+}
+.site-hero h1,.page-hero h1{
+  max-width:900px;font-weight:900;letter-spacing:-.055em;line-height:1.02;
+  text-wrap:balance;
+}
+.site-hero p,.page-hero p{max-width:690px;color:#c0d0e3;line-height:1.8}
+.site-section{position:relative}
+.section-head h2,.site-section h2{letter-spacing:-.04em;font-weight:850}
+.section-head small,.site-section .section-head small{
+  color:#83baff!important;letter-spacing:.14em;font-weight:900;
+}
+.breadcrumb{color:#8fa8c3}
+.breadcrumb a{color:#9bc9ff}
+
+/* Accueil : composition asymétrique et contraste maîtrisé */
+#home.public-home{
+  background:
+    radial-gradient(ellipse at 86% 7%,rgba(45,115,197,.16),transparent 35rem),
+    radial-gradient(ellipse at 0% 60%,rgba(65,205,174,.055),transparent 28rem),
+    linear-gradient(180deg,#081625 0%,#071321 80%)!important;
+}
+#home .pub-wrap{max-width:1440px}
+#home .pub-hero{min-height:640px;gap:clamp(34px,6vw,88px)}
+#home .pub-kicker{
+  border-radius:7px 18px 18px 7px;
+  background:rgba(40,93,150,.2);
+  border-color:rgba(121,179,243,.25);
+  letter-spacing:.13em;
+}
+#home h1{letter-spacing:-.075em;line-height:.98}
+#home h1 em{
+  background:linear-gradient(100deg,#a9d2ff 0%,#5ca5ff 54%,#78e0c2 100%);
+  -webkit-background-clip:text;background-clip:text;
+}
+#home .pub-preview{
+  border-radius:22px 22px 22px 6px;
+  background:
+    linear-gradient(135deg,rgba(49,105,164,.22),transparent 55%),
+    linear-gradient(145deg,#142e49,#0b1b2d 75%);
+  border-color:rgba(134,189,249,.3);
+}
+#home .pub-preview-head{letter-spacing:.08em}
+#home .pub-preview-tile{
+  border-radius:12px 12px 12px 4px;
+  background:rgba(5,17,30,.48);
+  border:1px solid rgba(143,190,241,.15);
+}
+#home .pub-preview-tile b{color:#9bcaff}
+#home .pub-section{max-width:100%}
+#home .pub-journey-card,#home .pub-card,#home .pub-method{
+  position:relative;overflow:hidden;
+  border:1px solid var(--ra-line);
+  border-radius:16px 16px 16px 5px;
+  background:linear-gradient(145deg,rgba(18,39,62,.94),rgba(10,26,43,.96));
+  box-shadow:0 12px 34px rgba(0,0,0,.12);
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+#home .pub-journey-card:before,#home .pub-card:before,#home .pub-method:before{
+  content:"";position:absolute;left:0;top:0;width:3px;height:42px;
+  background:linear-gradient(#70b5ff,#72dfc1);border-radius:0 0 4px 0;
+}
+#home .pub-journey-card:hover,#home .pub-card:hover,#home .pub-method:hover{
+  transform:translateY(-4px);border-color:rgba(113,177,245,.38);
+  box-shadow:0 20px 45px rgba(0,0,0,.22);
+}
+#home .pub-journey-card>span:first-child{color:#79b9ff}
+#home .pub-icon{border-radius:11px;background:rgba(72,145,222,.14);color:#9acbff}
+#home .pub-school-panel,.pub-school-panel{
+  border:1px solid rgba(132,188,249,.23);
+  border-radius:18px 18px 18px 5px;
+  background:linear-gradient(135deg,#142f4d,#0c1d30);
+}
+#home .pub-plan,.pub-plan{
+  border:1px solid var(--ra-line);border-radius:16px 16px 16px 5px;
+  background:linear-gradient(145deg,#112943,#0b1d30);
+}
+#home .pub-plan-highlight{border-color:rgba(93,165,245,.48);box-shadow:0 16px 42px rgba(34,101,178,.15)}
+#home .pub-faq details{
+  border:1px solid var(--ra-line);border-radius:12px;
+  background:rgba(15,35,56,.68);margin:9px 0;
+}
+#home .pub-faq summary{font-weight:750}
+#home .pub-callout,.cta-band{
+  border:1px solid rgba(128,184,245,.24);
+  border-radius:18px 18px 18px 5px;
+  background:linear-gradient(115deg,#173b60,#102740 68%,#0d2034);
+}
+#home .pub-footer,.site-footer{
+  border-top:1px solid rgba(144,184,226,.14);
+  background:#050f1b!important;color:#9eb2ca;
+}
+.site-footer a{color:#c1d4e9}
+.site-footer a:hover{color:#8fc2ff}
+
+/* Espaces connectés : interface type tableau de bord */
+#apsAppShell.aps-app-shell{
+  max-width:1500px;margin:0 auto;padding:clamp(20px,3vw,42px);
+}
+#apsAppShell .aps-app-top{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(132,188,249,.24);
+  border-radius:20px 20px 20px 6px;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(78,151,232,.22),transparent 30rem),
+    linear-gradient(115deg,#153657,#0d2137 70%);
+  box-shadow:var(--ra-shadow);
+}
+#apsAppShell .aps-app-top:after{
+  content:"";position:absolute;right:35px;top:-100px;width:230px;height:230px;
+  border:1px solid rgba(151,201,255,.18);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(151,201,255,.025),0 0 0 54px rgba(151,201,255,.018);
+  pointer-events:none;
+}
+#apsAppShell .aps-eyebrow{color:#8fc2ff;letter-spacing:.16em}
+#apsAppShell .aps-app-top h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.05em}
+#apsAppShell .aps-app-layout{gap:22px}
+#apsAppShell .aps-app-sidebar{
+  border:1px solid var(--ra-line);border-radius:15px 15px 15px 5px;
+  background:#0b1b2d;padding:10px;box-shadow:0 14px 36px rgba(0,0,0,.16);
+}
+#apsAppShell .aps-app-nav{
+  border-radius:9px;text-align:left;font-weight:750;
+  transition:background .18s,color .18s,transform .18s;
+}
+#apsAppShell .aps-app-nav:hover{background:rgba(73,143,218,.12);color:#fff}
+#apsAppShell .aps-app-nav.is-active{
+  background:linear-gradient(100deg,rgba(60,133,213,.24),rgba(60,133,213,.08));
+  color:#b8d9ff;border:1px solid rgba(105,170,237,.18);
+}
+#apsAppShell .aps-app-main{min-width:0}
+#apsAppShell .aps-app-welcome,.aps-start-guide{
+  border:1px solid var(--ra-line);border-radius:16px 16px 16px 5px;
+  background:linear-gradient(145deg,#112943,#0b1c2e);
+}
+#apsAppShell .aps-app-welcome h2{letter-spacing:-.045em}
+#apsAppShell .aps-start-guide-step,.aps-app-main .card,.aps-app-main .stat,
+#apsAppShell .mode-card,.aps-app-main .panel,.aps-app-main .section-card{
+  border:1px solid var(--ra-line);
+  border-radius:14px 14px 14px 5px;
+  background:linear-gradient(145deg,#122b45,#0c1e31);
+  box-shadow:0 12px 32px rgba(0,0,0,.12);
+}
+#apsAppShell .stats .stat strong{color:#a6d0ff}
+#apsAppShell .mode-card{transition:transform .2s,border-color .2s,box-shadow .2s}
+#apsAppShell .mode-card:hover{
+  transform:translateY(-3px);border-color:rgba(112,177,244,.4);
+  box-shadow:0 18px 40px rgba(0,0,0,.2);
+}
+#apsAppShell .btn{
+  border-radius:10px;font-weight:800;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+#apsAppShell .btn:not(.secondary){
+  background:linear-gradient(110deg,#4c9cff,#2d6ed2);
+  border-color:rgba(155,205,255,.25);
+  box-shadow:0 8px 22px rgba(45,111,210,.18);
+}
+#apsAppShell .btn.secondary{background:#152e49;border-color:#365778;color:#e5f1ff}
+
+/* QCU, fiches, formulaires et fenêtres : hiérarchie visuelle commune */
+#quiz,.quiz,.quiz-card,#revisionPage,.revision-page,
+.modal,.dialog,.aps-modal,[role="dialog"]{
+  color:var(--ra-text);
+}
+#quiz .quiz-visual,.quiz-visual,.revision-banner{
+  border-radius:16px 16px 16px 5px;overflow:hidden;
+}
+#quiz .question,.question-card,.quiz-question{
+  border:1px solid var(--ra-line);border-radius:15px 15px 15px 5px;
+  background:linear-gradient(145deg,#132d49,#0b1c2e);
+}
+#quiz button,#revisionPage button{border-radius:10px}
+#revisionPage .revision-banner{
+  border:1px solid var(--ra-line);
+  background:linear-gradient(120deg,#153657,#0b1d30);
+}
+#revisionPage .revision-tab{
+  border-radius:9px;font-weight:750;
+}
+#revisionPage .revision-tab[aria-selected="true"],
+#revisionPage .revision-tab.active{background:#24588d;color:#fff}
+input,select,textarea{
+  border-radius:10px!important;
+  border-color:rgba(145,184,226,.3)!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#79b7ff!important;box-shadow:0 0 0 3px rgba(76,156,255,.15)!important;
+}
+:where(.modal,.dialog,.aps-modal,[role="dialog"]) :where(button,.btn){
+  border-radius:10px;
+}
+hr{border-color:var(--ra-line)}
+
+/* Responsive : navigation tactile, colonnes lisibles */
+@media(max-width:980px){
+  #apsAppShell.aps-app-shell{padding:22px 18px}
+  #apsAppShell .aps-app-sidebar{border-radius:13px;gap:5px}
+}
+@media(max-width:720px){
+  body>header .aps-nav,.site-nav{padding:12px 16px}
+  #home .pub-hero{min-height:0}
+  #apsAppShell.aps-app-shell{padding:15px 12px}
+  #apsAppShell .aps-app-top{border-radius:15px 15px 15px 5px}
+  #apsAppShell .aps-app-top:after{right:-110px}
+  #apsAppShell .aps-app-sidebar{padding:7px}
+  #apsAppShell .aps-app-nav{font-size:12px;padding:10px 12px}
+  .site-hero,.page-hero{overflow:hidden}
+}
+@media(hover:none){
+  #home .pub-journey-card:hover,#home .pub-card:hover,#home .pub-method:hover,
+  #apsAppShell .mode-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
