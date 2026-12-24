@@ -15,7 +15,7 @@
   });
  };
  const mount=()=>{
-  const host=document.querySelector(".nav-right")||document.querySelector(".site-actions");
+  const host=document.querySelector(".nav-right")||document.querySelector(".site-actions")||document.querySelector(".wrap");
   if(!host||document.querySelector(".aps-theme-toggle"))return;
   const btn=document.createElement("button");
   btn.type="button";btn.className="aps-theme-toggle";
