@@ -462,3 +462,96 @@ body:not([data-theme="dark"]) #apsAccountOverlay .aps-account-content :is(a,.aps
   background:#eaf3ff!important;color:#075fc4!important;-webkit-text-fill-color:#075fc4!important;border-color:#cbdcf8!important;
  }
 }
+
+
+/* Unified light palette: neutralize legacy navy cards and hover text shifts */
+:root{color-scheme:light!important}
+html{color-scheme:light!important;background:#f4f6fa!important}
+body{color-scheme:light!important;background:#f4f6fa!important;color:#1d2736!important}
+body:not([data-theme="dark"]) :is(
+ .pub-journey-card,.pub-preview,.pub-preview-tile,.pub-card,.pub-method,.pub-step,
+ .pub-plan,.pub-faq details,.faq-item,.feature-card,.step-card,.plan,.mode-card,
+ .theme-choice-card,.revision-card,.aps-start-guide,.aps-start-guide-step,
+ .aps-school-start-guide,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+ .aps-account-action,.aps-org-card,.aps-billing-details>div,.aps-plan-actions,
+ .aps-support-row,.aps-block,.aps-app-welcome,.aps-app-top,.aps-admin-head,
+ .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-feature-card,
+ .aps-plan-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,
+ .attempt-question,.attempt-explanation,.correction-item,.tile,.stat,.panel,.card
+){
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(241,246,252,.94))!important;
+ color:#1d2939!important;border-color:rgba(105,132,166,.22)!important;
+ box-shadow:0 10px 28px rgba(31,65,112,.065),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+body:not([data-theme="dark"]) :is(
+ .pub-journey-card,.pub-preview,.pub-preview-tile,.pub-card,.pub-method,.pub-step,
+ .pub-plan,.pub-faq details,.faq-item,.feature-card,.step-card,.plan,.mode-card,
+ .theme-choice-card,.revision-card,.aps-start-guide,.aps-start-guide-step,
+ .aps-school-start-guide,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+ .aps-account-action,.aps-org-card,.aps-billing-details>div,.aps-plan-actions,
+ .aps-support-row,.aps-block,.aps-app-welcome,.aps-app-top,.aps-admin-head,
+ .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-feature-card,
+ .aps-plan-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,
+ .attempt-question,.attempt-explanation,.correction-item,.tile,.stat,.panel,.card
+) :is(h1,h2,h3,h4,h5,h6,strong,b,summary,th){
+ color:#17263a!important;-webkit-text-fill-color:#17263a!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) :is(
+ .pub-journey-card,.pub-preview,.pub-preview-tile,.pub-card,.pub-method,.pub-step,
+ .pub-plan,.pub-faq details,.faq-item,.feature-card,.step-card,.plan,.mode-card,
+ .theme-choice-card,.revision-card,.aps-start-guide,.aps-start-guide-step,
+ .aps-school-start-guide,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+ .aps-account-action,.aps-org-card,.aps-billing-details>div,.aps-plan-actions,
+ .aps-support-row,.aps-block,.aps-app-welcome,.aps-app-top,.aps-admin-head,
+ .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-feature-card,
+ .aps-plan-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,
+ .attempt-question,.attempt-explanation,.correction-item,.tile,.stat,.panel,.card
+) :is(p,li,small,span,label,.muted,.sub,.description,.help-text,.hint,.meta){
+ color:#58677a!important;-webkit-text-fill-color:#58677a!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) :is(
+ .pub-journey-card,.pub-preview,.pub-preview-tile,.pub-card,.pub-method,.pub-step,
+ .pub-plan,.pub-faq details,.faq-item,.feature-card,.step-card,.plan,.mode-card,
+ .theme-choice-card,.revision-card,.aps-start-guide,.aps-start-guide-step,
+ .aps-school-start-guide,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+ .aps-account-action,.aps-org-card,.aps-billing-details>div,.aps-plan-actions,
+ .aps-support-row,.aps-block,.aps-app-welcome,.aps-app-top,.aps-admin-head,
+ .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-feature-card,
+ .aps-plan-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,
+ .attempt-question,.attempt-explanation,.correction-item,.tile,.stat,.panel,.card
+):hover{
+ background:linear-gradient(145deg,#fff,#f3f7fc)!important;
+ color:#1d2939!important;border-color:rgba(0,122,255,.24)!important;
+ box-shadow:0 12px 30px rgba(31,65,112,.09),inset 0 1px 0 #fff!important;
+}
+body:not([data-theme="dark"]) :is(
+ .pub-journey-card,.pub-preview,.pub-preview-tile,.pub-card,.pub-method,.pub-step,
+ .pub-plan,.pub-faq details,.faq-item,.feature-card,.step-card,.plan,.mode-card,
+ .theme-choice-card,.revision-card,.aps-start-guide,.aps-start-guide-step,
+ .aps-school-start-guide,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+ .aps-account-action,.aps-org-card,.aps-billing-details>div,.aps-plan-actions,
+ .aps-support-row,.aps-block,.aps-app-welcome,.aps-app-top,.aps-admin-head,
+ .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-feature-card,
+ .aps-plan-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,
+ .attempt-question,.attempt-explanation,.correction-item,.tile,.stat,.panel,.card
+):hover :is(h1,h2,h3,h4,h5,h6,strong,b,summary,th){
+ color:#17263a!important;-webkit-text-fill-color:#17263a!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) :is(
+ .pub-journey-card,.pub-preview,.pub-preview-tile,.pub-card,.pub-method,.pub-step,
+ .pub-plan,.pub-faq details,.faq-item,.feature-card,.step-card,.plan,.mode-card,
+ .theme-choice-card,.revision-card,.aps-start-guide,.aps-start-guide-step,
+ .aps-school-start-guide,.aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+ .aps-account-action,.aps-org-card,.aps-billing-details>div,.aps-plan-actions,
+ .aps-support-row,.aps-block,.aps-app-welcome,.aps-app-top,.aps-admin-head,
+ .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,.aps-feature-card,
+ .aps-plan-card,.quizbox,.resultbox,.question-card,.quiz-question,.question,
+ .attempt-question,.attempt-explanation,.correction-item,.tile,.stat,.panel,.card
+):hover :is(p,li,small,span,label,.muted,.sub,.description,.help-text,.hint,.meta){
+ color:#58677a!important;-webkit-text-fill-color:#58677a!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) #home .pub-journey-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(241,246,252,.94))!important;
+}
+body:not([data-theme="dark"]) #home .pub-journey-card h3{color:#17263a!important}
+body:not([data-theme="dark"]) #home .pub-journey-card p{color:#58677a!important}
