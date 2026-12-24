@@ -128,3 +128,78 @@ body[data-theme="dark"] .pub-offer-note p,body[data-theme="dark"] .pub-offer-not
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Correctif global de contraste — thème clair */
+body:not([data-theme="dark"]){
+  color:#1d1d1f!important;
+}
+body:not([data-theme="dark"]) :is(
+  #apsAppShell,.aps-app-shell,.aps-app-content,.aps-app-main,
+  .aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,
+  .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,
+  .aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+  .aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,
+  .aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,
+  .aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,
+  .question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,
+  .correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,
+  .revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,
+  .card,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,
+  .modal,.dialog,.aps-modal,[role="dialog"],.pub-card,.pub-method,.pub-step,
+  .pub-plan,.pub-journey-card,.pub-preview,.pub-faq details,.faq-item,.pub-offer-card
+){
+  color:#1d1d1f!important;
+}
+body:not([data-theme="dark"]) :is(
+  #apsAppShell,.aps-app-shell,.aps-app-content,.aps-app-main,
+  .aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,
+  .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,
+  .aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+  .aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,
+  .aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,
+  .aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,
+  .question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,
+  .correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,
+  .revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,
+  .card,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,
+  .modal,.dialog,.aps-modal,[role="dialog"],.pub-card,.pub-method,.pub-step,
+  .pub-plan,.pub-journey-card,.pub-preview,.pub-faq details,.faq-item,.pub-offer-card
+) :is(p,li,small,label,.muted,.sub,.description,.help-text,.hint,.meta,.pub-offer-description,.pub-offer-price span){
+  color:#5f636b!important;
+}
+body:not([data-theme="dark"]) :is(
+  #apsAppShell,.aps-app-shell,.aps-app-content,.aps-app-main,
+  .aps-start-guide,.aps-start-guide-step,.aps-school-start-guide,
+  .aps-school-card,.aps-school-panel,.aps-callout,.aps-message,
+  .aps-section-explainer,.aps-quiz-help,.aps-class-invite-result,
+  .aps-account-choice,.aps-auth-visual,.aps-account-card,.aps-account-content,
+  .aps-app-welcome,.aps-app-sidebar,.aps-app-top,.aps-block,.aps-admin-head,
+  .aps-org-card,.aps-plan-card,.aps-feature-card,.quizbox,.resultbox,
+  .question-card,.quiz-question,.question,.attempt-question,.attempt-explanation,
+  .correction-item,.theme-choice-card,.mode-card,.revision-card,.revision-banner,
+  .revision-callout,.revision-warning,.info-box,.notice,.callout,.hero-tip,
+  .card,.panel,.section-card,.feature-card,.step-card,.feature,.plan,.tile,
+  .modal,.dialog,.aps-modal,[role="dialog"],.pub-card,.pub-method,.pub-step,
+  .pub-plan,.pub-journey-card,.pub-preview,.pub-faq details,.faq-item,.pub-offer-card
+) :is(h1,h2,h3,h4,h5,h6,strong,b,summary,th){
+  color:#1d1d1f!important;
+}
+body:not([data-theme="dark"]) :is(input,select,textarea){
+  color:#1d1d1f!important;background:#fff!important;
+}
+body:not([data-theme="dark"]) :is(input,select,textarea)::placeholder{
+  color:#76767b!important;opacity:1!important;
+}
+body:not([data-theme="dark"]) :is(.aps-app-nav,.site-links a,.nav-link,.site-footer a,footer a){
+  color:#45464b!important;
+}
+body:not([data-theme="dark"]) :is(.aps-app-nav.is-active,.site-btn,.btn,.pub-btn){
+  color:#fff!important;
+}
+body:not([data-theme="dark"]) :is(.pub-offer-card) :is(h3,.pub-offer-price){
+  color:#1d1d1f!important;
+}
+body:not([data-theme="dark"]) .pub-offer-card :is(p,li,.pub-offer-price span){
+  color:#5f636b!important;
+}
