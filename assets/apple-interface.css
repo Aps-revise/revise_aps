@@ -380,3 +380,37 @@ body[data-theme="dark"] #home .pub-footer nav a{
   #home .pub-offer-note{align-items:flex-start!important;padding:14px!important}
   #home .pub-offer-note p{font-size:12px!important;line-height:1.5!important}
 }
+
+
+/* Authentification — contraste des panneaux et liens */
+body:not([data-theme="dark"]) .aps-auth-page-heading{
+  background:linear-gradient(145deg,#102b49,#173b60)!important;
+  border:1px solid rgba(112,164,220,.28)!important;
+  border-radius:22px!important;
+  color:#f7fbff!important;
+  box-shadow:0 12px 30px rgba(16,43,73,.16),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+body:not([data-theme="dark"]) .aps-auth-page-heading h3,
+body:not([data-theme="dark"]) .aps-auth-page-heading h2{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  opacity:1!important;text-shadow:none!important;
+}
+body:not([data-theme="dark"]) .aps-auth-page-heading p{
+  color:#d5e4f5!important;-webkit-text-fill-color:#d5e4f5!important;
+  opacity:1!important;
+}
+body:not([data-theme="dark"]) .aps-auth-page-step{
+  color:#a9ceff!important;-webkit-text-fill-color:#a9ceff!important;
+}
+body:not([data-theme="dark"]) .aps-auth-page :is(a,.forgot-password,.aps-auth-link),
+body:not([data-theme="dark"]) .aps-account-content :is(a,.aps-auth-link){
+  color:#075fc4!important;-webkit-text-fill-color:#075fc4!important;
+  opacity:1!important;font-weight:650!important;
+}
+body:not([data-theme="dark"]) .aps-account-content :is(.aps-auth-page-heading,.aps-auth-page-heading *){
+  text-shadow:none!important;
+}
+body:not([data-theme="dark"]) .aps-account-head :is(h1,h2,p),
+body:not([data-theme="dark"]) .aps-account-content :is(label,.aps-form label){
+  opacity:1!important;
+}
