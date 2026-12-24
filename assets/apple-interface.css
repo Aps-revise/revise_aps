@@ -671,3 +671,29 @@ body:not([data-theme="dark"]) .attempt-explanation p{color:#334a66!important}
 .aps-theme-dialog .aps-theme-modal-card .aps-theme-duration{
  color:#9fc7f5!important;-webkit-text-fill-color:#9fc7f5!important;
 }
+
+
+/* APP SHELL — force the same light palette regardless of inherited legacy theme rules */
+#apsAppShell.aps-app-shell{background:linear-gradient(145deg,#f3f6fb,#eaf0f8)!important;border:1px solid #dce5f0!important;box-shadow:0 18px 48px rgba(31,65,112,.08)!important;color:#1d2939!important}
+#apsAppShell .aps-app-top,#apsAppShell .aps-app-welcome,#apsAppShell .aps-start-guide,#apsAppShell .aps-school-start-guide,#apsAppShell .aps-section-explainer,#apsAppShell .aps-quiz-help{background:linear-gradient(145deg,#fff,#f0f5fc)!important;border:1px solid #dce5f0!important;color:#26364b!important;box-shadow:0 10px 28px rgba(31,65,112,.06)!important}
+#apsAppShell .aps-app-top :is(h1,h2,h3,h4,p,span),#apsAppShell .aps-app-welcome :is(h1,h2,h3,h4,p,span),#apsAppShell .aps-start-guide :is(h1,h2,h3,h4,p,span,b,strong),#apsAppShell .aps-school-start-guide :is(h1,h2,h3,h4,p,span,b,strong),#apsAppShell .aps-section-explainer *,#apsAppShell .aps-quiz-help *{color:#26364b!important;-webkit-text-fill-color:#26364b!important;opacity:1!important}
+#apsAppShell .aps-app-top .eyebrow,#apsAppShell .aps-app-welcome .eyebrow,#apsAppShell .aps-start-guide small,#apsAppShell .aps-school-start-guide small{color:#1769c2!important;-webkit-text-fill-color:#1769c2!important}
+#apsAppShell .aps-app-layout{background:transparent!important}
+#apsAppShell .aps-app-sidebar{background:rgba(255,255,255,.96)!important;border:1px solid #dce5f0!important;box-shadow:0 10px 28px rgba(31,65,112,.06)!important}
+#apsAppShell .aps-app-nav{color:#40536d!important;-webkit-text-fill-color:#40536d!important}
+#apsAppShell .aps-app-nav:hover{background:#edf4ff!important;color:#174d8c!important;-webkit-text-fill-color:#174d8c!important}
+#apsAppShell .aps-app-nav.is-active{background:#2463eb!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#apsAppShell .aps-app-nav.is-active:before{background:#fff!important}
+#apsAppShell .stat,#apsAppShell .card,#apsAppShell .guide-step,#apsAppShell .mode-card,#apsAppShell .revision-card,#apsAppShell .history-card,#apsAppShell .theme-picker,#apsAppShell .revision-feature-card{background:linear-gradient(145deg,#fff,#f3f7fc)!important;color:#1d2939!important;border:1px solid #dce5f0!important;box-shadow:0 8px 24px rgba(31,65,112,.055)!important}
+#apsAppShell :is(h1,h2,h3,h4,h5,h6,strong,b){color:#17263a!important;-webkit-text-fill-color:#17263a!important;opacity:1!important}
+#apsAppShell :is(p,li,small,span,label,.muted,.sub,.description){color:#58677a!important;-webkit-text-fill-color:#58677a!important;opacity:1!important}
+#apsAppShell .btn:not(.secondary){background:#2463eb!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#apsAppShell .btn.secondary{background:#edf3fc!important;color:#24558d!important;-webkit-text-fill-color:#24558d!important;border:1px solid #d5e1f1!important}
+#apsAppShell .answer,#apsAppShell .answer:hover,#apsAppShell .answer.selected,#apsAppShell .attempt-option,#apsAppShell .attempt-option:hover{background:#edf4ff!important;color:#20344d!important;-webkit-text-fill-color:#20344d!important;border:1px solid #cbdcf1!important;box-shadow:none!important}
+#apsAppShell .answer:hover,#apsAppShell .attempt-option:hover{background:#e3efff!important;border-color:#82b5f5!important}
+#apsAppShell .answer.selected{background:#dceaff!important;border:2px solid #3985ed!important}
+#apsAppShell .answer :is(span,b,strong),#apsAppShell .attempt-option *{color:#20344d!important;-webkit-text-fill-color:#20344d!important}
+#apsAppShell .answer .letter{background:#2463eb!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.aps-theme-dialog .aps-theme-modal-panel,.aps-theme-dialog .aps-theme-modal-card{background:linear-gradient(145deg,#142a43,#0c1929)!important}
+.aps-theme-dialog .aps-theme-modal-card :is(h1,h2,h3,h4,strong,b,span){color:#f5f8ff!important;-webkit-text-fill-color:#f5f8ff!important;opacity:1!important}
+.aps-theme-dialog .aps-theme-modal-card :is(p,small,.aps-theme-card-description){color:#c1d0e2!important;-webkit-text-fill-color:#c1d0e2!important;opacity:1!important}
