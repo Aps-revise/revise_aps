@@ -555,3 +555,23 @@ body:not([data-theme="dark"]) #home .pub-journey-card{
 }
 body:not([data-theme="dark"]) #home .pub-journey-card h3{color:#17263a!important}
 body:not([data-theme="dark"]) #home .pub-journey-card p{color:#58677a!important}
+
+/* Final high-specificity color normalization for visible legacy components */
+#apsAccountOverlay .aps-auth-page-heading{background:linear-gradient(145deg,#173b60,#214d78)!important;color:#f8fbff!important;border:1px solid rgba(139,184,235,.3)!important}
+#apsAccountOverlay .aps-auth-page-heading h3,#apsAccountOverlay .aps-auth-page-heading h2{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
+#apsAccountOverlay .aps-auth-page-heading p{color:#e0eaf6!important;-webkit-text-fill-color:#e0eaf6!important;opacity:1!important}
+#apsAccountOverlay .aps-auth-page-heading .aps-auth-page-step{color:#b9d8ff!important;-webkit-text-fill-color:#b9d8ff!important;opacity:1!important}
+#apsAccountOverlay .aps-student-login-cta{background:linear-gradient(145deg,rgba(239,246,255,.96),rgba(226,238,252,.94))!important;border:1px solid #c8d9ef!important;color:#24364d!important}
+#apsAccountOverlay .aps-student-login-cta p{color:#42536a!important;-webkit-text-fill-color:#42536a!important;opacity:1!important}
+#apsAccountOverlay .aps-student-login-cta button{background:#0878ed!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #0878ed!important}
+#apsAccountOverlay .aps-auth-switch,#apsAccountOverlay .aps-auth-switch button,#apsAccountOverlay .aps-forgot-link{color:#1769c2!important;-webkit-text-fill-color:#1769c2!important;opacity:1!important}
+#home .pub-offer-card,#home .pub-offer-card.pub-offer-featured{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,246,255,.96))!important;color:#1d2939!important;border:1px solid rgba(120,151,190,.28)!important;box-shadow:0 12px 30px rgba(31,65,112,.09),inset 0 1px 0 #fff!important}
+#home .pub-offer-card h3,#home .pub-offer-card .pub-offer-price{color:#17263a!important;-webkit-text-fill-color:#17263a!important;opacity:1!important}
+#home .pub-offer-card .pub-offer-audience{color:#1764b0!important;-webkit-text-fill-color:#1764b0!important;opacity:1!important}
+#home .pub-offer-card .pub-offer-description,#home .pub-offer-card li,#home .pub-offer-card .pub-offer-price span{color:#58677a!important;-webkit-text-fill-color:#58677a!important;opacity:1!important}
+#home .pub-offer-card .pub-offer-tag{color:#245b91!important;-webkit-text-fill-color:#245b91!important;background:#eaf3ff!important;border:1px solid #d6e7fb!important}
+#home .pub-offer-card .pub-btn,#home .pub-offer-card a.pub-btn{background:#0878ed!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #0878ed!important}
+#home .pub-offer-card .pub-btn.alt,#home .pub-offer-card a.pub-btn.alt{background:#eaf3ff!important;color:#075fc4!important;-webkit-text-fill-color:#075fc4!important;border:1px solid #cbdcf8!important}
+#home .pub-offer-note{background:linear-gradient(145deg,#eaf7f2,#e3f3ed)!important;border:1px solid #b8dfd0!important;color:#244b3e!important}
+#home .pub-offer-note p,#home .pub-offer-note strong{color:#244b3e!important;-webkit-text-fill-color:#244b3e!important;opacity:1!important}
+#home .pub-offer-note>span{color:#16845d!important;-webkit-text-fill-color:#16845d!important}
